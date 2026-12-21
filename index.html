@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#286454">
+<title>日習｜學測複習手帳</title>
+
+<style>
+*{
+ box-sizing:border-box;
+ -webkit-tap-highlight-color:transparent;
+}
+
+:root{
+ --green:#286454;
+ --dark:#24483d;
+ --light:#e5efe8;
+ --cream:#f6f5ef;
+ --white:#fffefa;
+ --gray:#75837b;
+ --red:#b95745;
+ --gold:#b28a47;
+}
+
+body{
+ margin:0;
+ background:var(--cream);
+ color:var(--dark);
+ font-family:"PingFang TC","Microsoft JhengHei",sans-serif;
+ line-height:1.7;
+}
+
+button,input,select{
+ font:inherit;
+}
+
+button{
+ cursor:pointer;
+ border:none;
+ transition:0.15s;
+ touch-action:manipulation;
+}
+
+button:active{
+ transform:scale(.97);
+}
+
+button:disabled{
+ opacity:.4;
+}
+
+.wrap{
+ width:92%;
+ max-width:760px;
+ margin:auto;
+ padding-bottom:60px;
+}
+
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:20px 0;
+}
+
+.logo{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+
+.logo-icon{
+ background:var(--green);
+ width:42px;
+ height:42px;
+ border-radius:14px;
+ display:grid;
+ place-items:center;
+ font-size:23px;
+}
+
+.logo-title{
+ font-size:24px;
+ font-weight:800;
+ letter-spacing:3px;
+}
+
+.logo-sub{
+ font-size:11px;
+ color:var(--gray);
+ letter-spacing:2px;
+}
+
+.wrong-btn{
+ background:white;
+ border:1px solid #dde4dc;
+ border-radius:30px;
+ padding:10px 15px;
+ color:var(--green);
+ font-size:14px;
+ font-weight:bold;
+}
+
+.hero{
+ background:#deebdf;
+ border-radius:24px;
+ padding:24px;
+ position:relative;
+ overflow:hidden;
+ min-height:155px;
+}
+
+.hero-content{
+ position:relative;
+ z-index:2;
+}
+
+.hero svg{
+ position:absolute;
+ right:0;
+ bottom:0;
+ width:62%;
+ pointer-events:none;
+}
+
+.hero small{
+ color:#487665;
+ letter-spacing:2px;
+ font-size:12px;
+}
+
+.hero h1{
+ margin:4px 0;
+ font-size:29px;
+ font-family:"Songti TC","Noto Serif TC",serif;
+}
+
+.hero p{
+ font-size:13px;
+ margin:0;
+ color:#507365;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+ margin:15px 0;
+}
+
+.stat{
+ background:var(--white);
+ border:1px solid #ecece4;
+ border-radius:17px;
+ padding:14px 8px;
+ text-align:center;
+}
+
+.stat strong{
+ display:block;
+ font-size:25px;
+ color:var(--green);
+}
+
+.stat span{
+ color:var(--gray);
+ font-size:12px;
+}
+
+.section-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin:24px 0 12px;
+}
+
+.section-title h2{
+ margin:0;
+ font-size:19px;
+}
+
+.section-title small{
+ color:var(--gray);
+ font-size:12px;
+}
+
+.tabs{
+ display:flex;
+ gap:8px;
+ overflow:auto;
+ padding:4px 0 12px;
+ scrollbar-width:none;
+}
+
+.tabs button{
+ white-space:nowrap;
+ padding:9px 17px;
+ background:#e9ebe5;
+ color:#648075;
+ border-radius:30px;
+ font-size:14px;
+}
+
+.tabs .active{
+ background:var(--green);
+ color:white;
+}
+
+.topics{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+
+.topic{
+ background:var(--white);
+ border:1px solid #e8e9df;
+ border-radius:20px;
+ padding:17px;
+ text-align:left;
+ color:var(--dark);
+ min-height:145px;
+ box-shadow:0 4px 12px #274b3510;
+}
+
+.topic-icon{
+ font-size:27px;
+}
+
+.topic-name{
+ font-size:18px;
+ font-weight:bold;
+ margin:5px 0;
+}
+
+.topic-desc{
+ color:var(--gray);
+ font-size:12px;
+}
+
+.topic-count{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-top:12px;
+ font-size:12px;
+ color:var(--green);
+}
+
+.mini-bar{
+ background:#edf0e9;
+ height:5px;
+ border-radius:10px;
+ margin-top:9px;
+ overflow:hidden;
+}
+
+.mini-bar div{
+ background:#6b9f87;
+ height:100%;
+ border-radius:10px;
+}
+
+.card{
+ background:var(--white);
+ border:1px solid #e7e8de;
+ border-radius:23px;
+ padding:23px;
+ margin:15px 0;
+ box-shadow:0 5px 18px #2949390b;
+}
+
+.row{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+}
+
+.tag{
+ display:inline-block;
+ background:#e5f1e9;
+ color:var(--green);
+ padding:5px 12px;
+ font-size:13px;
+ border-radius:10px;
+ font-weight:bold;
+}
+
+.progress{
+ height:7px;
+ width:100%;
+ background:#e8eee8;
+ border-radius:10px;
+ overflow:hidden;
+ margin:18px 0;
+}
+
+.progress div{
+ height:100%;
+ background:#39836c;
+ border-radius:10px;
+ transition:width .3s;
+}
+
+.question{
+ font-family:"Songti TC","Noto Serif TC",serif;
+ font-weight:bold;
+ font-size:24px;
+ line-height:1.9;
+ margin:28px 0;
+ overflow-wrap:anywhere;
+}
+
+.blank{
+ display:inline-block;
+ min-width:65px;
+ color:var(--green);
+ text-align:center;
+ border-bottom:2px solid #438d75;
+ padding:0 5px;
+ max-width:100%;
+ overflow-wrap:anywhere;
+}
+
+.answer{
+ width:100%;
+ padding:15px;
+ font-size:18px;
+ outline:none;
+ border:1.5px solid #cddbd0;
+ border-radius:14px;
+ color:var(--dark);
+ background:#fafbf7;
+}
+
+.answer:focus{
+ border-color:#39836c;
+ background:white;
+ box-shadow:0 0 0 4px #39836c12;
+}
+
+.primary{
+ background:var(--green);
+ color:white;
+ border-radius:14px;
+ padding:14px 20px;
+ font-weight:bold;
+ min-height:50px;
+}
+
+.secondary{
+ background:transparent;
+ border:1px solid #cddbd0;
+ color:var(--green);
+ border-radius:14px;
+ padding:13px 17px;
+ min-height:50px;
+}
+
+.actions{
+ display:flex;
+ gap:10px;
+ margin-top:20px;
+}
+
+.actions button{
+ flex:1;
+}
+
+.text-btn{
+ background:none;
+ color:var(--green);
+ font-size:14px;
+ padding:10px 4px;
+}
+
+.hint{
+ color:#a77b39;
+ background:none;
+ padding:12px 0;
+ font-size:14px;
+}
+
+.full{
+ width:100%;
+}
+
+select{
+ background:white;
+ border:1px solid #d9e2d7;
+ border-radius:12px;
+ padding:10px 14px;
+ color:var(--dark);
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(43px,1fr));
+ gap:8px;
+ margin-top:15px;
+}
+
+.grid button{
+ height:44px;
+ background:#e9ede6;
+ border-radius:12px;
+ color:var(--dark);
+}
+
+.grid .filled{
+ background:#cde7d6;
+}
+
+.grid .current{
+ outline:2px solid var(--green);
+}
+
+details{
+ margin:20px 0;
+}
+
+summary{
+ cursor:pointer;
+ font-size:14px;
+ font-weight:bold;
+}
+
+.result-circle{
+ width:145px;
+ height:145px;
+ margin:16px auto;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ background:conic-gradient(
+ var(--green) var(--percent),
+ #e7ede6 0
+ );
+}
+
+.result-inner{
+ width:119px;
+ height:119px;
+ border-radius:50%;
+ background:var(--white);
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+}
+
+.result-inner strong{
+ font-size:34px;
+}
+
+.review{
+ border-top:1px solid #e6e8df;
+ padding:20px 0;
+ overflow-wrap:anywhere;
+}
+
+.review p{
+ font-size:17px;
+ margin:8px 0;
+}
+
+.correct{
+ color:#2b8262;
+}
+
+.incorrect{
+ color:var(--red);
+}
+
+.correct-bg{
+ background:#edf6ee;
+ padding:10px 13px;
+ border-radius:12px;
+ margin:8px 0;
+}
+
+.wrong-bg{
+ background:#fff0ed;
+ padding:10px 13px;
+ border-radius:12px;
+ margin:8px 0;
+}
+
+.muted{
+ color:var(--gray);
+ font-size:13px;
+}
+
+.center{
+ text-align:center;
+}
+
+footer{
+ text-align:center;
+ font-size:12px;
+ color:#8b978e;
+ margin:30px 0;
+}
+
+.hidden{
+ display:none!important;
+}
+
+.notice{
+ background:#f5edda;
+ border-radius:14px;
+ padding:13px 16px;
+ font-size:14px;
+ color:#866735;
+ margin:12px 0;
+}
+
+@media(min-width:650px){
+ .topics{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+ }
+ .card{
+  padding:32px;
+ }
+ .question{
+  font-size:27px;
+ }
+}
+
+@media(max-width:370px){
+ .topic{
+  padding:13px;
+ }
+ .topic-name{
+  font-size:16px;
+ }
+ .card{
+  padding:17px;
+ }
+ .question{
+  font-size:21px;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<header>
+ <div class="logo" onclick="home()" style="cursor:pointer">
+  <div class="logo-icon">📖</div>
+  <div>
+   <div class="logo-title">日習</div>
+   <div class="logo-sub">學測複習手帳</div>
+  </div>
+ </div>
+
+ <button class="wrong-btn" onclick="wrongMode()">
+  錯題本 <span id="wrongCount">0</span>
+ </button>
+</header>
+
+<div id="app"></div>
+
+<footer>
+ 每天一點點，離目標更近一點。<br>
+ 學測複習手帳 · 進度自動儲存於本機
+</footer>
+
+</div>
+
+<script>
+
+/*
+====================================
+題庫編輯方式
+
+每一行都是一道題目
+題目中的【】代表挖空位置
+使用 | 分隔題目和答案
+多個可接受答案使用 / 分隔
+
+例如：
+秦朝統一中國的君主是【】。|秦始皇/嬴政
+
+====================================
+*/
+
+const database = [
+
+{
+name:"中國史",
+subject:"歷史",
+icon:"🏯",
+desc:"歷代制度、選官與賦稅",
+data:`
+周代傳統上以井字分田的制度稱為【】。|井田制
+秦朝中央官制稱為【】。|三公九卿制/三公九卿
+秦朝三公中負責監察百官的是【】。|御史大夫
+秦朝三公中負責行政的是【】。|丞相
+秦朝三公中掌管軍事的是【】。|太尉
+秦朝在地方推行【】制。|郡縣/郡縣制
+漢武帝重用近臣參與決策，形成【】。|中朝/內朝
+漢代地方推薦孝廉的選官制度稱為【】。|察舉制
+王莽將天下田地改稱為【】。|王田
+魏晉時期由中正官評定人才等第，稱為【】。|九品中正制/九品官人法
+魏晉九品中正制逐漸形成【】壟斷政治的現象。|士族/門閥/世族
+北魏依人口等條件授予土地，推行【】。|均田制
+北魏均田制中原則上須歸還的田稱為【】。|露田
+北魏均田制中可以世襲的田稱為【】。|桑田
+隋唐中央官制稱為【】。|三省六部制
+唐代負責草擬詔令的機關是【】。|中書省
+唐代負責審核詔令的機關是【】。|門下省
+唐代負責執行政令的機關是【】。|尚書省
+隋唐逐步建立分科考試取士的【】。|科舉制
+唐初以土地、人口為基礎的賦役制度為【】。|租庸調制/租庸調
+租庸調制中繳納穀物稱為【】。|租
+租庸調制中以絹布代替服役稱為【】。|庸
+租庸調制中繳納地方土產稱為【】。|調
+唐代均田制瓦解後，夏秋兩次徵稅的制度稱為【】。|兩稅法
+唐德宗時推行兩稅法的人是【】。|楊炎
+北宋負責軍事的中央機構是【】。|樞密院
+北宋掌管財政的機構稱為【】。|三司
+宋代重視文官，政治特色為【】。|重文輕武/崇文抑武
+王安石變法中以納錢代替服役的制度是【】。|免役法/募役法
+明太祖廢除【】制度，由皇帝直接統率六部。|丞相/宰相
+明成祖時逐漸形成協助皇帝處理政務的【】。|內閣
+明代合併賦役並折銀徵收的制度為【】。|一條鞭法/一條鞭
+明代推動一條鞭法的重要改革者是【】。|張居正
+清雍正年間設立的中樞機構是【】。|軍機處
+清代將丁銀併入田賦徵收稱為【】。|攤丁入畝/地丁合一
+明清商人依地緣關係成立的組織稱為【】。|會館
+明清商人依同業關係成立的組織常稱為【】。|公所/行會
+`
+},
+
+{
+name:"世界史",
+subject:"歷史",
+icon:"🌏",
+desc:"東亞文化與跨區域交流",
+data:`
+秦朝為抵禦北方匈奴修築【】。|長城/萬里長城
+漢武帝派【】出使西域。|張騫
+漢代連接東西方的重要陸上貿易路線稱為【】。|絲路/絲綢之路
+漢初對匈奴採取的婚姻外交政策稱為【】。|和親/和親政策
+日本推古天皇時制定冠位十二階的攝政者是【】。|聖德太子
+日本645年開始仿效唐朝制度的改革稱為【】。|大化革新/大化改新
+日本派遣到唐朝學習制度文化的使節稱為【】。|遣唐使
+七世紀與唐朝聯手消滅百濟、高句麗的是【】。|新羅
+七世紀統一朝鮮半島大部分地區的政權是【】。|統一新羅/新羅
+由王建建立的朝鮮半島王朝是【】。|高麗
+1392年李成桂建立的王朝是【】。|朝鮮/李氏朝鮮/朝鮮王朝
+日本第一個長期武家政權是【】。|鎌倉幕府
+日本室町幕府與明朝進行的憑證貿易稱為【】。|勘合貿易
+1603年德川家康建立【】。|江戶幕府/德川幕府
+唐代安祿山與史思明發動的動亂稱為【】。|安史之亂
+蒙古帝國促進歐亞大陸交通的時期常稱為【】。|蒙古和平/蒙古治世
+元代來到中國並留下遊記的威尼斯商人是【】。|馬可波羅
+蒙古西征促進歐亞交流，也加速【】在十四世紀傳播至歐洲。|黑死病/鼠疫
+`
+},
+
+{
+name:"歐洲歷史年表",
+subject:"歷史",
+icon:"🏛️",
+desc:"古羅馬、中世紀至歐盟",
+data:`
+西元前【】年，羅馬共和國建立。|509
+西元前27年，羅馬帝國首位皇帝是【】。|奧古斯都/屋大維
+奧古斯都取得尊號是在西元前【】年。|27
+410年洗劫羅馬的族群是【】。|西哥德人/西哥特人/西哥德/西哥特
+455年洗劫羅馬的族群是【】。|汪達爾人/汪達爾
+西羅馬帝國於西元【】年滅亡。|476
+476年常被視為歐洲【】的起點。|中世紀
+732年法蘭克軍阻止穆斯林軍隊北進的戰役為【】。|圖爾戰役/圖爾之戰/普瓦捷戰役
+800年由教宗加冕為皇帝的法蘭克君主是【】。|查理曼/查理大帝/查理曼大帝
+東西教會大分裂發生於【】年。|1054
+1054年後基督教主要分為天主教與【】。|東正教/正教會
+1066年諾曼人征服英格蘭的關鍵戰役是【】。|黑斯廷斯之戰/黑斯廷斯戰役/哈斯汀斯戰役
+1095年教宗號召發動第一次【】。|十字軍東征/十字軍
+1099年第一次十字軍攻下的聖城是【】。|耶路撒冷
+14世紀文藝復興最早興起於【】。|義大利/意大利
+文藝復興強調人的價值與尊嚴，稱為【】。|人文主義
+1492年航行至美洲的航海家是【】。|哥倫布
+哥倫布航抵美洲於【】年。|1492
+1492年西班牙完成【】運動。|收復失地/收復失地運動
+1517年發表九十五條論綱的是【】。|馬丁路德/路德
+馬丁路德發表九十五條論綱，引發【】。|宗教改革
+宗教改革的重要起始年份為【】年。|1517
+1555年為緩和教派衝突簽訂【】。|奧格斯堡和約/奧格斯堡宗教和約
+1618年至1648年的歐洲戰爭稱為【】。|三十年戰爭/30年戰爭
+三十年戰爭結束於【】年。|1648
+1648年結束三十年戰爭的和約為【】。|威斯特伐利亞和約/西發里亞和約/西伐利亞和約/西發利亞和約
+18世紀工業革命最早發生於【】。|英國/大不列顛
+18世紀英國在【】後強化全球霸權。|七年戰爭
+法國大革命爆發於【】年。|1789
+1789年巴黎民眾攻陷【】監獄。|巴士底/巴士底監獄
+1804年建立法蘭西第一帝國的是【】。|拿破崙/拿破崙一世
+1815年拿破崙在【】戰役遭到最終失敗。|滑鐵盧/滑鐵盧戰役
+歐洲多國爆發革命、被稱為民族之春的是【】年。|1848
+19世紀後半葉與義大利先後統一的是【】。|德意志/德國
+1871年成立的國家是【】。|德意志帝國/德國
+推動德意志統一的重要普魯士政治家是【】。|俾斯麥
+巴爾幹多國逐步脫離【】帝國。|鄂圖曼/奧斯曼/鄂圖曼帝國/奧斯曼帝國
+第一次世界大戰開始於【】年。|1914
+第一次世界大戰結束於【】年。|1918
+1917年俄國布爾什維克發動【】。|十月革命/俄國十月革命
+第一次世界大戰後，德意志、奧匈與【】帝國解體。|鄂圖曼/奧斯曼
+1939年德國入侵【】，引爆歐洲戰場的二戰。|波蘭
+第二次世界大戰爆發於【】年。|1939
+第二次世界大戰結束於【】年。|1945
+二戰後美蘇兩大陣營長期對峙稱為【】。|冷戰
+柏林圍牆倒塌於【】年。|1989
+蘇聯解體於【】年。|1991
+1992年簽署、1993年生效並促成歐盟成立的是【】。|馬斯垂克條約/馬斯特里赫特條約/歐洲聯盟條約
+歐洲聯盟正式成立於【】年。|1993
+`
+},
+
+{
+name:"藝術史",
+subject:"歷史",
+icon:"🎨",
+desc:"藝術流派、特色與代表人物",
+data:`
+重視光影瞬間變化的藝術流派為【】。|印象派/印象主義
+印象派代表畫家，創作印象日出的是【】。|莫內/莫奈
+莫內的睡蓮系列屬於【】。|印象派/印象主義
+高更與梵谷屬於【】。|後印象派/後印象主義
+強調個人主觀感受、色彩表現的後印象派畫家，星夜的作者是【】。|梵谷/梵高
+以大溪地題材聞名的後印象派畫家是【】。|高更
+將三度空間拆解，以幾何形體表現的流派為【】。|立體派/立體主義
+立體派的代表畫家為【】。|畢卡索/畢加索
+強調內心情緒、扭曲外在形象的流派是【】。|表現主義/表現派
+吶喊的作者是【】。|孟克/蒙克
+一戰期間興起、否定既有藝術價值的流派為【】。|達達主義/達達派
+將小便斗命名為噴泉的藝術家是【】。|杜象/杜尚
+強調夢境、潛意識的藝術流派為【】。|超現實主義/超現實派
+以融化的時鐘聞名的超現實主義畫家是【】。|達利
+以幾何線條、色塊呈現非具象形式的藝術稱為【】。|抽象藝術/抽象派/抽象主義
+以紅黃藍色塊及黑色直線聞名的畫家是【】。|蒙德里安/孟德里安
+被視為抽象藝術先驅之一的俄國畫家是【】。|康丁斯基/康定斯基
+以大眾文化、廣告及商品為題材的藝術為【】。|普普藝術/普普主義/普普派/波普藝術
+以康寶濃湯罐頭聞名的藝術家是【】。|安迪沃荷/安迪沃霍爾/沃荷
+以近似照片的精細手法描繪現實的藝術流派為【】。|照相寫實主義/超寫實主義/超級寫實主義
+`
+},
+
+{
+name:"法律原則",
+subject:"公民",
+icon:"⚖️",
+desc:"行政法、刑法與司法程序",
+data:`
+羅爾斯正義論中優先保障基本自由的是【】。|平等自由原則/平等基本自由原則
+要求不同出身者具有公平發展機會的是【】。|機會均等原則/公平機會均等原則/公平機會平等原則
+要求社會不平等須對最不利者有利的是【】。|差異原則/差別原則
+課責機制中，人民可取得政府資訊稱為【】。|透明性
+政府能回應人民需求稱為【】。|回應性
+政府決策能反映民意，體現課責的【】。|代表性
+國家最高法律為【】。|憲法
+所有法律不得牴觸憲法，稱為【】。|憲法最高性/憲法最高原則/憲法優位原則/憲法至上原則
+行使權利與履行義務應依誠實信用方法，稱為【】。|誠實信用原則/誠信原則
+行政命令不得牴觸法律，稱為【】。|法律優越原則/法律優位原則
+限制基本權的重要事項應有法律依據，稱為【】。|法律保留原則
+不得以損害他人為主要目的行使權利，稱為【】。|禁止權利濫用原則/禁止濫用權利原則/權利濫用禁止原則
+特別法與普通法競合時，優先適用【】。|特別法
+同位階新舊法律競合且符合適用條件時，通常優先適用【】。|新法
+法律優越與法律保留合稱【】。|依法行政原則/依法行政
+行政手段有助達成目的，屬於比例原則的【】。|適當性/適合性
+選擇侵害最小的有效手段，屬於比例原則的【】。|必要性/最小侵害性
+手段造成的損害不可與目的利益顯失均衡，稱為【】。|衡量性/衡平性/狹義比例原則/相當性
+適當性、必要性、衡量性合稱【】。|比例原則
+相同情況應相同處理，稱為【】。|平等原則
+行政機關不得無正當理由違反既有合法慣例，涉及【】。|行政自我拘束原則/自我拘束原則
+行政行為內容必須清楚可理解，稱為【】。|明確性原則
+人民基於政府行為產生值得保護的信賴，涉及【】。|信賴保護原則
+信賴保護中，政府先前的行為稱為【】。|信賴基礎
+人民基於信賴所採取的具體行動稱為【】。|信賴表現
+行政程序應避免偏頗，體現【】原則。|公平/公平原則
+行政程序讓人民取得相關資訊，體現【】原則。|公開/公開原則
+行政程序保障人民參與決策，體現【】原則。|民主/民主原則
+少年曝險事件優先由行政機關輔導，稱為【】。|行政輔導先行/行政輔導先行原則
+少年保護事件為保障隱私，原則上採【】審理。|不公開
+少年事件強調法院與相關專業人員合作，稱為【】。|協商式審理/協同式審理
+犯罪成立第一階層，行為符合刑法條文的描述，稱為【】。|構成要件該當性/該當性
+正當防衛可能阻卻犯罪的【】。|違法性
+行為人具有責任能力的判斷屬於【】。|有責性/罪責性
+犯罪三階層包含構成要件該當性、違法性與【】。|有責性/罪責性
+法無明文規定者不為罪，稱為【】。|罪刑法定原則/罪刑法定主義
+不得用事後制定的新法追罰原本合法的行為，稱為【】。|禁止溯及既往/不溯及既往/禁止溯及既往原則
+刑法不得以相似規定處罰未明文規定的行為，稱為禁止【】。|類推適用/類推
+刑法不得單憑社會慣例定罪，稱為禁止【】。|習慣法/習慣法定罪
+刑罰不得完全未規定期間，稱為禁止【】。|絕對不定期刑
+行為後刑法變更，原則適用舊法，但新法較有利則適用新法，稱為【】。|從舊從輕原則/從舊從輕
+刑事案件偵查過程原則上應遵守【】。|偵查不公開/偵查不公開原則
+國家限制人民權利時應遵守公平合法程序，稱為【】。|正當法律程序/正當程序原則/正當法律程序原則
+搜索原則上須取得法院核發的搜索票，體現【】。|令狀主義
+違法取得的證據可能不得作為裁判依據，稱為【】。|證據排除法則/證據排除原則
+法院不得主動審判未經起訴的犯罪事實，稱為【】。|不告不理原則/不告不理
+刑事審判原則上應允許民眾旁聽，稱為【】。|審判公開原則/審理公開/公開審判原則
+控辯雙方應具有對等攻防機會，稱為【】。|武器平等原則/武器對等原則
+犯罪事實有合理懷疑時應作有利被告認定，稱為【】。|罪疑唯輕原則/罪疑惟輕原則/疑罪從無/罪疑有利被告原則
+法官依經驗與論理法則判斷證據，稱為【】。|自由心證原則/自由心證
+被告有罪判決確定前應推定無罪，稱為【】。|無罪推定原則/無罪推定
+`
+},
+
+{
+name:"權利保障",
+subject:"公民",
+icon:"📜",
+desc:"人權、物權與勞動三權",
+data:`
+強調國家不得任意干涉個人的權利，稱為【】。|消極人權/消極權利
+要求國家積極提供協助的權利，稱為【】。|積極人權/積極權利
+要求國家保障基本生活的權利為【】。|社會權
+人民參與政治事務的權利為【】。|參政權
+保障少數族群維護傳統與語言的權利為【】。|文化權
+物權人可以直接支配標的物，稱為【】。|直接支配性
+物權可排除他人不當干涉，具有【】。|排他性
+物品被他人無權占有，可以行使【】。|所有物返還請求權/返還請求權/所有權返還請求權
+所有權正受到妨害，可以行使【】。|妨害除去請求權/除去妨害請求權/排除妨害請求權
+所有權有受妨害之虞，可以行使【】。|妨害防止請求權/防止妨害請求權
+規定最低工時、休假等勞動條件的主要法律為【】。|勞動基準法/勞基法
+規定最低工資審議程序的法律為【】。|最低工資法
+規範勞動調解與訴訟程序的法律為【】。|勞動事件法
+規範就業服務及禁止特定就業歧視的法律為【】。|就業服務法
+勞工成立工會，行使的是【】。|團結權
+勞工透過工會與雇主協商勞動條件，行使的是【】。|團體協商權/集體協商權
+勞工依法罷工，行使的是【】。|團體爭議權/爭議權/集體爭議權
+團結權、團體協商權與團體爭議權合稱【】。|勞動三權
+媒體報導不實，當事人可要求改正，稱為【】。|更正權
+當事人要求刊登對報導的回應，稱為【】。|答辯權/回應權/回覆權
+人民接近並利用媒體表達意見，稱為【】。|媒體近用權/媒體接近使用權
+`
+},
+
+{
+name:"自然地理",
+subject:"地理",
+icon:"⛰️",
+desc:"地圖、GIS、氣候與地形",
+data:`
+分析地理現象的位置與分布，屬於【】觀點。|空間/空間觀點
+分析人類與自然環境互動，屬於【】觀點。|生態/生態觀點
+研究不同地方的特色與差異，屬於【】觀點。|區域/區域觀點
+緯度相差一度，沿經線距離約為【】公里。|111
+地球赤道周長約為【】公里。|40000/四萬
+球面上兩地最短距離沿著【】的劣弧。|大圓
+等高線在河谷呈V字形，尖端指向【】。|上游
+等高線越密集，代表坡度越【】。|陡/陡峭
+等高線越疏，代表坡度越【】。|緩/平緩
+標準時區每相差一小時，經度相差【】度。|15
+臺灣使用UTC加【】時區。|8/八
+臺灣本島TM2常用分帶中央經線為東經【】度。|121
+麥卡托投影主要維持局部角度，屬於【】投影。|等角/正形
+保持地區面積比例的投影稱為【】投影。|等積/等面積
+地理資訊系統英文簡稱為【】。|GIS
+全球定位系統英文簡稱為【】。|GPS
+遙感探測英文簡稱為【】。|RS
+GIS中點、線、面屬於【】資料。|向量/向量式
+衛星影像由像元組成，屬於【】資料。|網格/網格式/柵格
+GIS中描述地物名稱、人口等內容的是【】資料。|屬性
+劃設車站周圍500公尺服務區，使用【】分析。|環域/環域分析/緩衝區
+將坡度與土地利用圖層重疊比較，使用【】。|疊圖分析/套疊分析
+規劃最短行車路線，使用GIS的【】分析。|路網/路網分析/網路
+乾空氣未飽和時，每上升100公尺降溫約【】度。|1/一
+一般環境氣溫平均每上升100公尺下降約【】度。|0.65
+北半球低氣壓近地面呈【】方向旋轉。|逆時針
+北半球高氣壓近地面呈【】方向旋轉。|順時針
+白天陸地比海洋升溫快，沿海吹【】。|海風
+夜間陸地比海洋降溫快，沿海吹【】。|陸風
+氣流越過山脈後在背風坡下沉增溫，形成【】。|焚風
+赤道附近南北半球信風相遇的區域稱為【】。|赤道低壓帶/熱帶輻合帶/ITCZ
+夏乾冬雨是【】氣候的特色。|地中海型/地中海/溫帶地中海型
+終年高溫多雨的氣候稱為【】。|熱帶雨林氣候/熱帶雨林
+夏雨冬乾、具有明顯乾濕季的熱帶草原氣候又稱【】。|莽原氣候/熱帶莽原氣候
+最熱月均溫低於10度、高於0度的寒帶氣候為【】。|苔原氣候/凍原氣候
+岩漿冷卻凝固形成【】。|火成岩/岩漿岩
+沉積物經壓密膠結形成【】。|沉積岩
+岩石受高溫高壓變化但未熔融，形成【】。|變質岩
+低黏度玄武岩岩漿常形成【】火山。|盾狀/盾形/盾狀火山
+高黏度岩漿易形成爆發較猛烈的【】火山。|錐狀/層狀/複式
+河流流出山口後形成扇形堆積地形，稱為【】。|沖積扇
+河流在河口堆積形成的地形稱為【】。|三角洲
+曲流中侵蝕作用較強的是【】。|凹岸/外岸
+曲流中堆積作用較強的是【】。|凸岸/內岸
+曲流截彎取直後形成【】。|牛軛湖
+冰河侵蝕形成的寬底陡壁河谷稱為【】。|U形谷/U型谷/U谷
+冰河搬運後遺留的巨大異地岩塊稱為【】。|漂石/冰河漂石
+冰下融水河道堆積形成的蜿蜒長堤稱為【】。|蛇丘
+海浪侵蝕在海岸形成陡峭岩壁，稱為【】。|海蝕崖
+海蝕洞貫穿岬角後形成【】。|海蝕拱門/海蝕門
+海蝕拱門頂部崩塌後留下獨立岩柱，稱為【】。|海蝕柱/海蝕岩柱
+岩岸裂隙受海水衝擊向上噴出水柱，形成【】。|噴穴/噴水洞/吹穴
+石灰岩受溶蝕形成的地形統稱【】。|喀斯特地形/岩溶地形/石灰岩地形
+石灰岩洞頂向下生長的沉積物稱為【】。|鐘乳石/石鐘乳
+石灰岩洞底向上生長的沉積物稱為【】。|石筍
+風蝕使岩石上寬下窄，形成【】。|蕈狀岩/蘑菇岩/蕈岩
+乾燥地區由風力堆積形成的沙丘，常見新月形稱為【】。|新月丘/新月形沙丘/新月沙丘
+沿海超抽地下水容易導致海水入侵與【】。|地層下陷/地面下陷/地層沉陷
+水庫攔截上游泥沙，可能使下游海岸更加【】。|侵蝕/後退
+`
+},
+
+{
+name:"人文地理",
+subject:"地理",
+icon:"🏙️",
+desc:"人口、都市、農工業與全球化",
+data:`
+出生率減去死亡率等於【】。|自然增加率/自然成長率
+遷入率減去遷出率等於【】。|社會增加率/淨遷移率
+自然增加率加社會增加率等於【】。|人口增加率/人口成長率
+人口轉型第一階段的特色為高出生率與【】。|高死亡率
+人口轉型早期擴張階段，首先下降的是【】。|死亡率
+出生率低於死亡率，使人口自然增加呈現【】。|負成長/負增加
+人口金字塔底部寬廣，代表【】人口比例高。|幼年/年幼
+人口金字塔底部狹窄、高齡人口比重大，常稱為【】。|縮減型/收縮型/縮減型人口金字塔
+人口移出地不利生活的因素稱為【】。|推力
+人口移入地吸引移民的因素稱為【】。|拉力
+一地環境所能長期支持的人口數量稱為【】。|環境負載力/環境承載力
+交通進步使兩地所需旅行時間縮短，稱為【】。|時空收斂
+聚落本身的自然環境條件稱為【】。|地點
+聚落與其他地方的相對關係稱為【】。|位置/區位
+提供周圍地區商品與服務的地方稱為【】。|中地
+消費者願意前往中地購買商品的最大距離稱為【】。|商品圈/商品服務範圍
+依講義，中地維持營運所需的最小服務範圍稱為【】。|商圈
+中地要維持營運，商品圈必須大於或等於【】。|商圈
+中地等級越高，數量通常越【】。|少
+都市人口占全國人口的比例稱為【】。|都市化程度/都市化率
+人口由鄉村移往都市的過程稱為【】。|都市化
+都市人口規模與排名大致成反比，稱為【】。|順位大小法則/等級大小法則/等級規模法則
+最大都市人口遠超其他都市，稱為【】。|首要型都市/首要都市/首要型
+都市核心商業區英文簡稱為【】。|CBD
+都市以中心商業區為核心向外形成環帶，稱為【】。|同心圓模式/同心圓理論
+都市沿交通幹線呈楔形向外發展，稱為【】。|扇形模式/扇形理論
+都市具有多個活動中心，稱為【】。|多核心模式/多核心理論/多核心
+都市人口及機能向郊區移動，稱為【】。|郊區化
+以地租與運輸成本解釋農業區位的學者是【】。|邱念/杜能/屠能/馮杜能
+同時種植作物及飼養牲畜的農業稱為【】。|混合農業/混合農牧業
+熱帶地區以外銷經濟作物為主的大規模農業稱為【】。|熱帶栽培業/栽培業/熱帶栽培農業
+使用GPS、GIS與遙測進行差異化施肥稱為【】。|精準農業/精密農業
+工廠採用相同作業步驟大量生產，稱為生產過程【】。|標準化
+不同廠商產品使用統一尺寸接頭，稱為產品【】。|規格化
+企業整合上游原料與下游銷售，稱為【】。|垂直整合/垂直統合
+同一生產階段的企業合併，稱為【】。|水平整合
+工廠集中共用設施、共享勞力市場，形成【】。|聚集經濟/集聚經濟
+企業依照不同生產階段分配至各地，稱為【】。|垂直分工
+企業將部分生產環節移往其他地區，稱為區位【】。|擴散
+傳統工業衰退後留下的廢棄工業用地稱為【】。|棕地/褐地
+依訂單及時補給零件、降低庫存稱為【】。|即時性生產/即時生產/JIT/及時生產
+企業將非核心工作交給其他公司處理，稱為【】。|外包/委外
+世界體系中掌握資金、技術的地區稱為【】。|核心/核心區
+世界體系中大量供應原料、依賴核心區者為【】。|邊陲/邊陲區
+世界體系中介於核心與邊陲間的地區是【】。|半邊陲/半邊陲區
+資金人才向核心區集中造成區域差距擴大，稱為【】。|反吸效果/反吸效應/回流效應
+核心區發展帶動鄰近區域成長，稱為【】。|擴散效果/擴散效應
+全球北方主要指經濟發展程度較高的【】國家。|已開發/先進
+全球南方主要包含半邊陲與【】地區。|邊陲
+`
+},
+
+{
+name:"區域地理",
+subject:"地理",
+icon:"🗺️",
+desc:"東亞、歐美、非洲與大洋洲",
+data:`
+中國於1978年開始推行【】政策。|改革開放
+中國為緩解北方缺水，推動【】工程。|南水北調
+中國西北過度放牧容易引發土地【】。|沙漠化/荒漠化
+中國2013年提出跨區域經濟合作倡議，稱為【】。|一帶一路
+日本1990年代初資產價格崩跌稱為【】破裂。|泡沫經濟/經濟泡沫
+日本、韓國與臺灣目前共同面臨高齡化及【】問題。|少子化
+東南亞主要油棕生產國為馬來西亞與【】。|印尼/印度尼西亞
+東南亞國家協會英文簡稱為【】。|ASEAN
+東協十國與中日韓澳紐簽署的經貿協定簡稱為【】。|RCEP
+東南亞重要的國際航運通道，連接印度洋與太平洋的是【】。|麻六甲海峽/馬六甲海峽
+孟加拉位於恆河與布拉馬普特拉河下游，地形主要為【】。|三角洲/三角洲平原
+孟加拉利用廉價勞力發展的出口產業為【】。|成衣業/紡織業/紡織成衣業
+印度人口多且英語人才充足，承接海外客服與軟體業務稱為服務業【】。|外包/委外
+印度重要的宗教聖河為【】。|恆河
+巴基斯坦重要的農業灌溉河流為【】。|印度河
+波斯灣石油輸出的重要海峽是【】。|荷姆茲海峽/霍爾木茲海峽
+紅海與地中海之間的重要運河為【】。|蘇伊士運河
+伊朗高原利用地下渠道引水灌溉的設施稱為【】。|坎井/坎兒井/坎井系統
+乾燥地區灌溉後因蒸發旺盛而造成土壤【】。|鹽化/鹽鹼化
+以色列著名的節水農業技術為【】。|滴灌/滴灌技術
+衣索比亞在青尼羅河興建復興大壩，造成下游蘇丹與【】的擔憂。|埃及
+美國五大湖區傳統重工業衰退地區稱為【】。|鐵鏽帶/鏽帶/鐵銹帶
+美國南部與西南部吸引人口遷入的地區稱為【】。|陽光帶/太陽帶
+美國加州著名的高科技產業聚集區為【】。|矽谷/硅谷
+美國頁岩油氣開採常結合水平鑽井與【】。|水力壓裂/水力壓裂法
+美國東北部重要都市帶由波士頓延伸至【】。|華盛頓/華盛頓特區
+歐洲聯盟英文簡稱為【】。|EU
+歐盟部分成員國使用的共同貨幣為【】。|歐元
+2016年舉行脫歐公投的國家是【】。|英國
+歐洲允許成員間自由通行的重要協定稱為【】。|申根協定/申根公約
+法國主要的低碳發電來源之一為【】。|核能/核能發電/核電
+北溪天然氣管線主要連接俄羅斯與【】。|德國
+北海沿岸利用強勁海風發展【】。|離岸風電/離岸風力發電/海上風電
+全球暖化使北極海冰融化，促進【】航道發展。|北極/北極海
+澳洲人口主要集中於【】沿海。|東南/東南部
+澳洲與北半球季節相反，可以提供反季節【】產品。|農/農業
+紐西蘭以戰舞聞名的原住民族為【】。|毛利人/毛利族/毛利
+拉丁美洲土地集中於少數地主手中的制度稱為【】。|大地主制/大地主制度/大莊園制
+都市人口迅速增加，但產業與基礎建設不足，稱為【】。|假性都市化/過度都市化
+巴西、阿根廷等國成立的南方共同市場英文簡稱為【】。|MERCOSUR
+巴西亞馬遜雨林砍伐常為了擴張牧場及種植【】。|黃豆/大豆
+阿根廷適合大規模畜牧與農業的草原稱為【】。|彭巴草原/潘帕斯草原/彭巴
+南美洲西側主要山脈為【】。|安地斯山脈/安第斯山脈
+西非象牙海岸與迦納盛產的巧克力原料是【】。|可可/可可豆
+撒哈拉沙漠南緣容易受到荒漠化威脅的過渡帶稱為【】。|薩赫爾/薩赫勒/沙赫爾/沙赫耳
+非洲人口最多的國家是【】。|奈及利亞/尼日利亞
+非洲人口轉型多數仍處於人口快速【】階段。|成長/增加/擴張
+`
+},
+
+{
+name:"書信用語",
+subject:"國文",
+icon:"✉️",
+desc:"提稱語、祝候語與末啟語",
+data:`
+寫信給父母或祖父母，常用的提稱語為【】。|膝下
+寫給父母，表示在父母膝前承教的提稱語是【】。|膝下
+寫信給一般長輩，可使用尊【】。|鑒/鑑
+寫信給長輩，以鈞字開頭的提稱語為【】。|鈞鑒/鈞鑑
+平輩之間常使用臺【】。|鑒/鑑
+平輩之間可使用惠【】。|鑒/鑑
+平輩之間，以大字開頭的提稱語為【】。|大鑒/大鑑
+寫給晚輩，表示希望對方知悉，可使用【】。（末字為之）|知之
+寫給晚輩，表示如同當面相見，可使用【】。|如晤
+寫給父母的祝候語可使用敬請福【】。|安
+寫給一般長輩可使用敬請【】安。（崇敬之意）|崇
+平輩間問候近況可使用順頌【】祺。（取近況之意）|近
+平輩間問候時節可使用順頌【】祺。（取時節之意）|時
+寫給師長常用敬請【】安。（取傳道之意）|道
+寫給老師可使用敬請【】安。（取教育之意）|教
+敬請道安通常適用於【】。|老師/教師/師長
+寫給軍人常用敬請【】安。|勛/勳
+寫給商界人士可使用敬頌【】祺。|籌
+敬頌籌祺適用於【】。|商人/商界人士/商業人士/生意人
+寫給女性友人常用敬頌【】祺。（取賢淑之意）|淑
+寫給同學可用【】安。（取文房四寶之一）|硯
+寫給父母的末啟語可用叩【】。|上/首/稟
+晚輩寫給長輩的末啟語可用敬【】。（表示呈上）|上
+平輩之間的末啟語可用敬【】。（表示開陳）|啟
+長輩寫給晚輩，表示親筆告知可用手【】。|諭
+寫信給晚輩，表示親筆書寫可用手【】。（書寫之意）|書
+書信中，放在收信人稱謂之後的敬語稱為【】。|提稱語/提稱
+書信末尾用來祝福收信人的用語稱為【】。|祝候語/祝頌語/祝候
+署名之後表示書信結束的用語稱為【】。|末啟語/末啟
+`
+},
+
+{
+name:"詩詞曲比較",
+subject:"國文",
+icon:"🪶",
+desc:"古體詩、近體詩、詞與曲",
+data:`
+古體詩又稱為【】。|古風
+古詩與樂府詩依表中分類同屬【】。|古體詩/古體
+漢代採集民歌、管理音樂的官署稱為【】。|樂府
+樂府詩興盛的重要早期朝代為【】。|漢代/漢朝/漢
+與古體詩相對的近體詩又稱【】。|今體詩/今體
+近體詩依常見形式分為絕句與【】。|律詩
+近體詩格律成熟並盛行於【】。|唐代/唐朝/唐
+古體詩與近體詩中，句數較不受限制的是【】。|古體詩/古風
+古體詩與近體詩中，字數較自由的是【】。|古體詩/古風
+絕句全詩共有【】句。|4/四
+律詩一般共有【】句。|8/八
+五言絕句每句有【】個字。|5/五
+七言絕句每句有【】個字。|7/七
+五言絕句全詩共有【】字。|20/二十
+七言絕句全詩共有【】字。|28/二十八
+五言律詩全詩共有【】字。|40/四十
+七言律詩全詩共有【】字。|56/五十六
+一首四句、共20字的近體詩稱為【】。|五言絕句/五絕
+一首四句、共28字的近體詩稱為【】。|七言絕句/七絕
+一首八句、共40字的近體詩稱為【】。|五言律詩/五律
+一首八句、共56字的近體詩稱為【】。|七言律詩/七律
+律詩每兩句稱為一【】。|聯
+八句律詩共有【】聯。|4/四
+律詩第一、二句稱為【】。|首聯
+律詩第三、四句稱為【】。|頷聯
+律詩第五、六句稱為【】。|頸聯
+律詩第七、八句稱為【】。|尾聯
+律詩通常要求頷聯與【】對仗。|頸聯
+律詩通常要求第幾聯和第三聯對仗？第【】聯。|2/二
+上下句字數相等、詞性相應、結構相似稱為【】。|對仗/對偶
+絕句是否一定要對仗？【】。|不必/不一定/不用/不需要/否/不須
+古體詩是否嚴格要求對仗？【】。|否/不必/不需要/不要求/不用
+古體詩對平仄的限制較為【】。|寬鬆/自由/寬
+近體詩對平仄的要求較為【】。|嚴格/嚴謹
+近體詩平仄常見口訣為一三五不論，二四六【】。|分明
+近體詩一般在【】數句末押韻。|偶/雙
+近體詩除偶數句外，第【】句也可以押韻。|1/一
+近體詩通常全篇不換韻，稱為【】。|一韻到底
+古體詩中途可以更換韻腳，稱為【】。|換韻/轉韻
+古體詩與近體詩相比，可以中途換韻的是【】。|古體詩/古風
+唐詩、宋【】、元曲。|詞
+詞受到隋唐燕樂等音樂影響，盛行於【】。|宋代/宋朝/宋
+詞的別稱為詩【】。|餘/余
+詞因句子長短不一，又稱為【】。|長短句
+詞又稱曲子【】。|詞
+規定一首詞句數、字數、平仄的格式名稱叫【】。|詞牌/詞牌名
+詞的句數主要依照【】規定。|詞牌/詞牌名/詞譜
+依常見字數分類，詞可分為小令、中調與【】。|長調
+詞在58字以內稱為【】。|小令
+詞在59至90字之間稱為【】。|中調
+詞在91字以上稱為【】。|長調
+小令最多有【】字。|58/五十八
+中調最少有【】字。|59/五十九
+中調最多有【】字。|90/九十
+長調最少有【】字。|91/九十一
+一首58字的詞屬於【】。|小令
+一首59字的詞屬於【】。|中調
+一首90字的詞屬於【】。|中調
+一首91字的詞屬於【】。|長調
+一首100字的詞屬於【】。|長調
+雙調詞通常分為上片與【】。|下片/下闋
+詞的上下片又可稱為上下【】。|闋
+詞的平仄、對仗及押韻主要依照【】規定。|詞牌/詞譜
+有些詞牌可以一韻到底，有些詞牌可以【】。|換韻/轉韻
+曲最盛行的朝代為【】。|元代/元朝/元
+曲的別稱之一為詞【】。|餘/余
+元曲主要分為散曲與【】。|雜劇/元雜劇
+散曲主要分為小令與【】。|散套/套數/套曲
+由多支曲子連綴而成的散曲稱為【】。|散套/套數/套曲
+元曲中具有人物、情節及舞臺演出的形式稱為【】。|雜劇/元雜劇
+依圖片分類，與北曲相對、和傳奇相關的曲體為【】。|南曲
+曲的基本句式與格律依照【】規定。|曲牌/曲牌名
+天淨沙屬於一種【】。|曲牌/曲牌名
+作曲時可以在正字之外增加的字稱為【】。|襯字
+詞與曲相比，哪一種可以添加襯字？【】。|曲/元曲/散曲
+詞與曲相比，哪一種語言通常更口語、生動？【】。|曲/元曲/散曲
+小令除了是詞的字數分類，也屬於【】的一種形式。|散曲
+北曲同一韻部的平聲和仄聲可以互相押韻，稱為【】。|平仄通押/平仄通韻
+重複使用同一個韻字稱為【】。|重韻
+詩、詞、曲中，較不避忌重韻的是【】。|曲/元曲/散曲
+詩、詞、曲中，以詞牌規定形式的是【】。|詞
+詩、詞、曲中，以曲牌規定形式的是【】。|曲
+五言七言、四句八句、嚴格格律通常是【】的特色。|近體詩/今體詩
+句子長短參差、依詞牌填寫的是【】。|詞
+句式可以增加襯字、語言通俗活潑的是【】。|曲/元曲/散曲
+`
+}
+
+];
+
+/* ==================================
+   以下是網站主要功能
+================================== */
+
+const app=document.getElementById("app");
+
+let questions=[];
+
+database.forEach((topic,index)=>{
+ topic.questions=[];
+
+ topic.data.trim().split("\n").forEach(line=>{
+  if(!line.includes("|"))return;
+
+  let parts=line.split("|");
+
+  let item={
+   id:questions.length,
+   topic:index,
+   text:parts[0].trim(),
+   answers:parts[1].trim().split("/")
+  };
+
+  questions.push(item);
+  topic.questions.push(item.id);
+ });
+});
+
+const KEY="rixi-study-final-v3";
+
+function today(){
+ const d=new Date();
+ return d.getFullYear()+"-"+
+ (d.getMonth()+1)+"-"+d.getDate();
+}
+
+let state={
+ wrong:[],
+ mastered:[],
+ total:0,
+ correct:0,
+ day:today(),
+ daily:0,
+ size:10,
+ sessions:{}
+};
+
+let storageAvailable=true;
+
+try{
+ let old=localStorage.getItem(KEY);
+ if(old){
+  state={...state,...JSON.parse(old)};
+ }
+}catch(e){
+ storageAvailable=false;
+}
+
+let category="全部";
+let currentTopic=null;
+let session=null;
+let reviewFilter=false;
+
+function save(){
+ try{
+  localStorage.setItem(KEY,JSON.stringify(state));
+ }catch(e){
+  storageAvailable=false;
+ }
+
+ document.getElementById("wrongCount").textContent=
+ state.wrong.length;
+}
+
+function checkDay(){
+ if(state.day!==today()){
+  state.day=today();
+  state.daily=0;
+ }
+}
+
+function esc(text){
+ return String(text??"")
+ .replaceAll("&","&amp;")
+ .replaceAll("<","&lt;")
+ .replaceAll(">","&gt;")
+ .replaceAll('"',"&quot;")
+ .replaceAll("'","&#39;");
+}
+
+function normalize(text){
+ return String(text??"")
+ .normalize("NFKC")
+ .toLowerCase()
+ .replace(/[\s，。、！？「」『』《》·・﹒：；]/g,"")
+ .replaceAll("台","臺")
+ .replaceAll("鑑","鑒");
+}
+
+function isCorrect(id){
+ const answer=session.answers[id]||"";
+ return questions[id].answers.some(
+  a=>normalize(a)===normalize(answer)
+ );
+}
+
+function shuffle(array){
+ let a=[...array];
+
+ for(let i=a.length-1;i>0;i--){
+  let j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+
+ return a;
+}
+
+function topPage(){
+ window.scrollTo({
+  top:0,
+  behavior:"instant"
+ });
+}
+
+function hero(title,subtitle,label){
+ return `
+ <div class="hero">
+  <div class="hero-content">
+   <small>${label}</small>
+   <h1>${title}</h1>
+   <p>${subtitle}</p>
+  </div>
+
+  <svg viewBox="0 0 330 170"
+   xmlns="http://www.w3.org/2000/svg">
+
+   <circle cx="235" cy="57" r="37"
+    fill="#edbc72"/>
+
+   <path d="M0 170 L50 125 L82 130
+    L150 70 L185 104 L215 82
+    L260 115 L330 55 L330 170 Z"
+    fill="#bfd7c8"/>
+
+   <path d="M0 170 L72 146 L140 105
+    L181 126 L246 85 L290 98
+    L330 86 L330 170 Z"
+    fill="#8db7a2"/>
+
+   <path d="M50 170 L139 139 L190 135
+    L268 103 L295 113 L330 96 L330 170 Z"
+    fill="#568e7b"/>
+
+   <path d="M100 170 Q160 160 219 142
+    T330 120 L330 170 Z"
+    fill="#316b5a"/>
+
+   <g fill="#285949">
+    <path d="M278 31 L281 44
+     Q289 51 299 49 L293 55
+     H263 L257 49 Q268 51 275 44Z"/>
+
+    <rect x="268" y="54" width="20" height="16"/>
+
+    <path d="M266 65 Q258 72 250 69
+     L258 77 H298 L306 69
+     Q297 72 290 65Z"/>
+
+    <rect x="264" y="76" width="28" height="17"/>
+
+    <path d="M262 89 Q252 96 243 93
+     L252 101 H304 L313 93
+     Q303 96 294 89Z"/>
+
+    <rect x="260" y="100" width="36" height="35"/>
+
+    <rect x="274" y="110" width="8" height="16"
+     fill="#f2c37a"/>
+   </g>
+
+   <g stroke="#467463" stroke-width="2" fill="none">
+    <path d="M123 41 Q131 41 136 47 Q140 39 148 38"/>
+    <path d="M158 28 Q165 27 169 33 Q173 27 179 26"/>
+    <path d="M168 55 Q174 54 178 59 Q182 53 188 52"/>
+   </g>
+
+  </svg>
+ </div>`;
+}
+
+function home(){
+ checkDay();
+ save();
+
+ currentTopic=null;
+ session=null;
+
+ let accuracy=state.total
+ ?Math.round(state.correct/state.total*100)
+ :0;
+
+ const tabs=["全部","歷史","公民","地理","國文"];
+
+ app.innerHTML=`
+
+ ${hero(
+ "今天也來複習吧",
+ "選一個主題，開始今天的練習。",
+ "DAILY STUDY"
+ )}
+
+ <div class="stats">
+  <div class="stat">
+   <strong>${state.daily}</strong>
+   <span>今日練習</span>
+  </div>
+
+  <div class="stat">
+   <strong>${accuracy}%</strong>
+   <span>累積正確率</span>
+  </div>
+
+  <div class="stat">
+   <strong>${state.mastered.length}</strong>
+   <span>已掌握題數</span>
+  </div>
+ </div>
+
+ ${!storageAvailable?
+ '<div class="notice">目前瀏覽器無法儲存進度，關閉頁面後紀錄可能消失。</div>':""}
+
+ <div class="card">
+  <div class="row">
+   <div>
+    <strong>每回練習題數</strong>
+    <div class="muted">隨機抽題，不重複出題</div>
+   </div>
+
+   <select onchange="changeSize(this.value)">
+    ${[5,10,15,20,30,9999].map(n=>`
+     <option value="${n}"
+     ${state.size===n?"selected":""}>
+     ${n===9999?"全部":n+" 題"}
+     </option>
+    `).join("")}
+   </select>
+  </div>
+
+  <button class="primary full"
+   style="margin-top:16px"
+   onclick="openTopic(-2)">
+   ✦ 全科隨機挑戰
+  </button>
+ </div>
+
+ <div class="section-title">
+  <h2>選擇複習主題</h2>
+  <small>${database.length} 主題 · ${questions.length} 題</small>
+ </div>
+
+ <div class="tabs">
+ ${tabs.map(t=>`
+  <button
+   class="${category===t?"active":""}"
+   onclick="setCategory('${t}')">
+   ${t}
+  </button>
+ `).join("")}
+ </div>
+
+ <div class="topics">
+ ${database.map((t,i)=>{
+
+  if(category!=="全部"&&category!==t.subject){
+   return "";
+  }
+
+  let mastered=t.questions.filter(
+   id=>state.mastered.includes(id)
+  ).length;
+
+  let percent=Math.round(
+   mastered/t.questions.length*100
+  );
+
+  let pending=state.sessions[i]&&
+   !state.sessions[i].ended;
+
+  return `
+  <button class="topic" onclick="openTopic(${i})">
+
+   <div class="topic-icon">${t.icon}</div>
+
+   <div class="topic-name">${t.name}</div>
+
+   <div class="topic-desc">${t.desc}</div>
+
+   <div class="topic-count">
+    <span>${mastered}/${t.questions.length} 題</span>
+    <span>${pending?"繼續作答":percent+"%"}</span>
+   </div>
+
+   <div class="mini-bar">
+    <div style="width:${percent}%"></div>
+   </div>
+
+  </button>`;
+ }).join("")}
+ </div>
+
+ <div class="card">
+  <div class="row">
+   <div>
+    <strong>📕 我的錯題本</strong>
+    <div class="muted">
+    還有 ${state.wrong.length} 題需要加強
+    </div>
+   </div>
+
+   <button class="secondary"
+    onclick="wrongMode()">
+    重練
+   </button>
+  </div>
+ </div>
+
+ <details>
+  <summary>學習紀錄與設定</summary>
+
+  <p class="muted">
+   累積作答 ${state.total} 題<br>
+   累積答對 ${state.correct} 題<br>
+   題庫總數 ${questions.length} 題<br>
+   學習紀錄只保存在目前的瀏覽器中。
+  </p>
+
+  <button class="text-btn incorrect"
+   onclick="resetAll()">
+   清除所有學習紀錄
+  </button>
+ </details>
+ `;
+
+ topPage();
+}
+
+function setCategory(c){
+ category=c;
+ home();
+
+ const tabs=document.querySelector(".tabs");
+
+ if(tabs){
+  tabs.scrollIntoView({
+   block:"nearest"
+  });
+ }
+}
+
+function changeSize(value){
+ state.size=Number(value);
+ save();
+}
+
+function getPool(index){
+ if(index===-1)return [...state.wrong];
+ if(index===-2)return questions.map(q=>q.id);
+ return database[index].questions;
+}
+
+function topicName(){
+ if(currentTopic===-1)return "錯題重練";
+ if(currentTopic===-2)return "全科隨機挑戰";
+ return database[currentTopic].name;
+}
+
+function openTopic(index){
+ const existing=state.sessions[index];
+
+ if(existing&&!existing.ended){
+
+  currentTopic=index;
+  session=existing;
+  renderQuestion();
+  return;
+ }
+
+ start(index);
+}
+
+function start(index,custom=null){
+
+ const pool=custom||getPool(index);
+
+ if(!pool.length){
+  alert("目前沒有需要練習的題目！");
+  return;
+ }
+
+ currentTopic=index;
+
+ let ids=shuffle(pool);
+
+ if(!custom){
+  ids=ids.slice(0,state.size);
+ }
+
+ session={
+  ids:ids,
+  position:0,
+  answers:{},
+  hints:{},
+  ended:false
+ };
+
+ state.sessions[index]=session;
+
+ save();
+ renderQuestion();
+}
+
+function wrongMode(){
+
+ if(!state.wrong.length){
+  alert("目前沒有錯題！繼續保持！");
+  return;
+ }
+
+ openTopic(-1);
+}
+
+function newRound(){
+
+ if(!session.ended&&
+ Object.values(session.answers).some(v=>v.trim())){
+  if(!confirm("重新出題會清除本回填答，確定繼續嗎？")){
+   return;
+  }
+ }
+
+ if(currentTopic===-1&&!state.wrong.length){
+  home();
+  return;
+ }
+
+ start(currentTopic);
+}
+
+function renderQuestion(){
+
+ if(session.ended){
+  renderResult();
+  return;
+ }
+
+ let index=session.position;
+ let id=session.ids[index];
+ let q=questions[id];
+
+ let total=session.ids.length;
+
+ let value=session.answers[id]||"";
+
+ let count=session.ids.filter(
+  i=>session.answers[i]?.trim()
+ ).length;
+
+ let last=index===total-1;
+
+ let source=database[q.topic];
+
+ let questionText=esc(q.text).replace(
+  "【】",
+  `<span class="blank" id="blank">${esc(value)||"　"}</span>`
+ );
+
+ app.innerHTML=`
+
+ <div class="row">
+  <button class="text-btn" onclick="home()">
+   ← 回主題選單
+  </button>
+
+  <button class="text-btn" onclick="newRound()">
+   ↻ 重新出題
+  </button>
+ </div>
+
+ ${hero(
+ topicName(),
+ source.desc,
+ source.subject+" / "+source.name
+ )}
+
+ <div class="card">
+
+  <div class="row">
+   <span class="tag">填空練習</span>
+
+   <strong>
+    ${index+1}
+    <span class="muted">/ ${total} 題</span>
+   </strong>
+  </div>
+
+  <div class="progress">
+   <div style="width:${(index+1)/total*100}%"></div>
+  </div>
+
+  <div class="question">
+   ${questionText}
+  </div>
+
+  <input
+   id="answer"
+   class="answer"
+   type="text"
+   autocomplete="off"
+   autocorrect="off"
+   spellcheck="false"
+   enterkeyhint="${last?"done":"next"}"
+   placeholder="輸入你的答案"
+   value="${esc(value)}"
+   oninput="updateAnswer(this.value)"
+  >
+
+  <div class="row">
+   <button class="hint" id="hint"
+    onclick="showHint()">
+    ${session.hints[id]?hintText(id):"☼ 看提示"}
+   </button>
+
+   <button class="text-btn"
+    onclick="nextQuestion()">
+    ${last?"交卷":"先略過 ›"}
+   </button>
+  </div>
+
+  <div class="actions">
+
+   <button class="secondary"
+    ${index===0?"disabled":""}
+    onclick="goQuestion(${index-1})">
+    上一題
+   </button>
+
+   <button class="primary"
+    onclick="nextQuestion()">
+    ${last?"交卷對答案":"下一題 →"}
+   </button>
+
+  </div>
+
+ </div>
+
+ <details>
+  <summary>
+   答題卡 · 已填
+   <span id="filledCount">${count}</span>
+   / ${total}
+  </summary>
+
+  <div class="grid">
+  ${session.ids.map((qid,i)=>`
+   <button
+    id="grid${qid}"
+    class="${session.answers[qid]?.trim()?"filled":""}
+    ${i===index?"current":""}"
+    onclick="goQuestion(${i})">
+    ${i+1}
+   </button>
+  `).join("")}
+  </div>
+
+ </details>
+
+ <div class="row">
+  <span class="muted">作答進度自動保存</span>
+
+  <button class="text-btn" onclick="submitQuiz()">
+   提早交卷 →
+  </button>
+ </div>
+ `;
+
+ document.getElementById("answer")
+ .addEventListener("keydown",function(e){
+
+  if(e.key==="Enter"&&
+  !e.isComposing&&e.keyCode!==229){
+
+   e.preventDefault();
+
+   if(last){
+    this.blur();
+   }else{
+    nextQuestion();
+   }
+  }
+ });
+
+ save();
+ topPage();
+}
+
+function updateAnswer(value){
+
+ let id=session.ids[session.position];
+
+ session.answers[id]=value;
+
+ document.getElementById("blank")
+ .textContent=value||"　";
+
+ document.getElementById("grid"+id)
+ .classList.toggle("filled",!!value.trim());
+
+ document.getElementById("filledCount")
+ .textContent=session.ids.filter(
+  i=>session.answers[i]?.trim()
+ ).length;
+
+ save();
+}
+
+function hintText(id){
+
+ let a=questions[id].answers[0];
+
+ if(a.length===1){
+  return "提示：答案為 1 個字";
+ }
+
+ return "提示："+a.length+" 字，開頭是「"+a[0]+"」";
+}
+
+function showHint(){
+
+ let id=session.ids[session.position];
+
+ session.hints[id]=true;
+
+ document.getElementById("hint")
+ .textContent=hintText(id);
+
+ save();
+}
+
+function goQuestion(i){
+
+ if(i<0||i>=session.ids.length)return;
+
+ session.position=i;
+
+ save();
+ renderQuestion();
+}
+
+function nextQuestion(){
+
+ if(session.position===session.ids.length-1){
+  submitQuiz();
+ }else{
+  goQuestion(session.position+1);
+ }
+}
+
+function submitQuiz(){
+
+ if(session.ended)return;
+
+ let missing=session.ids.filter(
+  id=>!session.answers[id]?.trim()
+ ).length;
+
+ if(missing){
+
+  if(!confirm(
+   "還有 "+missing+" 題未填寫，交卷後會列入錯題。確定交卷嗎？"
+  )){
+   return;
+  }
+ }
+
+ checkDay();
+
+ let wrongSet=new Set(state.wrong);
+ let masteredSet=new Set(state.mastered);
+
+ let correct=0;
+
+ session.ids.forEach(id=>{
+
+  if(isCorrect(id)){
+   correct++;
+   wrongSet.delete(id);
+   masteredSet.add(id);
+  }else{
+   wrongSet.add(id);
+   masteredSet.delete(id);
+  }
+ });
+
+ state.wrong=[...wrongSet];
+ state.mastered=[...masteredSet];
+
+ state.total+=session.ids.length;
+ state.correct+=correct;
+ state.daily+=session.ids.length;
+
+ session.ended=true;
+ session.score=correct;
+
+ reviewFilter=false;
+
+ save();
+ renderResult();
+}
+
+function renderResult(){
+
+ let total=session.ids.length;
+
+ let correct=session.ids.filter(
+  id=>isCorrect(id)
+ ).length;
+
+ let wrong=total-correct;
+
+ let percent=Math.round(correct/total*100);
+
+ let message=
+ percent===100?"全部答對！太棒了！":
+ percent>=80?"表現很好，繼續保持！":
+ percent>=60?"再複習一下就更穩了！":
+ "把錯題再練一次吧！";
+
+ app.innerHTML=`
+
+ <div class="row">
+  <button class="text-btn" onclick="home()">
+   ← 回主題選單
+  </button>
+
+  <span class="muted">${topicName()}</span>
+ </div>
+
+ <div class="card center">
+
+  <div class="tag">本回練習完成</div>
+
+  <div class="result-circle"
+   style="--percent:${percent}%">
+
+   <div class="result-inner">
+    <strong>${percent}%</strong>
+    <small class="muted">正確率</small>
+   </div>
+
+  </div>
+
+  <h2 style="margin:8px 0">${message}</h2>
+
+  <div class="stats">
+   <div class="stat">
+    <strong>${total}</strong>
+    <span>總題數</span>
+   </div>
+
+   <div class="stat">
+    <strong style="color:#2b8262">${correct}</strong>
+    <span>答對</span>
+   </div>
+
+   <div class="stat">
+    <strong style="color:#b95745">${wrong}</strong>
+    <span>待加強</span>
+   </div>
+  </div>
+
+  <div class="actions">
+
+   <button class="primary" onclick="newRound()">
+    再來一回
+   </button>
+
+   ${wrong?`
+    <button class="secondary" onclick="retryWrong()">
+     重練錯題 ${wrong}
+    </button>
+   `:""}
+
+  </div>
+
+  <button class="text-btn full"
+   style="margin-top:10px"
+   onclick="home()">
+   選擇其他主題
+  </button>
+
+ </div>
+
+ <div class="card">
+
+  <div class="row">
+   <strong>逐題檢討</strong>
+
+   <button class="text-btn"
+    onclick="toggleReview()">
+    ${reviewFilter?"顯示全部":"只看錯題"}
+   </button>
+  </div>
+
+  ${session.ids.map((id,i)=>{
+
+   let q=questions[id];
+   let correct=isCorrect(id);
+
+   if(reviewFilter&&correct)return "";
+
+   let answer=session.answers[id]||"";
+
+   let text=esc(q.text).replace(
+    "【】",
+    `<strong class="correct">【${esc(q.answers[0])}】</strong>`
+   );
+
+   return `
+   <div class="review">
+
+    <div class="row">
+     <span class="${correct?"correct":"incorrect"}">
+      ${correct?"✓ 答對":"✕ "+(answer.trim()?"答錯":"未作答")}
+      · 第 ${i+1} 題
+     </span>
+
+     <span class="muted">
+      ${database[q.topic].name}
+     </span>
+    </div>
+
+    <p>${text}</p>
+
+    <div class="${correct?"correct-bg":"wrong-bg"}">
+     你的答案：${esc(answer)||"未填寫"}
+    </div>
+
+    ${!correct?`
+     <div class="correct-bg">
+      正確答案：${esc(q.answers[0])}
+     </div>
+    `:""}
+
+    ${q.answers.length>1?`
+     <div class="muted">
+      其他可接受答案：
+      ${q.answers.slice(1).map(esc).join("、")}
+     </div>
+    `:""}
+
+    ${session.hints[id]?`
+     <div class="muted">☼ 本題曾使用提示</div>
+    `:""}
+
+   </div>
+   `;
+  }).join("")}
+
+  ${reviewFilter&&!wrong?
+   '<p class="center correct">這一回沒有錯題！</p>':""}
+
+ </div>
+
+ <button class="primary full" onclick="home()">
+  回主題選單
+ </button>
+ `;
+
+ save();
+ topPage();
+}
+
+function toggleReview(){
+ reviewFilter=!reviewFilter;
+ renderResult();
+}
+
+function retryWrong(){
+
+ let wrong=session.ids.filter(
+  id=>!isCorrect(id)
+ );
+
+ if(!wrong.length){
+  alert("全部答對囉！");
+  return;
+ }
+
+ start(-1,wrong);
+}
+
+function resetAll(){
+
+ if(!confirm(
+ "確定要清除所有作答紀錄、錯題與學習進度嗎？此操作無法復原。"
+ )){
+  return;
+ }
+
+ state={
+  wrong:[],
+  mastered:[],
+  total:0,
+  correct:0,
+  day:today(),
+  daily:0,
+  size:10,
+  sessions:{}
+ };
+
+ save();
+ home();
+}
+
+home();
+
+</script>
+
+</body>
+</html>
