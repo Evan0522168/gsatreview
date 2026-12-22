@@ -2898,5 +2898,1678 @@ save();
 home();
 
 </script>
+<!-- 日習：數學筆記、公式背誦、原版介面更新 -->
+<style>
+:root{
+  --study-green:#215e50;
+  --study-dark:#204c41;
+  --study-paper:#fffefa;
+  --study-bg:#f7f6ef;
+  --study-line:#dce5d9;
+  --study-soft:#eaf2e7;
+}
+
+body{
+  background:var(--study-bg);
+  overflow-x:hidden;
+}
+
+#app{
+  width:100%;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+
+#app .hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:#deece1;
+  color:#194b41;
+  border-radius:24px;
+  padding:24px 20px 108px;
+  margin:16px 0;
+}
+
+#app .hero
+
+#app .hero h2{
+  color:#194b41;
+  font-size:25px;
+  font-weight:800;
+  margin:6px 0;
+  position:relative;
+  z-index:2;
+  max-width:100%;
+}
+
+#app .hero small{
+  color:#577c6c;
+  letter-spacing:2px;
+  font-size:11px;
+  position:relative;
+  z-index:2;
+}
+
+#app .hero p{
+  position:relative;
+  z-index:2;
+  color:#436b5b;
+  font-size:14px;
+  line-height:1.8;
+  max-width:100%;
+}
+
+.study-art{
+  position:absolute;
+  width:100%;
+  bottom:0;
+  right:0;
+  height:110px;
+  pointer-events:none;
+  z-index:1;
+}
+
+#app .grid{
+  display:grid;
+  grid-template-columns:
+  repeat(auto-fit,minmax(min(154px,100%),1fr));
+  gap:12px;
+}
+
+#app .tile{
+  min-width:0;
+  height:auto;
+  min-height:145px;
+  padding:18px 15px;
+  border-radius:19px;
+  background:#fffefa;
+  text-align:left;
+  border:1px solid #dce5d9;
+  box-shadow:0 3px 8px #24483d04;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+
+#app .tile b{
+  display:block;
+  font-size:17px;
+  line-height:1.6;
+}
+
+#app .tile small{
+  display:block;
+  line-height:1.7;
+  margin-top:5px;
+}
+
+#app button{
+  white-space:normal;
+  overflow-wrap:anywhere;
+  touch-action:manipulation;
+}
+
+#app .chip{
+  touch-action:none;
+}
+
+.mathbox{
+  background:#fffefa;
+  border:1px solid #dce5d9;
+  border-radius:20px;
+  padding:19px;
+  margin:15px 0;
+  min-width:0;
+  width:100%;
+}
+
+.mathbox h3{
+  font-size:18px;
+  margin:8px 0;
+  line-height:1.7;
+}
+
+.mathbox p{
+  line-height:1.95;
+  font-size:16px;
+  margin:10px 0;
+}
+
+.mathbox small{
+  display:block;
+  color:#6b8776;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.mathline{
+  width:100%;
+  display:block;
+  text-align:left;
+  border:1px solid #dce5d9;
+  background:#fffefa;
+  padding:13px 15px;
+  margin:11px 0;
+  border-radius:14px;
+  min-height:49px;
+  font-size:16px;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+
+.mathprimary{
+  background:#285e50!important;
+  color:#fff!important;
+  border-color:#285e50!important;
+}
+
+.mathsoft{
+  background:#edf3e9!important;
+  color:#285e50!important;
+  border:1px dashed #9db9a2!important;
+}
+
+.mathformula{
+  display:block;
+  width:100%;
+  max-width:100%;
+  background:#edf4e9;
+  border-radius:15px;
+  padding:19px 15px;
+  margin:14px 0;
+  font-family:Georgia,"Times New Roman",
+  "PingFang TC",serif;
+  font-size:19px;
+  line-height:2;
+  color:#174c40;
+  white-space:pre-line;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+
+.mathnote{
+  border-left:3px solid #94b49d;
+  background:#eef3eb;
+  padding:13px 16px;
+  border-radius:0 14px 14px 0;
+  margin:15px 0;
+  font-size:15px;
+  line-height:1.9;
+}
+
+.mathnav{
+  display:grid;
+  grid-template-columns:
+  repeat(auto-fit,minmax(min(132px,100%),1fr));
+  gap:9px;
+  margin:15px 0;
+}
+
+.mathnav button{
+  width:100%;
+  min-width:0;
+  min-height:48px;
+  padding:12px 8px;
+  font-size:15px;
+}
+
+.mathlabel{
+  display:inline-block;
+  color:#65806e;
+  font-size:12px;
+  letter-spacing:1.2px;
+  margin-bottom:7px;
+}
+
+.mathprogress{
+  background:#fffefa;
+  border:1px solid #dce5d9;
+  border-radius:16px;
+  margin:14px 0;
+  padding:15px;
+}
+
+.mathprogress progress{
+  display:block;
+  width:100%;
+  margin-top:9px;
+  height:8px;
+}
+
+.mathknown{
+  background:#e4f2e7!important;
+  color:#276449!important;
+}
+
+.mathchapter{
+  font-size:19px;
+  font-weight:700;
+  line-height:1.65;
+  margin:8px 0;
+}
+
+.mathread{
+  font-size:16px;
+  line-height:2;
+}
+
+.mathdivider{
+  height:1px;
+  background:#dce5d9;
+  margin:20px 0;
+}
+
+.mathsmall{
+  color:#728679;
+  font-size:13px;
+  line-height:1.8;
+}
+
+@media(max-width:360px){
+  #app .grid{
+    grid-template-columns:1fr;
+  }
+
+  .mathbox{
+    padding:15px;
+  }
+
+  .mathformula{
+    padding:15px 12px;
+    font-size:18px;
+  }
+}
+
+@media(min-width:700px){
+  .mathbox{
+    padding:25px;
+  }
+
+  .mathformula{
+    font-size:21px;
+  }
+
+  #app .hero{
+    padding:30px 28px 115px;
+  }
+}
+</style>
+
+<script>
+(()=>{
+"use strict";
+
+/* 原本的夕陽、山景、小塔插圖 */
+
+const landscape=`
+<svg class="study-art"
+viewBox="0 0 480 160"
+preserveAspectRatio="xMaxYMax meet"
+aria-hidden="true">
+
+<circle cx="367" cy="56" r="36" fill="#f3b969"/>
+
+<path fill="#bad5c5"
+d="M0 160L103 127 130 128 171 105
+197 109 260 65 290 75 306 74 340 96
+411 54 446 68 480 52V160"/>
+
+<path fill="#85b2a2"
+d="M58 160Q152 134 209 136L290 96
+325 107 376 79 392 85 440 61 480 77V160"/>
+
+<path fill="#528b7e"
+d="M187 160L265 129 313 126
+389 91 419 98 480 76V160"/>
+
+<path fill="#255f54"
+d="M242 160Q303 151 346 130
+T419 116L480 96V160"/>
+
+<g fill="#204e44" transform="translate(423 57)">
+<path d="
+M0 -19L2 -6Q10 3 17 0L11 5H-11
+L-17 0Q-10 3 -2 -6
+M-10 10Q-16 15 -21 12L-14 18H14
+L21 12Q16 15 10 10
+M-13 24Q-19 29 -25 26L-17 33H17
+L25 26Q19 29 13 24"/>
+<path d="
+M-9 4H9V12H-9
+M-11 17H11V26H-11
+M-14 32H14V60H-14"/>
+<path stroke="#edc17e"
+stroke-width="4"
+d="M-6 38v7M5 38v7"/>
+</g>
+
+<path stroke="#35665a"
+stroke-width="2"
+fill="none"
+d="M260 37q8 0 12 6 3-9 12-10
+M300 28q6 0 9 4 3-6 9-7
+M295 53q5 0 8 3 2-5 7-6"/>
+</svg>`;
+
+/* 數學資料
+#章節名稱
+@筆記頁數
+>閱讀重點
+公式名稱｜公式內容
+*/
+
+const mathRaw=`
+#實數與不等式
+@1–2
+>先確認數字的種類、根號內的限制及分母是否為零。絕對值可以視為數線上的距離。遇到最大值與最小值，使用不等式後一定要檢查等號成立的條件。
+根式與絕對值｜√(x²)＝|x|；√a√b＝√(ab)（a、b≥0）
+根與係數關係｜ax²＋bx＋c＝0，a≠0；α＋β＝−b/a；αβ＝c/a
+三項平方公式｜(a＋b＋c)²＝a²＋b²＋c²＋2(ab＋bc＋ca)
+立方和與立方差｜a³＋b³＝(a＋b)(a²−ab＋b²)；a³−b³＝(a−b)(a²＋ab＋b²)
+算幾不等式｜(a＋b)/2 ≥ √(ab)；a、b≥0；等號成立於 a＝b
+三角不等式｜||a|−|b|| ≤ |a＋b| ≤ |a|＋|b|
+柯西不等式｜(a²＋b²)(x²＋y²) ≥ (ax＋by)²；等號成立於 ay＝bx
+
+#多項式與函數
+@2–3
+>多項式除法先找除式的零點。遇到二次函數，先看開口方向、頂點與判別式。三次函數則可以反曲點作為中心觀察圖形。
+餘式與因式定理｜f(x) 除以 ax−b；餘式＝f(b/a)，a≠0；餘式為0表示整除
+二次函數判別式｜D＝b²−4ac；D＞0：兩相異實根；D＝0：重根；D＜0：無實根
+二次函數頂點｜x＝−b/(2a)；y＝−D/(4a)
+三次函數反曲點｜f(x)＝ax³＋bx²＋cx＋d；h＝−b/(3a)；k＝f(h)；反曲點為(h,k)
+函數圖形平移｜向右平移 h；向上平移 k；y＝f(x−h)＋k
+多項式零點與圖形｜奇數重根穿越x軸；偶數重根接觸後折返
+
+#直線與圓
+@3–4
+>直線先分清方向向量與法向量。圓和直線的位置關係，先求圓心到直線的距離，再與半徑比較。
+點斜式與截距式｜y−y₀＝m(x−x₀)；x/a＋y/b＝1；截距a、b不可為0
+直線一般式｜ax＋by＋c＝0；法向量＝(a,b)；方向向量＝(b,−a)
+點到直線距離｜d＝|ax₀＋by₀＋c| / √(a²＋b²)
+兩平行線距離｜d＝|c₁−c₂| / √(a²＋b²)；須先將a、b係數調整相同
+角平分線｜L₁ / √(a₁²＋b₁²)；＝±L₂ / √(a₂²＋b₂²)
+圓的標準式｜(x−h)²＋(y−k)²＝r²；圓心(h,k)，半徑r
+圓與直線｜d＜r：相交；d＝r：相切；d＞r：相離；弦長＝2√(r²−d²)
+已知斜率求圓切線｜y−k＝m(x−h)±r√(1＋m²)；鉛直切線為x＝h±r
+阿波羅尼斯圓｜PA/PB＝k，k＞0；k＝1為中垂線；k≠1為圓
+
+#指數與對數
+@4–5
+>指數與對數的底數必須大於零且不等於一。對數的真數必須大於零。底數介於零與一時，函數遞減，處理不等式要注意方向。
+指數律｜aˣ×aʸ＝a^(x＋y)；aˣ/aʸ＝a^(x−y)；(aˣ)ʸ＝a^(xy)
+對數定義｜logₐb＝x ⇔ aˣ＝b；a＞0，a≠1，b＞0
+對數運算律｜logₐ(xy)＝logₐx＋logₐy；logₐ(x/y)＝logₐx−logₐy；logₐ(xᵏ)＝k logₐx；x、y＞0
+換底公式｜logₐb＝log꜀b / log꜀a；＝ln b / ln a
+正整數的位數｜位數＝⌊log₁₀N⌋＋1
+指數與對數圖形｜y＝aˣ 與 y＝logₐx；互為反函數；對稱於y＝x；漸近線分別為y＝0、x＝0
+
+#數列、級數與求和
+@5–6、15
+>固定差使用等差數列，固定比使用等比數列。已知前n項和時，可以將相鄰兩個部分和相減得到通項。遇到分式求和時，優先考慮分項消去。
+等差數列第n項｜aₙ＝a₁＋(n−1)d
+等差級數｜Sₙ＝n(a₁＋aₙ)/2；＝n[2a₁＋(n−1)d]/2
+等比數列第n項｜aₙ＝a₁r^(n−1)
+等比級數｜Sₙ＝a₁(1−rⁿ)/(1−r)；r≠1；r＝1時，Sₙ＝na₁
+部分和求通項｜a₁＝S₁；aₙ＝Sₙ−Sₙ₋₁，n≥2
+複利公式｜終值＝P(1＋i)ⁿ；P為本金，i為每期利率
+自然數求和｜Σk＝n(n＋1)/2；k從1加至n
+平方求和｜Σk²＝n(n＋1)(2n＋1)/6
+立方求和｜Σk³＝[n(n＋1)/2]²
+連乘求和｜Σk(k＋1)＝n(n＋1)(n＋2)/3
+分項消去法｜1/[k(k＋1)]＝1/k−1/(k＋1)；從1加到n＝1−1/(n＋1)
+
+#數據分析
+@6–7、15
+>平均數與中位數描述資料的位置。標準差與四分位距描述資料的分散程度。資料平移不會改變標準差。相關係數描述線性關係，零相關仍可能存在非線性關係。
+平均成長率｜[(1＋r₁)…(1＋rₙ)]^(1/n)−1
+四分位距｜IQR＝Q₃−Q₁
+母體標準差｜σ＝√[Σ(xᵢ−μ)²/n]；＝√[(Σxᵢ²)/n−μ²]
+資料平移與伸縮｜Y＝aX＋b；μᵧ＝aμₓ＋b；σᵧ＝|a|σₓ
+標準化｜z＝(x−μ)/σ；標準化後平均數＝0；標準差＝1；原標準差須大於0
+1至n的母體標準差｜σ＝√[(n²−1)/12]
+相關係數｜r＝(Σxᵢyᵢ−nμₓμᵧ)/(nσₓσᵧ)；−1≤r≤1；兩組資料的標準差皆須非零
+迴歸直線｜ŷ−μᵧ＝m(x−μₓ)；m＝rσᵧ/σₓ；通過平均點(μₓ,μᵧ)
+
+#集合、機率與排列組合
+@7–8、15
+>排列考慮順序，組合不考慮順序。條件機率的分母是已知事件。獨立事件與互斥事件的意義不同，不能混用。
+充分與必要條件｜P ⇒ Q；P是Q的充分條件；Q是P的必要條件
+笛摩根律｜(A∪B)ᶜ＝Aᶜ∩Bᶜ；(A∩B)ᶜ＝Aᶜ∪Bᶜ
+三集合排容原理｜|A∪B∪C|＝|A|＋|B|＋|C|；−|A∩B|−|A∩C|−|B∩C|；＋|A∩B∩C|
+條件機率｜P(A∣B)＝P(A∩B)/P(B)；P(B)＞0
+獨立事件｜P(A∩B)＝P(A)P(B)
+全機率與貝氏定理｜P(B)＝ΣP(Aᵢ)P(B∣Aᵢ)；P(Aⱼ∣B)＝P(Aⱼ)P(B∣Aⱼ)/P(B)；Aᵢ為樣本空間的分割，條件分母須非零
+排列與組合｜P(n,k)＝n!/(n−k)!；C(n,k)＝n!/[k!(n−k)!]
+重複物排列｜n!/(n₁!n₂!…nₖ!)；各類數量總和為n
+巴斯卡與對稱性｜C(n,k)＋C(n,k＋1)＝C(n＋1,k＋1)；C(n,k)＝C(n,n−k)
+二項式定理｜(x＋y)ⁿ＝ΣC(n,k)x^(n−k)yᵏ；k從0到n；所有係數和＝2ⁿ
+相鄰與不相鄰｜相鄰先綁成一組再排組內；不相鄰可先排列其他物件再插空
+
+#三角比與平面幾何
+@8–9、14、16
+>邊a、b、c分別對角A、B、C。R代表外接圓半徑，r代表內切圓半徑，s代表半周長。遇到三邊先想餘弦定理或海龍公式；遇到邊角對應先想正弦定理。
+極座標｜x＝r cosθ；y＝r sinθ
+弧度、弧長與扇形｜π弧度＝180°；弧長＝rθ；扇形面積＝r²θ/2；θ須使用弧度
+三角比基本關係｜sin²θ＋cos²θ＝1；tanθ＝sinθ/cosθ；cosθ≠0
+正弦定理｜a/sin A＝b/sin B；＝c/sin C＝2R
+餘弦定理｜a²＝b²＋c²−2bc cos A
+三角形面積｜Δ＝ab sin C/2；＝abc/(4R)；＝rs
+海龍公式｜s＝(a＋b＋c)/2；Δ＝√[s(s−a)(s−b)(s−c)]
+中線定理｜M為BC中點；AB²＋AC²＝2(AM²＋BM²)
+平行四邊形定理｜AC²＋BD²＝2(AB²＋BC²)
+角平分線定理｜AP為角平分線，P在BC上；BP/PC＝AB/AC
+直角三角形內切圓｜r＝(a＋b−c)/2；c為斜邊
+
+#三角函數與和差角
+@9–10、14
+>和差角先辨認正弦、餘弦與正切。半角公式開根號後要依半角所在象限決定正負。正切公式必須檢查原式有定義且分母不為零。
+正弦和差角｜sin(α＋β)＝sinα cosβ＋cosα sinβ；sin(α−β)＝sinα cosβ−cosα sinβ
+餘弦和差角｜cos(α＋β)＝cosα cosβ−sinα sinβ；cos(α−β)＝cosα cosβ＋sinα sinβ
+正切和差角｜tan(α＋β)＝(tanα＋tanβ)/(1−tanα tanβ)；tan(α−β)＝(tanα−tanβ)/(1＋tanα tanβ)
+正弦倍角｜sin 2θ＝2sinθ cosθ
+餘弦倍角｜cos 2θ＝cos²θ−sin²θ；＝1−2sin²θ；＝2cos²θ−1
+正切倍角｜tan 2θ＝2tanθ/(1−tan²θ)
+正弦半角｜sin(θ/2)＝±√[(1−cosθ)/2]
+餘弦半角｜cos(θ/2)＝±√[(1＋cosθ)/2]
+正切半角｜tan(θ/2)＝sinθ/(1＋cosθ)
+正弦三倍角｜sin 3θ＝3sinθ−4sin³θ
+餘弦三倍角｜cos 3θ＝4cos³θ−3cosθ
+三角函數圖形｜y＝a sin(bx＋c)＋d；振幅＝|a|；週期＝2π/|b|；水平位移＝−c/b；中線y＝d；ab≠0
+正切函數｜tan x的週期為π；x＝π/2＋kπ時無定義；k為整數
+三角函數合成｜a sin x＋b cos x＝R sin(x＋φ)；R＝√(a²＋b²)；cosφ＝a/R；sinφ＝b/R；R＞0
+
+#行列式、矩陣與線性變換
+@10–11、15
+>矩陣運算前先看維度和乘法順序。判斷反矩陣是否存在，先計算行列式。以下矩陣使用分行表示不同橫列。
+二階行列式｜A＝[a,b／c,d]；D＝ad−bc
+克拉瑪公式｜x＝Dₓ/D；y＝Dᵧ/D；D≠0；以常數欄替換相應未知數係數欄
+行列式為零的方程組｜可能無解或有無限多解；齊次方程組至少有零解
+矩陣乘法｜(m×n)(n×p)＝m×p；通常AB≠BA
+二階反矩陣｜A⁻¹＝[d,−b／−c,a]/D；D＝ad−bc≠0
+反矩陣與乘積｜(AB)⁻¹＝B⁻¹A⁻¹；A、B皆須可逆
+行列式性質｜det(AB)＝det(A)det(B)；n階矩陣det(kA)＝kⁿdet(A)
+二階特徵恆等式｜A²−(a＋d)A＋DI＝0；D＝ad−bc
+對角化與次方｜A＝PDP⁻¹；Aⁿ＝PDⁿP⁻¹
+逆時針旋轉矩陣｜第一列：[cosθ,−sinθ]；第二列：[sinθ,cosθ]
+鏡射矩陣｜對與x軸夾角θ的過原點直線；第一列：[cos2θ,sin2θ]；第二列：[sin2θ,−cos2θ]
+伸縮與推移矩陣｜伸縮：[a,0／0,b]；水平推移：[1,k／0,1]
+線性變換後的面積｜新面積＝|det A| × 原面積
+轉移矩陣｜狀態向量直排時；vₙ＝Aⁿv₀；同一來源的轉移機率欄和為1
+
+#向量、投影與三角形四心
+@12、14、16–17
+>向量的內積可以判斷角度與垂直關係，外積可以求面積或法向量。以下A、B、C可代表頂點的位置向量，a、b、c表示對邊長。
+向量加減｜AB向量＝B−A；AB向量＋BC向量＝AC向量
+內分點公式｜AP∶PB＝m∶n；P＝(nA＋mB)/(m＋n)
+共線條件｜P＝(1−t)A＋tB；0≤t≤1表示P在閉線段AB上
+內積公式｜u·v＝Σuᵢvᵢ；＝|u||v|cosθ
+正射影向量｜projᵥu＝[(u·v)/|v|²]v；v≠0
+正射影長｜|u·v|/|v|
+外積與三角形面積｜|u×v|＝|u||v|sinθ；Δ＝|u×v|/2
+平行六面體與四面體｜平行六面體體積＝|(u×v)·w|；同頂點三邊所成四面體體積為其1/6
+重心G｜三中線交點；G＝(A＋B＋C)/3；頂點到重心與重心到對邊中點的比為2∶1
+內心I｜三內角平分線交點；I＝(aA＋bB＋cC)/(a＋b＋c)；∠BIC＝90°＋∠A/2
+外心O｜三邊中垂線交點；OA＝OB＝OC＝R
+垂心H｜三高交點；(H−A)·(C−B)＝0；其餘兩組循環類推
+
+#空間幾何
+@13–14、16
+>平面找法向量，直線找方向向量。歪斜線距離可以用兩方向向量的外積找出公垂線方向。求空間角度時，可以先找對應的向量。
+平面方程式｜ax＋by＋cz＋d＝0；法向量n＝(a,b,c)≠0
+空間直線參數式｜X＝P＋tv；v為非零方向向量
+點到平面距離｜d₀＝|ax₀＋by₀＋cz₀＋d| / √(a²＋b²＋c²)
+兩平行平面距離｜d＝|d₁−d₂| / √(a²＋b²＋c²)；法向量須先調整相同
+兩平面較小夾角｜cosθ＝|n₁·n₂| / (|n₁||n₂|)
+正投影面積｜S′＝S|cosθ|；θ為兩平面夾角
+空間點到直線距離｜直線過P，方向為v；點Q到直線距離＝|(Q−P)×v|/|v|
+兩歪斜線距離｜兩線分別過P、Q，方向為u、v；d＝|(Q−P)·(u×v)|/|u×v|
+正四面體｜邊長a；高＝√6 a/3；體積＝√2 a³/12；二面角餘弦＝1/3
+正四角錐｜所有稜長皆為a；高＝√2 a/2；體積＝√2 a³/6；底面與側面夾角餘弦＝√3/3
+
+#數B與解題提醒
+@18–19
+>單點透視先找消失點與相似三角形。跨面最短路徑先將表面展開，再比較各條可行路線。空間幾何沒有座標時，可以考慮自行建立座標系。
+黃金比例｜長∶短＝(1＋√5)/2∶1；約1.618∶1
+影印紙比例｜A系列理想長寬比＝√2∶1；長邊對半後仍相似
+圓錐側面展開｜母線l，底半徑r；展開弧長＝2πr；側面積＝πrl；扇形圓心角＝2πr/l弧度
+雙圓錐截痕｜平面不通過頂點時；平面與軸夾角大於半頂角為橢圓，垂直時為圓；等於半頂角為拋物線；小於半頂角為雙曲線
+地球緯線圈｜緯度φ的緯線圈半徑＝R cosφ
+球面座標｜經度λ，緯度φ；x＝R cosφ cosλ；y＝R cosφ sinλ；z＝R sinφ
+自然常數與自然對數｜e≈2.71828；ln x＝logₑx；x＞0
+`;
+
+/* 載入數學資料 */
+
+const mathUnits=[];
+let activeUnit=null;
+
+for(const originalLine of mathRaw.trim().split("\n")){
+
+  const line=originalLine.trim();
+
+  if(!line)continue;
+
+  if(line.startsWith("#")){
+
+    activeUnit={
+      name:line.slice(1),
+      page:"",
+      introduction:"",
+      formulas:[]
+    };
+
+    mathUnits.push(activeUnit);
+
+  }else if(line.startsWith("@")){
+
+    activeUnit.page=line.slice(1);
+
+  }else if(line.startsWith(">")){
+
+    activeUnit.introduction=line.slice(1);
+
+  }else{
+
+    const cut=line.indexOf("｜");
+
+    if(cut<0)continue;
+
+    activeUnit.formulas.push({
+      title:line.slice(0,cut),
+      value:line.slice(cut+1)
+    });
+  }
+}
+
+const mathCount=mathUnits.reduce(
+  (sum,u)=>sum+u.formulas.length,0
+);
+
+const root=document.getElementById("app");
+
+const mathKey="rixi-math-memory-v1";
+
+let mathState={
+  known:{},
+  last:0
+};
+
+let mathStorage=true;
+
+try{
+
+  const oldMath=JSON.parse(
+    localStorage.getItem(mathKey)
+  );
+
+  if(oldMath){
+
+    mathState={
+      ...mathState,
+      ...oldMath
+    };
+  }
+
+}catch(e){
+
+  mathStorage=false;
+}
+
+function saveMath(){
+
+  try{
+
+    localStorage.setItem(
+      mathKey,
+      JSON.stringify(mathState)
+    );
+
+  }catch(e){
+
+    mathStorage=false;
+  }
+}
+
+function element(parent,tag,text="",className=""){
+
+  const el=document.createElement(tag);
+
+  el.className=className;
+
+  el.textContent=text;
+
+  parent.appendChild(el);
+
+  return el;
+}
+
+function button(parent,text,action,className="mathline"){
+
+  const el=element(
+    parent,
+    "button",
+    text,
+    className
+  );
+
+  el.onclick=action;
+
+  return el;
+}
+
+function card(){
+
+  return element(
+    root,
+    "div",
+    "",
+    "mathbox"
+  );
+}
+
+function navigation(){
+
+  return element(
+    root,
+    "div",
+    "",
+    "mathnav"
+  );
+}
+
+function mathHero(title,description){
+
+  const el=element(
+    root,
+    "div",
+    "",
+    "hero"
+  );
+
+  element(
+    el,
+    "small",
+    "DAILY STUDY · MATHEMATICS"
+  );
+
+  element(
+    el,
+    "h2",
+    title
+  );
+
+  element(
+    el,
+    "p",
+    description
+  );
+
+  el.insertAdjacentHTML(
+    "beforeend",
+    landscape
+  );
+}
+
+function mathKnown(i){
+
+  return mathUnits[i].formulas.filter(
+    (row,j)=>mathState.known[i+"-"+j]
+  ).length;
+}
+
+function totalMathKnown(){
+
+  return mathUnits.reduce(
+    (sum,u,i)=>sum+mathKnown(i),0
+  );
+}
+
+/* 數學主題目錄 */
+
+function mathMenu(){
+
+  root.replaceChildren();
+
+  window.scrollTo(0,0);
+
+  button(
+    root,
+    "← 返回全部主題",
+    ()=>home()
+  );
+
+  mathHero(
+    "📐 必修數學",
+    mathUnits.length+
+    " 個單元 · "+
+    mathCount+
+    " 張公式與觀念卡"
+  );
+
+  const progress=element(
+    root,
+    "div",
+    "",
+    "mathprogress"
+  );
+
+  element(
+    progress,
+    "b",
+    "我的公式記憶進度"
+  );
+
+  element(
+    progress,
+    "small",
+    "已記住 "+
+    totalMathKnown()+
+    " / "+
+    mathCount
+  );
+
+  const bar=element(
+    progress,
+    "progress"
+  );
+
+  bar.max=mathCount;
+
+  bar.value=totalMathKnown();
+
+  const last=mathUnits[mathState.last]
+    ?mathState.last:0;
+
+  button(
+    root,
+    "繼續背誦 · "+
+    mathUnits[last].name,
+    ()=>mathChapter(last,false),
+    "mathline mathprimary"
+  );
+
+  button(
+    root,
+    "📖 從第一章開始閱讀",
+    ()=>mathChapter(0,true)
+  );
+
+  button(
+    root,
+    "⭐ 全部未記熟公式",
+    ()=>reviewUnknown()
+  );
+
+  if(!mathStorage){
+
+    element(
+      root,
+      "p",
+      "目前瀏覽器無法保存進度。",
+      "mathsmall"
+    );
+  }
+
+  element(
+    root,
+    "h2",
+    "章節目錄"
+  );
+
+  mathUnits.forEach((unit,i)=>{
+
+    const box=card();
+
+    element(
+      box,
+      "small",
+      "CHAPTER "+
+      String(i+1).padStart(2,"0")+
+      "　·　第 "+
+      unit.page+
+      " 頁"
+    );
+
+    element(
+      box,
+      "div",
+      unit.name,
+      "mathchapter"
+    );
+
+    element(
+      box,
+      "small",
+      "已記住 "+
+      mathKnown(i)+
+      " / "+
+      unit.formulas.length
+    );
+
+    const progress=element(
+      box,
+      "progress"
+    );
+
+    progress.max=unit.formulas.length;
+
+    progress.value=mathKnown(i);
+
+    const nav=element(
+      box,
+      "div",
+      "",
+      "mathnav"
+    );
+
+    button(
+      nav,
+      "背公式表",
+      ()=>mathChapter(i,false),
+      "mathprimary"
+    );
+
+    button(
+      nav,
+      "閱讀重點",
+      ()=>mathChapter(i,true),
+      ""
+    );
+  });
+}
+
+/* 數學章節閱讀與背誦 */
+
+function mathChapter(i,readingMode=false,unknownOnly=false){
+
+  const unit=mathUnits[i];
+
+  if(!unit)return;
+
+  mathState.last=i;
+
+  saveMath();
+
+  root.replaceChildren();
+
+  window.scrollTo(0,0);
+
+  button(
+    root,
+    "← 數學章節目錄",
+    mathMenu
+  );
+
+  mathHero(
+    unit.name,
+    "第 "+
+    unit.page+
+    " 頁 · "+
+    (readingMode?"閱讀重點":"公式背誦")
+  );
+
+  const nav=navigation();
+
+  button(
+    nav,
+    "背公式表",
+    ()=>mathChapter(i,false),
+    readingMode?"":"mathprimary"
+  );
+
+  button(
+    nav,
+    "閱讀重點",
+    ()=>mathChapter(i,true),
+    readingMode?"mathprimary":""
+  );
+
+  if(readingMode){
+
+    const intro=card();
+
+    element(
+      intro,
+      "small",
+      "READING NOTES"
+    );
+
+    element(
+      intro,
+      "h3",
+      "本章觀念"
+    );
+
+    element(
+      intro,
+      "p",
+      unit.introduction,
+      "mathread"
+    );
+
+    if(i===7){
+
+      element(
+        intro,
+        "div",
+        "注意：三角形面積與外接圓的關係為 Δ＝abc/(4R)。原筆記第14頁的分式有誤，這裡已修正。",
+        "mathnote"
+      );
+    }
+
+  }else{
+
+    const controls=navigation();
+
+    button(
+      controls,
+      unknownOnly?"顯示整章":"只背未記熟",
+      ()=>mathChapter(i,false,!unknownOnly),
+      ""
+    );
+
+    button(
+      controls,
+      "全部揭曉",
+      ()=>toggleMathAnswers(true),
+      ""
+    );
+
+    button(
+      controls,
+      "全部收起",
+      ()=>toggleMathAnswers(false),
+      ""
+    );
+  }
+
+  const progress=element(
+    root,
+    "div",
+    "",
+    "mathprogress"
+  );
+
+  const progressText=element(
+    progress,
+    "small"
+  );
+
+  const bar=element(
+    progress,
+    "progress"
+  );
+
+  bar.max=unit.formulas.length;
+
+  function updateProgress(){
+
+    const value=mathKnown(i);
+
+    progressText.textContent=
+      "本章已記住 "+
+      value+
+      " / "+
+      unit.formulas.length;
+
+    bar.value=value;
+  }
+
+  updateProgress();
+
+  if(
+    unknownOnly&&
+    mathKnown(i)===unit.formulas.length
+  ){
+
+    const done=card();
+
+    element(
+      done,
+      "h3",
+      "🌱 本章都記住了！"
+    );
+
+    element(
+      done,
+      "p",
+      "可以前往下一章，或重新複習整章。"
+    );
+  }
+
+  unit.formulas.forEach((formula,j)=>{
+
+    const id=i+"-"+j;
+
+    if(
+      unknownOnly&&
+      mathState.known[id]
+    )return;
+
+    formulaCard(
+      i,
+      j,
+      readingMode,
+      updateProgress
+    );
+  });
+
+  const bottom=navigation();
+
+  if(i>0){
+
+    button(
+      bottom,
+      "‹ 上一章",
+      ()=>mathChapter(i-1,readingMode),
+      ""
+    );
+  }
+
+  if(i<mathUnits.length-1){
+
+    button(
+      bottom,
+      "下一章 ›",
+      ()=>mathChapter(i+1,readingMode),
+      "mathprimary"
+    );
+  }
+
+  button(
+    root,
+    "回到數學章節目錄",
+    mathMenu
+  );
+
+  button(
+    root,
+    "回到最上方 ↑",
+    ()=>window.scrollTo({
+      top:0,
+      behavior:"smooth"
+    })
+  );
+}
+
+/* 單張公式卡 */
+
+function formulaCard(i,j,readingMode,onUpdate){
+
+  const formula=mathUnits[i].formulas[j];
+
+  const id=i+"-"+j;
+
+  const box=card();
+
+  const number=element(
+    box,
+    "small",
+    "",
+    "mathlabel"
+  );
+
+  element(
+    box,
+    "h3",
+    formula.title
+  );
+
+  const answerArea=element(
+    box,
+    "div",
+    "",
+    "mathAnswerArea"
+  );
+
+  element(
+    answerArea,
+    "div",
+    formula.value.replaceAll("；","\n"),
+    "mathformula"
+  );
+
+  if(readingMode){
+
+    number.textContent=
+      "FORMULA "+
+      String(j+1).padStart(2,"0");
+
+    return;
+  }
+
+  answerArea.hidden=true;
+
+  const reveal=button(
+    box,
+    "點一下揭曉公式",
+    ()=>{
+
+      answerArea.hidden=
+        !answerArea.hidden;
+
+      reveal.textContent=answerArea.hidden
+        ?"點一下揭曉公式"
+        :"收起公式";
+    },
+    "mathline mathsoft mathReveal"
+  );
+
+  box.insertBefore(
+    reveal,
+    answerArea
+  );
+
+  const knownButton=button(
+    answerArea,
+    "",
+    ()=>{
+
+      mathState.known[id]=
+        !mathState.known[id];
+
+      saveMath();
+
+      paint();
+
+      if(onUpdate)onUpdate();
+    }
+  );
+
+  function paint(){
+
+    const known=!!mathState.known[id];
+
+    number.textContent=
+      "FORMULA "+
+      String(j+1).padStart(2,"0")+
+      (known?"　✓ 已記住":"");
+
+    knownButton.textContent=known
+      ?"✓ 已記住 · 點擊取消"
+      :"標記為已記住";
+
+    knownButton.className=known
+      ?"mathline mathknown"
+      :"mathline mathprimary";
+  }
+
+  paint();
+}
+
+/* 全部揭曉或收起 */
+
+function toggleMathAnswers(show){
+
+  root.querySelectorAll(
+    ".mathAnswerArea"
+  ).forEach(el=>{
+
+    el.hidden=!show;
+  });
+
+  root.querySelectorAll(
+    ".mathReveal"
+  ).forEach(el=>{
+
+    el.textContent=show
+      ?"收起公式"
+      :"點一下揭曉公式";
+  });
+}
+
+/* 全部未熟公式 */
+
+function reviewUnknown(){
+
+  root.replaceChildren();
+
+  window.scrollTo(0,0);
+
+  button(
+    root,
+    "← 數學目錄",
+    mathMenu
+  );
+
+  mathHero(
+    "⭐ 未記熟公式",
+    "集中複習還需要加強的部分"
+  );
+
+  const stat=element(
+    root,
+    "div",
+    "",
+    "mathprogress"
+  );
+
+  function update(){
+
+    stat.textContent=
+      "還有 "+
+      (mathCount-totalMathKnown())+
+      " 張尚未記住";
+  }
+
+  update();
+
+  if(totalMathKnown()===mathCount){
+
+    const x=card();
+
+    element(
+      x,
+      "h3",
+      "全部公式都已經記住了！"
+    );
+
+    return;
+  }
+
+  mathUnits.forEach((unit,i)=>{
+
+    const unknown=unit.formulas
+      .map((f,j)=>j)
+      .filter(j=>
+        !mathState.known[i+"-"+j]
+      );
+
+    if(!unknown.length)return;
+
+    element(
+      root,
+      "h2",
+      unit.name
+    );
+
+    unknown.forEach(j=>{
+
+      formulaCard(
+        i,
+        j,
+        false,
+        update
+      );
+    });
+  });
+
+  button(
+    root,
+    "重新整理未記熟清單",
+    reviewUnknown,
+    "mathline mathprimary"
+  );
+
+  button(
+    root,
+    "回數學目錄",
+    mathMenu
+  );
+}
+
+/* 數學主題卡片 */
+
+function addMathTile(grid){
+
+  if(!grid)return;
+
+  if(grid.querySelector(".mathTile"))return;
+
+  const tile=button(
+    grid,
+    "",
+    mathMenu,
+    "tile mathTile"
+  );
+
+  element(
+    tile,
+    "span",
+    "📐",
+    "icon"
+  );
+
+  element(
+    tile,
+    "b",
+    "必修數學"
+  );
+
+  element(
+    tile,
+    "small",
+    "公式背誦 · 重點閱讀"
+  );
+
+  element(
+    tile,
+    "small",
+    "已記住 "+
+    totalMathKnown()+
+    " / "+
+    mathCount
+  );
+
+  const progress=element(
+    tile,
+    "progress"
+  );
+
+  progress.max=mathCount;
+
+  progress.value=totalMathKnown();
+
+  grid.prepend(tile);
+}
+
+/* 恢復原本插圖 */
+
+function restoreIllustration(){
+
+  root.querySelectorAll(".hero")
+    .forEach(el=>{
+
+      if(!el.querySelector(".study-art")){
+
+        el.insertAdjacentHTML(
+          "beforeend",
+          landscape
+        );
+      }
+    });
+}
+
+/* 更新原網站介面 */
+
+if(
+  typeof home==="function"&&
+  typeof memoryMenu==="function"
+){
+
+  const previousHome=home;
+
+  const previousMemoryMenu=memoryMenu;
+
+  const previousHero=hero;
+
+  hero=function(title,description=""){
+
+    return `
+      <div class="hero">
+        <small>DAILY STUDY</small>
+        <h2>${title}</h2>
+        <p>${description}</p>
+        ${landscape}
+      </div>
+    `;
+  };
+
+  /* 首頁不再放三個擁擠的大分類 */
+
+  tabs=function(active){
+
+    return `
+      <nav class="tabs">
+
+        <button
+          class="${active===0?"active":""}"
+          onclick="home()">
+          順序背誦
+        </button>
+
+        <button
+          class="${active===2?"active":""}"
+          onclick="practice()">
+          題目練習
+        </button>
+
+      </nav>
+    `;
+  };
+
+  home=function(subject="全部"){
+
+    previousHome(
+      subject==="數學"?"全部":subject
+    );
+
+    const grid=root.querySelector(".grid");
+
+    if(subject==="數學"){
+
+      if(grid)grid.replaceChildren();
+
+      addMathTile(grid);
+
+    }else if(subject==="全部"){
+
+      addMathTile(grid);
+    }
+
+    const subjectNav=[
+      ...root.querySelectorAll("nav")
+    ].find(el=>
+      el.textContent.includes("歷史")&&
+      el.textContent.includes("地理")
+    );
+
+    if(subjectNav){
+
+      subjectNav.style.display="grid";
+
+      subjectNav.style.gridTemplateColumns=
+        "repeat(3,minmax(0,1fr))";
+
+      subjectNav.style.gap="8px";
+
+      const mathButton=button(
+        subjectNav,
+        "數學",
+        ()=>home("數學"),
+        subject==="數學"?"active":""
+      );
+
+      if(subject==="數學"){
+
+        [...subjectNav.children].forEach(x=>{
+
+          if(x!==mathButton){
+            x.classList.remove("active");
+          }
+        });
+      }
+    }
+
+    const countLabel=[
+      ...root.querySelectorAll("small")
+    ].find(x=>
+      x.textContent.includes("個主題")
+    );
+
+    if(countLabel){
+
+      countLabel.textContent=
+        (topics.length+1)+" 個主題";
+    }
+
+    restoreIllustration();
+  };
+
+  /* 原本各科卡片進去後增加閱讀小分類 */
+
+  memoryMenu=function(i){
+
+    previousMemoryMenu(i);
+
+    const topic=topics[i];
+
+    if(!topic)return;
+
+    const heroElement=root.querySelector(".hero");
+
+    const modes=document.createElement("div");
+
+    modes.className="mathnav";
+
+    button(
+      modes,
+      "順序背誦",
+      ()=>memory(i,0),
+      "mathprimary"
+    );
+
+    button(
+      modes,
+      "閱讀重點",
+      ()=>readChapter(i,0),
+      ""
+    );
+
+    const bookIndex=books.findIndex(
+      book=>book.topics.includes(i)
+    );
+
+    if(bookIndex>=0){
+
+      button(
+        modes,
+        "整冊筆記",
+        ()=>readBook(bookIndex),
+        ""
+      );
+    }
+
+    if(heroElement){
+
+      heroElement.after(modes);
+
+    }else{
+
+      root.prepend(modes);
+    }
+
+    /* 每個章節下方保留獨立閱讀入口 */
+
+    const chapterButtons=[
+      ...root.querySelectorAll("button.line")
+    ];
+
+    for(const el of chapterButtons){
+
+      const code=el.getAttribute("onclick")||"";
+
+      const match=code.match(
+        /^memory\((\d+),(\d+)\)$/
+      );
+
+      if(!match)continue;
+
+      if(!el.querySelector("progress"))continue;
+
+      const chapterIndex=Number(match[2]);
+
+      const wrapper=document.createElement("div");
+
+      wrapper.className="mathbox";
+
+      wrapper.style.padding="15px";
+
+      el.before(wrapper);
+
+      wrapper.appendChild(el);
+
+      el.style.border="0";
+
+      el.style.padding="5px 0";
+
+      el.style.background="transparent";
+
+      const actions=element(
+        wrapper,
+        "div",
+        "",
+        "mathnav"
+      );
+
+      button(
+        actions,
+        "背誦",
+        ()=>memory(i,chapterIndex),
+        "mathprimary"
+      );
+
+      button(
+        actions,
+        "閱讀",
+        ()=>readChapter(
+          i,
+          chapterIndex,
+          bookIndex
+        ),
+        ""
+      );
+    }
+
+    restoreIllustration();
+  };
+
+  /* 首頁補回數學統計 */
+
+  const oldHomeWithMath=home;
+
+  home=function(subject="全部"){
+
+    oldHomeWithMath(subject);
+
+    const rememberedStat=root.querySelector(
+      ".stats .stat:first-child b"
+    );
+
+    if(rememberedStat){
+
+      const original=Number(
+        rememberedStat.textContent
+      )||0;
+
+      rememberedStat.textContent=
+        original+totalMathKnown();
+    }
+
+    const helpBox=[
+      ...root.querySelectorAll(".box")
+    ].find(el=>
+      el.textContent.includes("使用方式")
+    );
+
+    if(helpBox){
+
+      helpBox.innerHTML=`
+        <b>今天想複習什麼？</b>
+
+        <p class="muted">
+          選擇主題後，可以進入背誦、
+          閱讀重點或表格練習。
+          數學另有公式記憶清單。
+        </p>
+      `;
+    }
+  };
+
+  /* 重新載入首頁 */
+
+  home();
+
+}else{
+
+  /* 若使用其他版本，仍可開啟數學 */
+
+  window.openMathStudy=mathMenu;
+
+  mathMenu();
+}
+
+})();
+</script>
 </body>
 </html>
