@@ -2,3905 +2,2901 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#286454">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>日習｜學測複習手帳</title>
 
 <style>
-*{
- box-sizing:border-box;
- -webkit-tap-highlight-color:transparent;
-}
-
 :root{
- --green:#286454;
- --dark:#24483d;
- --light:#e3efe6;
- --cream:#f6f5ef;
- --white:#fffefa;
- --gray:#75837b;
- --red:#b95745;
- --gold:#ae8341;
- --border:#e3e7de;
+  --bg:#f6f5ef;
+  --paper:#fffefa;
+  --green:#285e50;
+  --dark:#24483d;
+  --light:#e6efe5;
+  --line:#dce5d9;
+  --muted:#78887c;
+  --red:#a34b38;
+  --redbg:#fff0e9;
+  --gold:#b88b4c;
 }
-
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
 body{
- margin:0;
- background:var(--cream);
- color:var(--dark);
- font-family:"PingFang TC","Microsoft JhengHei",sans-serif;
- line-height:1.7;
+  margin:0;
+  background:var(--bg);
+  color:var(--dark);
+  font-family:-apple-system,BlinkMacSystemFont,
+  "PingFang TC","Microsoft JhengHei",sans-serif;
+  line-height:1.75;
 }
-
-button,input,select{
- font:inherit;
- color:inherit;
+main,header,footer{
+  width:92%;
+  max-width:900px;
+  margin:auto;
 }
-
-button{
- cursor:pointer;
- border:0;
- touch-action:manipulation;
- transition:background .15s,transform .15s;
-}
-
-button:active{
- transform:scale(.97);
-}
-
-button:disabled{
- opacity:.4;
-}
-
-.wrap{
- width:92%;
- max-width:950px;
- margin:auto;
- padding-bottom:50px;
-}
-
-header,.row{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
-}
-
 header{
- padding:20px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:22px 0 15px;
 }
-
 .logo{
- display:flex;
- align-items:center;
- gap:10px;
- cursor:pointer;
-}
-
-.logo-icon{
- width:43px;
- height:43px;
- border-radius:14px;
- background:var(--green);
- display:grid;
- place-items:center;
- font-size:23px;
-}
-
-.logo-title{
- font-size:24px;
- font-weight:800;
- letter-spacing:3px;
- line-height:1.3;
-}
-
-.logo-sub{
- font-size:11px;
- color:var(--gray);
- letter-spacing:2px;
-}
-
-.wrong-btn{
- background:white;
- border:1px solid var(--border);
- padding:10px 16px;
- border-radius:30px;
- color:var(--green);
- font-size:14px;
- font-weight:bold;
-}
-
-.hero{
- background:#deebdf;
- border-radius:24px;
- padding:24px;
- min-height:155px;
- position:relative;
- overflow:hidden;
- isolation:isolate;
-}
-
-.hero-content{
- position:relative;
- z-index:2;
-}
-
-.hero svg{
- position:absolute;
- bottom:0;
- right:0;
- width:61%;
- max-width:390px;
- z-index:-1;
-}
-
-.hero small{
- color:#487665;
- font-size:12px;
- letter-spacing:2px;
-}
-
-.hero h1{
- margin:5px 0;
- font-family:"Songti TC","Noto Serif TC",serif;
- font-size:28px;
- line-height:1.5;
-}
-
-.hero p{
- color:#507365;
- font-size:13px;
- margin:0;
- max-width:72%;
-}
-
-.stats{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:10px;
- margin:15px 0;
-}
-
-.stat{
- background:var(--white);
- border:1px solid #e9ebe2;
- padding:14px 5px;
- border-radius:17px;
- text-align:center;
-}
-
-.stat strong{
- display:block;
- color:var(--green);
- font-size:25px;
-}
-
-.stat span{
- color:var(--gray);
- font-size:12px;
-}
-
-.card{
- background:var(--white);
- border:1px solid var(--border);
- border-radius:23px;
- padding:22px;
- margin:15px 0;
- box-shadow:0 5px 18px #2949390b;
-}
-
-.section-title{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:8px;
- margin:24px 0 12px;
-}
-
-.section-title h2{
- margin:0;
- font-size:19px;
-}
-
-.muted{
- color:var(--gray);
- font-size:13px;
-}
-
-.tabs{
- display:flex;
- gap:8px;
- overflow:auto;
- padding:4px 0 12px;
- scrollbar-width:none;
-}
-
-.tabs button{
- white-space:nowrap;
- padding:9px 17px;
- background:#e9ebe5;
- border-radius:30px;
- color:#648075;
- font-size:14px;
-}
-
-.tabs .active{
- background:var(--green);
- color:white;
-}
-
-.topics{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;
-}
-
-.topic{
- background:var(--white);
- border:1px solid #e8e9df;
- border-radius:20px;
- padding:17px;
- text-align:left;
- color:var(--dark);
- min-height:145px;
- box-shadow:0 4px 12px #274b3510;
-}
-
-.topic-icon{
- font-size:27px;
-}
-
-.topic-name{
- font-size:18px;
- font-weight:bold;
- margin:5px 0;
-}
-
-.topic-desc{
- color:var(--gray);
- font-size:12px;
-}
-
-.topic-count{
- display:flex;
- justify-content:space-between;
- margin-top:12px;
- font-size:12px;
- color:var(--green);
-}
-
-.mini-bar,.progress{
- background:#e9eee7;
- height:6px;
- border-radius:10px;
- overflow:hidden;
- margin-top:10px;
-}
-
-.mini-bar div,.progress div{
- background:#57977d;
- border-radius:10px;
- height:100%;
- transition:width .25s;
-}
-
-.progress{
- margin:18px 0;
- height:7px;
-}
-
-.primary{
- background:var(--green);
- color:white;
- border-radius:14px;
- padding:14px 18px;
- min-height:49px;
- font-weight:bold;
-}
-
-.secondary{
- background:transparent;
- color:var(--green);
- border:1px solid #cddbd0;
- padding:13px 16px;
- border-radius:14px;
- min-height:49px;
-}
-
-.text-btn{
- background:transparent;
- color:var(--green);
- padding:10px 3px;
- font-size:14px;
-}
-
-.full{
- width:100%;
-}
-
-.actions{
- display:flex;
- gap:10px;
- margin-top:18px;
-}
-
-.actions button{
- flex:1;
-}
-
-.mode-grid{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:8px;
-}
-
-.mode{
- background:#f1f3ed;
- color:#547064;
- padding:13px 3px;
- border-radius:15px;
- border:1px solid transparent;
- font-size:14px;
- font-weight:bold;
-}
-
-.mode span{
- display:block;
- font-size:23px;
-}
-
-.mode.selected{
- color:var(--green);
- background:#e2f0e5;
- border:1.5px solid #7eaa91;
-}
-
-select{
- border:1px solid #d7e1d7;
- background:white;
- padding:11px;
- border-radius:12px;
- color:var(--dark);
- max-width:100%;
- font-size:16px;
-}
-
-.chapter{
- background:var(--white);
- border:1px solid var(--border);
- padding:17px;
- margin:10px 0;
- border-radius:17px;
- display:flex;
- width:100%;
- justify-content:space-between;
- align-items:center;
- color:var(--dark);
- text-align:left;
- gap:10px;
-}
-
-.chapter-number{
- display:inline-grid;
- place-items:center;
- width:34px;
- height:34px;
- border-radius:12px;
- background:var(--light);
- color:var(--green);
- font-size:14px;
- font-weight:bold;
- margin-right:9px;
-}
-
-.tag{
- background:#e5f1e9;
- color:var(--green);
- font-size:13px;
- font-weight:bold;
- padding:5px 12px;
- border-radius:10px;
- display:inline-block;
-}
-
-.context{
- color:#7b8e80;
- font-size:14px;
- letter-spacing:1px;
- margin-top:25px;
-}
-
-.question{
- font-family:"Songti TC","Noto Serif TC",serif;
- font-size:26px;
- font-weight:bold;
- line-height:1.8;
- margin:12px 0 24px;
- overflow-wrap:anywhere;
-}
-
-.answer{
- width:100%;
- border:1.5px solid #cddbd0;
- background:#fafbf7;
- color:var(--dark);
- border-radius:14px;
- padding:15px;
- outline:none;
- font-size:18px;
- margin:5px 0;
-}
-
-.answer:focus{
- border-color:#438c74;
- background:white;
- box-shadow:0 0 0 3px #438c7415;
-}
-
-.feedback{
- border-radius:15px;
- padding:16px;
- margin-top:15px;
- overflow-wrap:anywhere;
-}
-
-.good{
- background:#e7f3e9;
- color:#287352;
-}
-
-.bad{
- background:#fff0ed;
- color:#ae503f;
-}
-
-.neutral{
- background:#f7efdc;
- color:#936c32;
-}
-
-.solution{
- font-size:21px;
- font-weight:bold;
- margin:6px 0;
-}
-
-.explain{
- padding-top:10px;
- margin-top:10px;
- border-top:1px solid #75837b30;
- color:#516f60;
- font-size:14px;
-}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(43px,1fr));
- gap:8px;
- margin-top:15px;
-}
-
-.grid button{
- min-height:44px;
- color:var(--dark);
- background:#edf0e8;
- border-radius:11px;
-}
-
-.grid .filled{
- background:#cde7d6;
-}
-
-.grid .current{
- outline:2px solid var(--green);
-}
-
-details{
- margin:18px 0;
-}
-
-summary{
- cursor:pointer;
- font-size:14px;
- font-weight:bold;
-}
-
-.review{
- padding:18px 0;
- border-top:1px solid var(--border);
- overflow-wrap:anywhere;
-}
-
-.review h3{
- font-size:17px;
- margin:6px 0;
-}
-
-.review p{
- margin:5px 0;
-}
-
-.center{
- text-align:center;
-}
-
-.notice{
- background:#f5edda;
- color:#886835;
- padding:14px;
- border-radius:14px;
- font-size:13px;
- margin:13px 0;
-}
-
-.result-circle{
- margin:18px auto;
- width:145px;
- height:145px;
- border-radius:50%;
- background:conic-gradient(
- var(--green) var(--percent),
- #e4ebe3 0
- );
- display:grid;
- place-items:center;
-}
-
-.result-inner{
- width:119px;
- height:119px;
- background:var(--white);
- border-radius:50%;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
-}
-
-.result-inner strong{
- font-size:34px;
-}
-
-/* 表格拖曳 */
-
-.table-wrap{
- max-height:48dvh;
- overflow:auto;
- background:var(--white);
- border:1px solid #dce5d9;
- border-radius:17px;
- -webkit-overflow-scrolling:touch;
-}
-
-table{
- width:100%;
- border-collapse:separate;
- border-spacing:0;
- text-align:center;
- font-size:14px;
-}
-
-th,td{
- padding:10px;
- border-right:1px solid #dce5dc;
- border-bottom:1px solid #dce5dc;
- min-width:140px;
- vertical-align:middle;
-}
-
-th{
- position:sticky;
- top:0;
- z-index:4;
- background:#deebdf;
- color:var(--dark);
- font-weight:bold;
- white-space:nowrap;
-}
-
-th:first-child,td:first-child{
- position:sticky;
- left:0;
- min-width:100px;
- max-width:160px;
- background:#edf3eb;
- font-weight:bold;
- z-index:3;
-}
-
-th:first-child{
- z-index:6;
- background:#d9e9db;
-}
-
-td{
- background:var(--white);
-}
-
-tbody tr:nth-child(even) td:not(:first-child){
- background:#f9fbf7;
-}
-
-.slot{
- display:block;
- width:100%;
- min-width:86px;
- min-height:47px;
- border:1.5px dashed #a6c1ac;
- border-radius:12px;
- color:#6a8d76;
- background:#f6f9f3;
- padding:9px;
- margin:5px auto;
- font-size:16px;
- overflow-wrap:anywhere;
-}
-
-.slot.has-value{
- background:#e5efe7;
- border:1px solid #b7d2bd;
- color:#286454;
- font-weight:bold;
-}
-
-.slot.drag-over{
- outline:3px solid #d8aa59;
- background:#fff4d9;
-}
-
-.slot.slot-good{
- background:#e1f2e4;
- color:#246c47;
- border:1px solid #8cbd98;
-}
-
-.slot.slot-bad{
- background:#fff0ec;
- color:#a94b39;
- border:1px solid #e4b5a7;
-}
-
-.tray{
- position:sticky;
- bottom:0;
- z-index:20;
- padding:10px 0;
- background:var(--cream);
-}
-
-.tray-panel{
- background:var(--white);
- border:1px solid #dce5d9;
- border-radius:20px;
- padding:13px;
- box-shadow:0 -5px 20px #2547350b;
-}
-
-.options{
- display:flex;
- flex-wrap:wrap;
- gap:8px;
- max-height:26dvh;
- overflow-y:auto;
- padding:5px 24px 5px 2px;
- -webkit-overflow-scrolling:touch;
-}
-
-.chip{
- background:#edf3e9;
- border:1px solid #cddfd2;
- color:#286454;
- padding:10px 15px;
- border-radius:25px;
- font-size:15px;
- line-height:1.5;
- min-height:44px;
- cursor:grab;
- touch-action:none;
- user-select:none;
- -webkit-user-select:none;
- -webkit-touch-callout:none;
-}
-
-.chip.selected{
- background:#286454;
- color:white;
- border-color:#286454;
-}
-
-.ghost{
- position:fixed;
- z-index:9999;
- pointer-events:none;
- background:#286454;
- color:white;
- padding:12px 17px;
- border-radius:18px;
- transform:translate(-50%,-125%);
- box-shadow:0 10px 25px #173a3d35;
- max-width:80vw;
- font-size:16px;
-}
-
-.slot-result{
- font-size:13px;
- color:#287352;
- margin-top:5px;
- font-weight:bold;
- overflow-wrap:anywhere;
-}
-
-.slot-result.error{
- color:#ae503f;
-}
-
-dialog{
- width:min(92%,680px);
- max-height:85dvh;
- padding:22px;
- background:#fffefa;
- color:#24483d;
- border:0;
- border-radius:22px;
-}
-
-dialog
-
-footer{
- text-align:center;
- color:#8b978e;
- font-size:12px;
- margin:30px 0;
-}
-
-@media(min-width:650px){
- .topics{
-  grid-template-columns:repeat(3,minmax(0,1fr));
- }
- .card{
-  padding:30px;
- }
- .question{
-  font-size:29px;
- }
- th,td{
-  padding:14px;
- }
-}
-
-@media(max-width:390px){
- .card{
-  padding:17px;
- }
- .topic{
-  padding:13px;
- }
- .topic-name{
-  font-size:16px;
- }
- .question{
-  font-size:23px;
- }
- .hero h1{
+  cursor:pointer;
   font-size:25px;
- }
- .mode{
+  letter-spacing:3px;
+  font-weight:800;
+}
+small{
+  display:block;
   font-size:13px;
- }
- th,td{
-  padding:7px;
-  min-width:115px;
- }
- th:first-child,td:first-child{
-  min-width:80px;
- }
- .chip{
-  padding:9px 13px;
+  color:var(--muted);
+  letter-spacing:.5px;
+}
+button,input,select{
+  font:inherit;
+  color:inherit;
+  border:1px solid var(--line);
+  background:var(--paper);
+  border-radius:13px;
+  min-height:46px;
+  padding:10px 14px;
+}
+button{
+  cursor:pointer;
+  transition:background .15s;
+}
+button:active{
+  transform:scale(.98);
+}
+button:disabled{
+  opacity:.42;
+}
+input{
+  display:block;
+  width:100%;
+  margin:8px 0;
+  font-size:17px;
+  outline:none;
+}
+input:focus{
+  border-color:var(--green);
+  box-shadow:0 0 0 3px #285e5014;
+}
+.primary,.active{
+  background:var(--green)!important;
+  color:white!important;
+  border-color:var(--green)!important;
+}
+.hero{
+  background:var(--green);
+  padding:25px 22px;
+  border-radius:23px;
+  color:white;
+  margin-bottom:17px;
+}
+.hero h2{
+  font-size:24px;
+  margin:5px 0;
+}
+.hero small{
+  color:#c9ddce;
+  letter-spacing:2px;
+}
+.hero p{
+  margin:7px 0 0;
   font-size:14px;
- }
- .tray-panel{
+  color:#e1ece5;
+}
+nav,.row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:12px 0;
+}
+nav button{
+  flex:1;
+  padding:10px 5px;
+  font-size:14px;
+}
+.tabs{
+  position:sticky;
+  top:0;
+  background:var(--bg);
+  z-index:10;
+  padding:8px 0;
+}
+.box,details{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:18px;
+  margin:12px 0;
+  padding:18px;
+}
+.box h3,.box h2{
+  margin:4px 0 10px;
+}
+summary{
+  font-weight:700;
+  cursor:pointer;
+  padding:5px 0;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
+}
+.tile{
+  text-align:left;
+  border-radius:18px;
+  padding:17px 14px;
+  min-height:115px;
+  overflow-wrap:anywhere;
+}
+.tile b{
+  display:block;
+  font-size:17px;
+  margin:5px 0;
+}
+.icon{
+  font-size:25px;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin:15px 0;
+}
+.stat{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  text-align:center;
+  padding:13px 3px;
+}
+.stat b{
+  font-size:23px;
+}
+progress{
+  appearance:none;
+  width:100%;
+  height:7px;
+  border:none;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:8px;
+  background:#e6ece3;
+}
+progress
+progress
+progress
+.line{
+  display:block;
+  width:100%;
+  margin:8px 0;
+  text-align:left;
+}
+.muted{
+  color:var(--muted);
+  font-size:14px;
+}
+.good{
+  background:#e4f2e7!important;
+  color:#256548!important;
+  border-color:#b5d9bf!important;
+}
+.bad{
+  background:var(--redbg)!important;
+  color:var(--red)!important;
+  border-color:#e9c2b4!important;
+}
+.answer{
+  background:var(--light);
+  padding:14px;
+  margin-top:12px;
+  border-radius:13px;
+  font-weight:600;
+  overflow-wrap:anywhere;
+}
+.reveal{
+  width:100%;
+  border:1px dashed #93aa94;
+  background:#f0f4eb;
+  margin-top:12px;
+}
+.note{
+  border-left:3px solid #9cb79d;
+  padding:8px 14px;
+  margin:15px 0;
+  background:#edf2e9;
+  border-radius:0 12px 12px 0;
+}
+.readitem{
+  padding:14px 0;
+  border-bottom:1px solid var(--line);
+}
+.readitem:last-child{
+  border:0;
+}
+.readitem strong{
+  color:var(--green);
+}
+.tablewrap{
+  overflow:auto;
+  max-height:55dvh;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:var(--paper);
+}
+table{
+  width:100%;
+  border-spacing:0;
+  text-align:center;
+  font-size:14px;
+}
+th,td{
+  padding:9px;
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  min-width:140px;
+}
+th{
+  position:sticky;
+  top:0;
+  z-index:3;
+  background:#e0ebdf;
+}
+tr>*:first-child{
+  position:sticky;
+  left:0;
+  z-index:2;
+  background:#eef3e9;
+  min-width:88px;
+  max-width:125px;
+  font-weight:700;
+}
+th:first-child{
+  z-index:5;
+}
+td input{
+  font-size:16px;
+  padding:8px;
+  min-width:105px;
+}
+.slot{
+  display:block;
+  width:100%;
+  margin:4px 0;
+  background:#f5f7ef;
+  border:1px dashed #8eaa8d;
+  overflow-wrap:anywhere;
+}
+.tray{
+  position:sticky;
+  bottom:0;
+  z-index:8;
+  padding:10px 0;
+  background:var(--bg);
+}
+.options{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  max-height:28dvh;
+  overflow:auto;
+  background:var(--paper);
   padding:10px;
- }
+  border:1px solid var(--line);
+  border-radius:15px;
+}
+.chip{
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+  border-radius:25px;
+  font-size:14px;
+  min-height:40px;
+  padding:8px 12px;
+}
+.ghost{
+  position:fixed;
+  z-index:999;
+  pointer-events:none;
+  transform:translate(-50%,-120%);
+  background:var(--green);
+  color:white;
+  padding:10px 16px;
+  border-radius:16px;
+  max-width:70%;
+}
+.aim{
+  outline:3px solid #cfac69;
+}
+.hidden{
+  display:none!important;
+}
+footer{
+  text-align:center;
+  padding:30px 0 45px;
+  color:var(--muted);
+  font-size:12px;
+}
+dialog{
+  border:none;
+  border-radius:20px;
+  padding:20px;
+  background:var(--paper);
+  color:var(--dark);
+  width:min(92%,600px);
+  max-height:80dvh;
+}
+dialog
+h2{
+  font-size:21px;
+}
+h3{
+  font-size:18px;
+}
+@media(min-width:720px){
+  .grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  .hero{
+    padding:32px;
+  }
+}
+@media(max-width:370px){
+  nav button{
+    font-size:13px;
+  }
+  .box{
+    padding:14px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="wrap">
-
 <header>
-
- <div class="logo" onclick="home()">
-  <div class="logo-icon">📖</div>
-  <div>
-   <div class="logo-title">日習</div>
-   <div class="logo-sub">學測複習手帳</div>
+  <div class="logo" onclick="home()">
+    📖 日習
+    <small>學測複習手帳</small>
   </div>
- </div>
-
- <button class="wrong-btn" onclick="wrongBook()">
-  錯題本 <span id="wrongCount">0</span>
- </button>
-
+  <button id="wrongBtn" onclick="wrongBook()">錯題本</button>
 </header>
 
 <main id="app"></main>
 
 <footer id="footer">
- 每天一點點，離目標更近一點。<br>
- 日習 · 學測複習手帳
+  DAILY STUDY · 每天進步一點點
 </footer>
 
-</div>
-
 <script>
-
 /* ==========================================
-   題庫資料
-
-   # 科目與主題
-   @ 章節與表格標題
-   | 分隔各欄
-   ; 同格多個答案，順序不限
-   / 同義答案
-   ! 固定顯示文字
-   - 不需要填寫
-   ~ 作答後補充說明
-========================================== */
+   日習｜題庫
+   # 科目 圖示 主題
+   @ 章節 第一欄 第二欄……
+   / 表示可接受的不同答案
+   ; 表示同格要填的複數答案，順序不限
+   - 表示沒有內容
+   ! 表示固定顯示的內容
+   ========================================== */
 
 const raw=`
-
-#歷史|中國史|🏯|土地、賦稅、官制與選官
-
-@土地制度|朝代|土地制度
-周|井田制
-秦|私有制/土地私有制
-新・王莽|王田制
-北魏|均田制
-北魏・均田制|露田;桑田
-隋唐初期|均田制
-唐代中期|均田制瓦解/均田崩壞/均田制崩潰
-
-@稅賦制度|朝代|制度
-北魏|租調制/租調
-隋唐初期|租庸調制/租庸調
-唐代中期|兩稅法
-宋・王安石|免役法/募役法~納錢代替服差役。
-明・張居正|一條鞭法/一條鞭~合併賦役並折銀徵收。
-清・雍正|攤丁入畝/地丁合一~將丁銀併入田賦。
-
-@稅賦細項|項目|內容
-北魏・露田|租
-北魏・桑田|調
-租|糧食/穀物/粟
-庸|以絹代役/納絹代役/以布代役/以絹布代役
-調|布帛/絹布/布/地方土產
-兩稅法・徵收季節|夏/夏季;秋/秋季
-兩稅法・推動者|楊炎
-免役法・徵收方式|納錢代役/以錢代役/納錢免役
-一條鞭法・徵收媒介|白銀/銀兩/銀
-攤丁入畝・內容|丁銀併入田賦/丁稅併入田賦/人頭稅併入田賦
-
-@中央官制|朝代|官制
-秦|三公九卿制/三公九卿
-秦・三公|丞相;太尉;御史大夫/御史
-漢武帝・決策|尚書/中朝/內朝
-漢武帝・執行|丞相/外朝
-隋唐|三省六部制/三省六部
-隋唐・三省|中書省/中書;尚書省/尚書;門下省/門下
-宋・廢除|尚書臺/尚書台
-宋・中央機構|中書門下;樞密院;三司
-明・太祖|廢相直統六部/廢丞相/廢除丞相
-明・成祖|內閣
-清・雍正|軍機處
-
-@三公職掌|官職|職掌
-丞相|行政/總理政務/行政事務
-太尉|軍事/軍政
-御史大夫|監察/監察百官/監察官員
-
-@三省職掌|官職|職掌
-中書省|草擬詔令/決策/起草詔令
-門下省|審核詔令/審核/封駁
-尚書省|執行/執行政令
-
-@六部職掌|六部|職掌
-吏部|人事/官員任免/官員考核
-戶部|財政/戶籍/戶籍與財政
-禮部|禮儀/科舉/禮儀與科舉
-兵部|軍事/軍政
-刑部|司法/刑獄/刑罰
-工部|工程/公共工程/營建
-
-@宋代中央機構|機構|職掌
-中書門下|行政
-樞密院|軍事/軍政
-三司|財政
-
-@選官與世族發展|朝代|制度|相關考點
-漢|察舉制/察舉|孝廉
-六朝|九品官人法/九品中正制|中正官/中正
-隋唐|科舉制/科舉|明經/明經科;進士/進士科
-宋|殿試|皇帝/天子
-
-@世族發展|時期|發展
-漢代後期|興起/興
-魏晉南北朝|興盛/鼎盛
-隋唐以後|衰落/衰/沒落
-
-@商業組織|朝代|組織|性質
-宋|行會|同業/同業組織
-明清|商幫;會館|地緣/地緣性
-清|公所;郊|同業公會/同業
-
-@華夷關係|時期|事件或制度
-秦漢|匈奴侵擾/匈奴
-秦|修長城/修築長城/長城
-漢|和親;絲路/絲綢之路
-西晉|永嘉之禍/永嘉之亂
-北魏|孝文帝漢化/孝文帝漢化政策
-唐|胡漢交融/胡漢融合
-唐玄宗|安史之亂
-北宋末年|靖康之恥/靖康之難
-遼金|二元政治/二元統治
-元|種族階層/種族階級/四等人制
-
-#歷史|世界史|🌏|日本、朝鮮與東亞交流
-
-@日本與朝鮮|中國時期|日本|朝鮮
-隋|聖德太子|-
-唐|大化革新/大化改新|統一新羅/新羅
-宋|-|王氏高麗/高麗
-元|鎌倉幕府|-
-明|室町幕府|李氏朝鮮/朝鮮王朝
-清|江戶幕府/德川幕府|-
-
-@文化制度交流|對象|模仿朝代
-聖德太子|隋/隋朝
-大化革新|唐/唐朝
-統一新羅|唐/唐朝
-王氏高麗|宋/宋朝
-李氏朝鮮|明/明朝
-
-@東亞交流|項目|答案
-漢武帝・出使西域|張騫
-漢代・陸上貿易|絲路/絲綢之路
-日本・唐代使節|遣唐使
-室町幕府・明朝貿易|勘合貿易
-江戶幕府・建立者|德川家康
-高麗・建立者|王建
-李氏朝鮮・建立者|李成桂
-
-#歷史|歐洲歷史年表|🏛️|古典時代至歐洲一體化
-
-@古典時代|事件|年份
-羅馬共和國建立|前509/西元前509
-奧古斯都成為羅馬帝國首位皇帝|前27/西元前27
-西哥特人洗劫羅馬|410
-汪達爾人洗劫羅馬|455
-西羅馬帝國滅亡|476
-
-@中世紀|事件|年份或世紀
-圖爾戰役|732
-查理曼加冕為皇帝|800
-東西教會大分裂|1054
-黑斯廷斯之戰|1066
-第一次十字軍東征|1095–1099
-文藝復興自義大利萌芽|14世紀/十四世紀
-
-@近代早期|事件|年份或世紀
-哥倫布航行至美洲|1492
-西班牙完成收復失地運動|1492
-馬丁路德發表九十五條論綱|1517
-奧格斯堡和約|1555
-三十年戰爭|1618–1648
-威斯特伐利亞和約|1648
-工業革命在英國起步|18世紀/十八世紀
-
-@革命、民族主義與帝國主義|事件|年代
-法國大革命爆發|1789
-拿破崙建立法蘭西第一帝國|1804
-拿破崙稱帝至最終戰敗|1804–1815
-歐洲多國爆發革命|1848
-義大利與德意志先後完成統一|19世紀下半葉/十九世紀下半葉
-
-@兩次世界大戰與冷戰|事件|年份
-第一次世界大戰|1914–1918
-納粹德國入侵波蘭|1939
-第二次世界大戰|1939–1945
-柏林圍牆倒塌|1989
-
-@歐洲一體化|事件|年份
-馬斯垂克條約簽署|1992
-馬斯垂克條約生效|1993
-
-#歷史|藝術史|🎨|藝術流派、特色與代表人物
-
-@第一次世界大戰前|流派|特色|代表人物
-印象派|重光影/光影/光影變化|莫內/莫奈
-後印象派|重感受/感受/主觀感受|高更;梵谷/梵高
-立體派|幾何/幾何化/幾何形體|畢卡索/畢加索
-表現主義|重情緒/情緒/情感|孟克/蒙克
-
-@兩次世界大戰之間|流派|特色|代表人物
-達達主義|否定既有/反藝術/否定傳統|杜象/杜尚
-超現實主義|重潛意識/潛意識/夢境|雷內/馬格利特/馬格里特;達利
-
-@抽象與戰後藝術|流派|特色|代表人物
-抽象派|方塊線條意象/幾何色塊/非具象|蒙德里安/孟德里安;康丁斯基/康定斯基
-普普主義|大眾化/大眾文化|安迪沃荷/沃荷/安迪沃霍爾
-寫實主義|物質化|-
-
-@代表作品|人物|作品
-孟克|吶喊
-杜象|噴泉
-安迪沃荷|康寶濃湯罐頭/康寶湯罐頭
-
-@人物反向練習|人物|流派
-莫內|印象派/印象主義
-高更|後印象派/後印象主義
-梵谷|後印象派/後印象主義
-畢卡索|立體派/立體主義
-孟克|表現主義
-杜象|達達主義
-達利|超現實主義
-蒙德里安|抽象派/抽象主義
-康丁斯基|抽象派/抽象主義
-安迪沃荷|普普主義/普普藝術
-
-#公民|法律原則|⚖️|正義、行政法、刑法與訴訟
-
-@正義論|項目|原則
-優先|平等自由原則/平等基本自由原則
-其次|機會均等原則/公平機會均等原則;差異原則/差別原則
-
-@課責機制|項目|性質
-課責機制|透明性;回應性;代表性
-
-@法律基礎原則|項目|答案
-基本原則|憲法揭示原則;誠實信用原則/誠信原則;法律優越原則/法律優位原則;禁止濫用權利原則/禁止權利濫用原則
-普通法競合時優先|特別法
-新舊法競合一般優先|新法
-憲法揭示|民主國原則;法治國原則
-
-@法律限制權利|項目|原則
-限制權利|法律保留原則;公益原則;比例原則
-比例原則|適當性/適合性;必要性;衡量性/衡平性/狹義比例原則
-
-@行政法原則|項目|原則
-行政法六原則|依法行政原則;比例原則;平等原則;明確性原則;誠實信用原則/誠信原則;信賴保護原則
-依法行政|法律優越原則/法律優越/法律優位原則;法律保留原則/法律保留
-平等原則|自我拘束/行政自我拘束原則;禁止恣意/禁止恣意原則
-信賴保護|信賴基礎;信賴表現;值得保護/信賴值得保護
-
-@行政程序原則|項目|原則
-行政程序|公平原則/公平;公開原則/公開;民主原則/民主
-
-@少年事件|項目|原則
-少年事件|行政輔導先行;審理不公開/不公開審理;協商式審理/協同式審理;從輕處分
-
-@民法物權|項目|性質
-物權|直接支配性;排他性
-
-@犯罪成立要件|層次|要件
-第一階層|構成要件該當性/該當性
-第二階層|違法性
-第三階層|有責性/罪責性
-
-@刑法原則|項目|答案
-刑法五原則|禁止溯及既往/禁止溯及既往原則;禁止類推適用;禁止習慣法;禁止絕對不定期刑;從舊從輕原則/從舊從輕
-
-@刑事訴訟・偵查|項目|原則
-偵查|偵查不公開/偵查不公開原則;正當程序原則/正當法律程序;證據排除法則;不告不理原則
-正當程序|告知權利義務;令狀主義;辯護權利/辯護權
-證據排除|毒樹果實理論/毒樹果實
-
-@刑事訴訟・審判|項目|原則
-審判|審理公開/公開審判/審判公開原則;武器平等原則;罪疑唯輕原則/罪疑惟輕原則/疑罪從無;自由心證原則;無罪推定原則
-自由心證|經驗法則;論理法則
-
-@原則辨識|情境|原則
-行政命令牴觸法律|法律優越原則/法律優位原則
-限制人民自由欠缺法律依據|法律保留原則
-相同情況受到不同處理|平等原則
-人民無法理解行政規範內容|明確性原則
-人民依政府合法處分安排生活|信賴保護原則
-措施能否達成預定目的|適當性/適合性
-存在數個效果相同的措施|必要性
-行政措施的損害與利益失衡|衡量性/狹義比例原則/衡平性
-搜索前取得法院許可|令狀主義
-法院審判未經起訴的犯罪事實|不告不理原則
-控辯雙方攻防機會不對等|武器平等原則
-犯罪事實仍有合理懷疑|罪疑唯輕原則/罪疑惟輕原則/疑罪從無
-法官依證據自行判斷證明力|自由心證原則
-刑事有罪判決確定以前|無罪推定原則
-
-#公民|權利保障|📜|人權、所有權與勞動權
-
-@一般權利|分類|權利
-消極人權|自由權;平等權
-積極人權|參政權;社會權
-差異性權利|文化權/文化;少數族群權利/少數族群;發展權/發展
-
-@保障所有權|狀態|請求權
-無權占有|所有物返還請求權/返還請求權/所有權返還請求權
-妨害已存在|妨害除去請求權/除去妨害請求權
-妨害之虞|妨害防止請求權/防止妨害請求權
-
-@個體勞動法規|項目|法律
-個體勞動法規|勞動基準法/勞基法;最低工資法;勞動事件法;就業服務法
-
-@集體勞動權|具體形式|權利
-工會|團結權
-協商|團體協商權/集體協商權
-罷工|團體爭議權/爭議權/集體爭議權
-
-@媒體近用|項目|權利
-媒體近用|接近權;使用權
-接近權|答辯權/回應權;更正權
-
-#地理|自然地理|⛰️|地理技能、氣候與地形
-
-@地理觀點|地理研究內容|觀點
-分析地理現象的位置與分布|空間觀點/空間
-研究人類與自然環境交互作用|生態觀點/生態
-比較各地整體特色與差異|區域觀點/區域
-
-@地圖與空間|項目|答案
-河谷等高線V字尖端指向|上游/高處
-山脊等高線V字尖端指向|低處/下坡
-等高線密集所代表的坡度|陡/陡峭
-緯度相差一度約幾公里|111
-赤道周長約幾公里|40000/四萬
-球面兩地最短航線|大圓航線/大圓
-時差一小時相差幾度經度|15
-臺灣使用的標準時區|UTC+8/GMT+8/8
-臺灣本島TM2中央經線東經度數|121
-麥卡托保留局部角度的投影類型|等角投影/等角
-保留地區面積比例的投影類型|等積投影/等積
-
-@地理資訊系統|情境|資料或方法
-地理資訊系統英文簡稱|GIS
-全球定位系統英文簡稱|GPS
-遙感探測英文簡稱|RS
-以點線面表示道路及地界|向量資料/向量/向量式
-由像元組成的衛星影像|網格資料/網格/網格式/柵格
-地物名稱及人口統計數值|屬性資料/屬性
-劃設車站周圍500公尺服務區|環域分析/緩衝區分析
-比較坡度與土地利用圖層|疊圖分析/套疊分析
-尋找最短的行車路線|路網分析/網路分析
-計算坡度及坡向|地形分析
-
-@氣候要素|條件|答案
-未飽和空氣上升100公尺降溫幾度|1/一
-一般環境海拔升高100公尺平均降溫幾度|0.65
-北半球近地面低氣壓旋轉方向|逆時針
-北半球近地面高氣壓旋轉方向|順時針
-低氣壓中心垂直氣流|上升
-高氣壓中心垂直氣流|下沉
-沿海白天常見的地方風|海風
-沿海夜間常見的地方風|陸風
-山區白天常見的地方風|谷風
-山區夜間常見的地方風|山風
-背風坡氣流下沉增溫所形成的乾熱風|焚風
-赤道附近南北信風相遇的區域|ITCZ/熱帶輻合帶
-赤道低壓與副熱帶高壓間的風帶|信風
-副熱帶高壓與副極地低壓間的風帶|西風/盛行西風
-極地高壓與副極地低壓間的風帶|極地東風
-
-@氣候類型|特色|氣候
-全年高溫多雨|熱帶雨林氣候/熱帶雨林
-全年高溫且乾濕季分明的草原|熱帶莽原氣候/莽原氣候
-夏乾冬雨|地中海型氣候/地中海氣候
-全年溫和有雨且受西風影響|溫帶海洋性氣候/溫帶海洋氣候
-最熱月均溫介於0至10度|苔原氣候/凍原氣候
-最熱月均溫低於0度|冰原氣候/冰帽氣候
-
-@岩石與火山|成因或特徵|答案
-岩漿冷卻凝固|火成岩
-沉積物經過壓密膠結|沉積岩
-高溫高壓改變岩性但未熔融|變質岩
-低黏度岩漿形成坡度較緩的火山|盾狀火山/盾形火山
-盾狀火山常見岩石|玄武岩
-高黏度岩漿形成爆發性較強的火山|錐狀火山/層狀火山/複式火山
-
-@河流地形|位置或成因|地形
-河流流出山口後的扇形堆積地形|沖積扇
-河流在河口形成的典型堆積地形|三角洲
-曲流侵蝕較強的一岸|凹岸/外岸
-曲流堆積較強的一岸|凸岸/內岸
-曲流截彎取直後留下的湖泊|牛軛湖
-河流下切形成的階梯狀地形|河階
-
-@冰河地形|特徵|地形
-冰河侵蝕的寬底陡壁谷地|U形谷/U型谷/U谷
-冰河侵蝕形成的山頂尖峰|角峰
-冰河侵蝕形成的盆狀凹地|冰斗
-冰河搬運後遺留的巨大異地岩塊|漂石/冰河漂石
-冰下融水河道堆積形成的蜿蜒長堤|蛇丘
-冰河谷受到海水入侵|峽灣
-
-@海岸地形|特徵|地形
-海浪侵蝕形成陡峭岩壁|海蝕崖
-海蝕洞貫穿岬角|海蝕拱門/海蝕門
-海蝕拱門崩塌後留下獨立岩柱|海蝕柱/海蝕岩柱
-岩岸裂隙向上噴出水柱|噴穴/噴水洞
-
-@岩溶與風成地形|特徵|地形
-石灰岩溶蝕地形總稱|喀斯特地形/岩溶地形
-洞頂向下生長的沉積物|鐘乳石/石鐘乳
-洞底向上生長的沉積物|石筍
-鐘乳石與石筍相接|石柱
-風蝕形成上寬下窄的岩體|蕈狀岩/蘑菇岩
-乾燥區常見的新月形風積地形|新月丘/新月形沙丘
-沿海超抽地下水的兩項影響|地層下陷/地面下陷;海水入侵/地下水鹽化
-
-#地理|人文地理|🏙️|人口、都市與產業
-
-@人口成長|指標或情境|答案
-出生率減死亡率|自然增加率/自然成長率
-遷入率減遷出率|社會增加率/淨遷移率
-自然增加率加社會增加率|人口增加率/人口成長率
-人口轉型早期擴張首先下降的指標|死亡率
-人口轉型晚期擴張開始下降的指標|出生率
-出生率低於死亡率的人口自然變化|負成長/自然負成長
-底部寬廣的人口金字塔|擴張型/增加型
-底部狹窄的人口金字塔|縮減型/收縮型
-移出地促使居民離開的因素|推力
-移入地吸引居民遷入的因素|拉力
-一地環境長期可支持的人口上限|環境負載力/環境承載力
-
-@交通與中地|情境|概念
-兩地實際距離不變，但交通改善使旅行時間縮短|時空收斂
-聚落本身的自然環境條件|地點
-聚落與其他地方的相對關係|位置/區位
-向周圍聚落提供商品和服務的中心|中地
-消費者願意前往購買商品的最大範圍|商品圈
-中地為維持營運所需的最小服務範圍|商圈
-中地等級越高，中地數量通常如何變化|越少/少
-中地等級越高，商品服務範圍如何變化|越大/大
-
-@都市|情境|概念
-都市人口占全國人口的百分比|都市化程度/都市化率
-人口由鄉村移往都市的過程|都市化
-都市人口規模與排名大致呈反比|順位大小法則/等級大小法則/等級規模法則
-最大都市人口遠超過其餘都市|首要型/首要都市/首要型都市
-中心商業區英文簡稱|CBD
-都市以中心商業區為核心形成環帶|同心圓模式/同心圓理論
-都市沿交通幹線呈楔形向外發展|扇形模式/扇形理論
-都市內形成多個不同活動中心|多核心模式/多核心理論
-人口與都市機能向郊區移動|郊區化
-
-@農業|情境|概念
-用地租與運輸成本解釋農業區位的學者|邱念/杜能/屠能/馮杜能
-同一農場栽種作物並飼養牲畜|混合農業/混合農牧業
-熱帶地區以出口經濟作物為主的大規模農業|熱帶栽培業/栽培業
-結合GPS、RS與GIS進行差異化施肥|精準農業/精密農業
-
-@工業|情境|概念
-為了大量生產採用統一作業步驟|標準化
-不同廠商產品使用相同尺寸接頭|規格化
-同一企業掌握上游原料與下游銷售|垂直整合/垂直統合
-相同生產階段的企業合併|水平整合
-零件製造與組裝等不同階段配置於不同地區|垂直分工
-工廠集中共享公共設施與勞力市場|聚集經濟/集聚經濟
-部分生產環節移往他國，母國仍保留生產活動|區位擴散
-工業衰退後留下的廢棄工業用地|棕地/褐地
-依訂單補給零件以減少庫存|即時性生產/即時生產/JIT
-企業將非核心業務交由其他公司處理|外包/委外
-
-@世界體系與區域差距|全球分工中的角色|類型或效應
-掌握高階技術、跨國企業決策與創新能力，產品附加價值高|核心區/核心
-承接核心區外移的基礎產業，同時也向邊陲區投資|半邊陲區/半邊陲
-主要出口初級農礦原料，經濟高度依賴核心區|邊陲區/邊陲
-資金與人才持續流向發達地區，使周圍區域發展受到限制|反吸效果/反吸效應/回流效應
-技術與產業由發達地區向周圍傳播，帶動鄰近地區成長|擴散效果/擴散效應
-全球北方主要對應的世界體系區域|核心區/核心
-全球南方主要對應的兩種世界體系區域|半邊陲區/半邊陲;邊陲區/邊陲
-
-#地理|區域地理|🗺️|世界各區域重點
-
-@東亞|區域線索|考點
-中國1978年開始的經濟政策|改革開放
-中國2013年提出的跨區域經濟合作倡議|一帶一路
-中國以長江水源緩解北方缺水的工程|南水北調
-中國西北過度放牧造成的土地退化|荒漠化/沙漠化
-日本1990年代初資產價格崩跌|泡沫經濟破裂/泡沫經濟崩潰
-東亞生育率低與壽命延長帶來的兩項人口問題|少子化;高齡化/人口老化
-
-@東南亞|區域線索|考點
-東南亞兩大油棕生產國|印尼/印度尼西亞;馬來西亞
-東南亞國家協會英文簡稱|ASEAN
-東協與中日韓澳紐簽署的區域貿易協定簡稱|RCEP
-連接印度洋與太平洋航線的重要海峽|麻六甲海峽/馬六甲海峽
-
-@南亞|區域線索|考點
-孟加拉位於恆河下游的主要地形|三角洲/三角洲平原
-孟加拉利用勞力優勢發展的出口製造業|成衣業/紡織業
-印度承接海外客服與軟體開發的經營方式|外包/服務業外包
-印度重要的宗教聖河|恆河
-巴基斯坦主要農業灌溉河流|印度河
-
-@西亞與北非|區域線索|考點
-波斯灣石油海運出口必經的海峽|荷姆茲海峽/霍爾木茲海峽
-連接紅海與地中海的運河|蘇伊士運河
-伊朗高原利用地下渠道引水的設施|坎井/坎兒井
-乾燥區灌溉後蒸發強烈造成的土壤問題|土壤鹽化/鹽化/鹽鹼化
-以色列將水送至作物根部的節水技術|滴灌
-在青尼羅河興建復興大壩的國家|衣索比亞
-尼羅河下游除蘇丹外受水量影響的國家|埃及
-
-@美國|區域線索|考點
-五大湖周邊傳統重工業衰退地區|鐵鏽帶/鏽帶/鐵銹帶
-南部及西南部吸引人口遷入的產業地帶|陽光帶/太陽帶
-加州高科技產業聚集區|矽谷/硅谷
-頁岩油氣開採搭配水平鑽井的技術|水力壓裂/水力壓裂法
-東北部都市帶北端|波士頓
-東北部都市帶南端|華盛頓/華盛頓特區
-
-@歐洲|區域線索|考點
-歐洲聯盟英文簡稱|EU
-部分歐盟成員國使用的共同貨幣|歐元
-2016年舉行脫歐公投的國家|英國
-歐洲成員國間自由通行的重要協定|申根協定/申根公約
-法國發電占比高的低碳能源|核能/核電
-北溪天然氣管線連接的兩國|俄羅斯;德國
-北海沿岸利用強勁海風發展的再生能源|離岸風電/離岸風力發電
-全球暖化與海冰融化促進的新航道|北極航道/北極海航道
-
-@大洋洲|區域線索|考點
-澳洲人口主要集中地區|東南沿海/東南部/東南
-澳洲與北半球農產品供應的季節優勢|季節相反/反季節
-紐西蘭以戰舞聞名的原住民族|毛利人/毛利族
-
-@拉丁美洲|區域線索|考點
-土地集中於少數地主手中的制度|大地主制/大地主制度/大莊園制
-都市人口快速增加而產業及基礎建設落後|假性都市化/過度都市化
-巴西與阿根廷等國成立的南方共同市場簡稱|MERCOSUR
-巴西亞馬遜雨林砍伐除了養牛，也為了種植哪種作物|黃豆/大豆
-阿根廷適合發展大規模農牧業的草原|彭巴草原/潘帕斯草原
-南美洲西部主要山脈|安地斯山脈/安第斯山脈
-
-@漠南非洲|區域線索|考點
-象牙海岸及迦納盛產的巧克力原料|可可/可可豆
-撒哈拉沙漠南緣易受乾旱影響的過渡帶|薩赫爾/薩赫勒/沙赫爾
-非洲人口最多的國家|奈及利亞/尼日利亞
-非洲多數國家人口轉型階段|早期擴張/人口快速成長/擴張階段
-
-#國文|書信用語|✉️|提稱、祝候、末啟
-
-@書信用詞整理|對象|提稱|祝候|末啟
-（祖）父母|膝|叩;金;福|叩;稟
-長輩|尊;鈞;崇|崇|上
-平輩|臺/台;大;惠|臺/台;大;時|啟
-晚輩|青;如;知|順;近|手;諭;書;示
-
-@特殊界別|對象|用字
-師長|道
-政軍|勛/勳
-商界|籌
-弔唁|禮
-婦女|淑;懿
-同學|硯;文
-
-#國文|詩詞曲比較|🪶|古體詩、近體詩、詞與曲
-
-@詩詞曲形式比較|形式|古體詩|近體詩・絕句|近體詩・律詩|詞|曲
-別稱|古風|今體詩|今體詩|詩餘;長短句;曲子詞;樂府|詞餘;樂府
-盛行時間|漢代/漢朝/漢|唐朝/唐代/唐|唐朝/唐代/唐|宋代/宋朝/宋|元代/元朝/元
-字數|不限字數/不限|五言20字;七言28字|五言40字;七言56字|有一定的字數/一定字數|沒有一定的字數，可增句/字數不固定
-句數|不限句數/不限|四句/4/四|八句/8/八|依詞牌規定/詞牌|依各曲牌規定/曲牌
-句式|!較自由|講究嚴格的格律，句式整齊/句式整齊|講究嚴格的格律，句式整齊/句式整齊|句子長短參差，便於抒發感情和演唱/長短參差|可雅可俗更為生動活潑/可雅可俗
-句組|!前後句組多數是重複的|!前後句組多數是重複的|!前後句組多數是重複的|!前後句組可以變化，詞的上下片以相同為主|!各片以變化為居多
-對仗|不要求對仗，要對仗亦可/不要求/不必|不要求對仗/不要求/不必|頷聯;頸聯|依詞牌規定/詞牌|依各曲牌規定/曲牌
-平仄|不嚴格限制/不嚴格|嚴格要求/嚴格|一三五不論;二四六分明|平仄有一定的格式，依詞牌規定/依詞牌規定|!平仄是沒有嚴格限制的
-
-@近體詩字數|體裁|每句字數|句數|總字數
-五言絕句|5/五|4/四|20/二十
-七言絕句|7/七|4/四|28/二十八
-五言律詩|5/五|8/八|40/四十
-七言律詩|7/七|8/八|56/五十六
-
-@律詩對仗|聯別|句次|對仗
-首聯|一二句/12/第一二句|不一定/不必
-頷聯|三四句/34/第三四句|一定/必須
-頸聯|五六句/56/第五六句|一定/必須
-尾聯|七八句/78/第七八句|不一定/不必
-
-@押韻規則|體裁|押韻
-古體詩|在偶數句押韻/偶數句押韻;中間可以換韻/可以換韻;不需一韻到底
-近體詩|偶數句的最後一個字押韻/偶數句押韻;第一句可押不可押/首句可押可不押;其餘奇數句不押韻;一韻到底
-詞|必須依詞牌規定/依詞牌規定;有些需要一韻到底;有些則可以換韻;忌諱重韻
-曲|不可以換韻;平仄可通行/平仄通押;不忌重韻
-
-@詞的字數分類|類型|字數
-小令|58字以內/58
-中調|59至90字/59-90/59至90
-長調|91字以上/91
-
-@曲的分類|類別|內容
-北曲|散曲;雜劇
-散曲|小令;散套/套數
-南曲|傳奇
-
+#歷史 🏯 中國史
+@土地與稅賦 朝代 土地制度 稅賦
+周 井田制 -
+秦 私有制/土地私有制 -
+王莽 王田制 -
+北魏 均田制 租調/租調制
+露田 - 糧→租/租/糧
+桑田 - 布→調/調/布
+隋唐 !均田制 租庸調/租庸調制
+唐 !均田制崩壞 兩稅法
+宋・王安石 - 免役法/募役法
+明 - 一條鞭法
+清・雍正 - 攤丁入畝/地丁合一
+
+@官僚制度 朝代 官制
+秦 三公九卿制/三公九卿
+秦・三公 丞相;太尉;御史大夫/御史
+漢武・決策 尚書/內朝
+漢武・執行 丞相
+隋唐 三省六部制/三省六部
+三省 中書省/中書;尚書省/尚書;門下省/門下
+宋・中央機構 中書門下;樞密院;三司
+明・中央 廢相直統六部/廢丞相;內閣
+清・雍正 軍機處
+
+@三公職掌 官職 職掌
+丞相 行政/總理政務/政務/統理政務
+太尉 軍事/軍政/掌軍事
+御史大夫 監察/監察百官/監督百官
+
+@三省職掌 官署 職掌
+中書省 草擬政令/草擬詔令/起草/決策
+門下省 審議/審核/封駁
+尚書省 執行/執行政令
+
+@選官制度 朝代 制度 科目
+漢 察舉制/察舉 -
+六朝 九品官人法/九品中正制 -
+隋唐 科舉制/科舉 明經/明經科;進士/進士科
+宋 殿試制度/殿試 -
+
+@商業組織 時期 組織
+宋・同業 行會
+明・地緣性 商幫;會館
+清・同業公會 公所;郊
+
+@華夷關係 時期 重要事件
+秦漢 匈奴侵擾/匈奴
+秦 修長城/長城
+漢 和親;絲路/絲路貿易/絲綢之路
+西晉 永嘉之禍/永嘉之亂
+北魏 孝文帝漢化/漢化政策
+唐 胡漢交融/胡漢融合
+唐・亂 安史之亂
+北宋末 靖康之恥/靖康之難
+遼金 二元政治/二元統治
+元 種族階層/種族階級/四等人制
+
+#歷史 🌏 世界史
+@日本與朝鮮 中國 日本 朝鮮
+隋 聖德太子 -
+唐 大化革新/大化改新 統一新羅
+宋 - 王氏高麗/高麗
+元 鎌倉幕府 -
+明 室町幕府 李氏朝鮮/朝鮮
+清 江戶幕府/德川幕府 -
+
+#歷史 🏛️ 歐洲發展年表
+@希臘羅馬 事件 年份或世紀
+屋大維稱帝 前27/-27/公元前27/西元前27
+米蘭敕令 4世紀/4C/第四世紀/四世紀/313
+基督教成為羅馬國教 380
+西羅馬滅亡 476
+
+@中世紀 事件 年份或世紀
+東西教會分裂 1054
+文藝復興（義大利至北方） 14-15世紀/14C-15C/14-15C/14世紀-15世紀
+義大利文藝復興興起 14世紀/14C/十四世紀
+北方文藝復興興起 15世紀/15C/十五世紀
+拜占庭帝國滅亡 1453
+
+@近代 事件 年份或世紀
+宗教改革開始 1517
+科學革命 16-17世紀/16-17C/16C-17C/16世紀-17世紀
+西發里亞和約 1648
+啟蒙運動盛行 18世紀/18C/十八世紀
+工業革命 18-19世紀/18-19C/18C-19C/18世紀-19世紀
+蒸汽機改良與推廣 18世紀下半葉/18世紀後半/18世紀後半葉/18C下/18下
+內燃機發展 19世紀/19C/十九世紀
+
+@現代 事件 年份
+美國宣布獨立 1776
+法國大革命爆發 1789
+維也納會議開幕 1814
+歐洲革命潮 1848
+義大利統一（併入羅馬） 1870
+法國第三共和開始 1870
+德意志帝國正式成立 1871
+第一次世界大戰爆發 1914
+
+@承續關係 事件 代表世紀
+義大利文藝復興 14世紀/14C/14
+北方文藝復興 15世紀/15C/15
+宗教改革 16世紀/16C/16
+科學革命 17世紀/17C/17
+啟蒙運動 18世紀/18C/18
+工業革命 19世紀/19C/19
+
+#歷史 🎨 藝術史
+@一戰前 流派 特色 代表
+印象派 重光影/光影/光線 莫內/莫奈
+後印象派 重感受/感受/主觀感受 高更;梵谷/梵高
+立體派 幾何/幾何化/幾何形式 畢卡索/畢加索
+表現主義 重情緒/情緒/情感 孟克/蒙克
+
+@一戰期間至戰間期 流派 特色 代表
+達達主義 否定既有/反藝術 杜象/杜尚
+超現實主義 重潛意識/潛意識 馬格利特/馬格里特/雷內馬格利特;達利
+
+@抽象與戰後藝術 流派 特色 代表
+抽象派 方塊線條意象/抽象形式 蒙德里安/孟德里安;康丁斯基/康定斯基
+普普主義 大眾化/大眾文化 安迪沃荷/沃荷
+照相寫實主義 精細再現/寫實再現 -
+
+#公民 ⚖️ 法律原則
+@正義論 項目 原則
+優先 平等自由原則/平等自由
+其次 機會均等原則/公平機會均等原則;差異原則/差別原則
+
+@課責機制 項目 性質
+課責機制 透明性;回應性;代表性
+
+@法律基礎原則 類別 原則
+基礎原則 憲法揭示原則;誠實信用原則/誠信原則;法律優越原則/法律優位原則;禁止濫用權利原則/禁止權利濫用原則
+普通法與特別法競合優先 特別法/特別法優於普通法
+同位階新舊法競合一般優先 新法/新法優於舊法
+憲法揭示 民主國原則;法治國原則
+
+@法律限制權利 項目 原則
+限制權利 法律保留原則/法律保留;公益原則/公益;比例原則/比例
+比例原則 適當性/適合性;必要性;衡量性/衡平性/狹義比例原則/均衡性
+
+@行政法 項目 內容
+行政法原則 依法行政原則;比例原則;平等原則;明確性原則;誠實信用原則/誠信原則;信賴保護原則
+依法行政 法律優越/法律優越原則/法律優位原則/法律優位;法律保留/法律保留原則
+平等原則 自我拘束/行政自我拘束原則;禁止恣意
+信賴保護 信賴基礎;信賴表現;值得保護/信賴值得保護
+行政程序 公平原則;公開原則;民主原則
+
+@少年事件與物權 類別 內容
+曝險少年處理 行政輔導先行
+少年事件審理 審理不公開/不公開審理;協商式審理
+民法物權 直接支配性;排他性
+
+@犯罪成立要件 階層 要件
+第一階層 該當性/構成要件該當性
+第二階層 違法性
+第三階層 有責性/罪責性/罪責
+
+@刑法 項目 內容
+罪刑法定原則 禁止不利溯及既往/禁止溯及既往;禁止不利類推適用/禁止類推適用;禁止以習慣法定罪/禁止習慣法;禁止絕對不定期刑
+行為後法律變更 從舊從輕原則/從舊從輕
+
+@刑事訴訟 階段 原則
+偵查 偵查不公開;正當程序原則/正當法律程序;證據排除法則
+正當程序 告知權利義務;令狀主義;辯護權利/辯護權
+證據排除相關理論 毒樹果實理論/毒樹果實
+審判 審理公開/公開審判;武器平等原則;罪疑唯輕原則/罪疑惟輕原則;自由心證原則;無罪推定原則;不告不理原則
+自由心證 經驗法則;論理法則
+
+#公民 📜 權利保障
+@一般權利 類型 權利
+消極人權 自由權;平等權
+積極人權 參政權;社會權
+差異性權利 文化/文化權;少數族群/少數族群權利;發展/發展權
+
+@保障所有權 狀態 請求權
+無權占有 返還請求權/所有物返還請求權
+現有妨害 妨害除去請求權/除去妨害請求權
+妨害之虞 妨害防止請求權/防止妨害請求權
+
+@勞動 項目 法規或權利
+個體勞動相關法規 勞動基準法/勞基法;最低工資法;勞動事件法;就業服務法
+集體勞動權 團結權;團體協商權/協商權;團體爭議權/爭議權
+
+@媒體近用 項目 權利
+媒體近用 接近權;使用權
+接近權 答辯權/回應權;更正權
+
+#地理 ⛰️ 自然地理
+@地圖與空間 地理概念 答案
+研究現象的位置與分布 空間觀點/空間
+人與環境的交互作用 生態觀點/生態
+比較各地整體特色與差異 區域觀點/區域
+河谷等高線尖端指向 上游
+緯度相差一度約幾公里 111
+赤道周長約幾公里 40000/四萬
+球面兩地最短航線 大圓航線/大圓
+時差一小時相差幾度 15
+臺灣本島TM2中央經線（東經度數） 121
+麥卡托保留局部角度的投影類型 等角投影/等角
+
+@GIS 情境 資料或方法
+點線面表示道路與地界 向量資料/向量/向量式
+像元組成的衛星影像 網格資料/網格/網格式
+地物名稱、人口統計值 屬性資料/屬性
+車站周圍500公尺範圍 環域分析/緩衝區分析
+比對坡度與土地利用圖層 疊圖分析/套疊分析
+尋找最短行車路線 路網分析/網路分析
+計算坡度坡向 地形分析
+
+@氣候 條件 答案
+未飽和空氣上升100公尺降溫幾度 1
+一般環境海拔升高100公尺平均降溫幾度 0.65
+北半球近地面低壓旋轉方向 逆時針
+北半球近地面高壓旋轉方向 順時針
+沿海白天常見地方風 海風
+沿海夜間常見地方風 陸風
+背風坡氣流下沉增溫形成的風 焚風
+赤道附近南北信風相遇的區域 ITCZ/熱帶輻合帶
+夏乾冬雨的氣候 地中海型氣候/地中海氣候
+終年高溫多雨的氣候 熱帶雨林氣候
+最熱月均溫介於0至10度 苔原氣候/凍原氣候
+最熱月均溫低於0度 冰原氣候
+
+@岩石與河流 成因 地形或岩石
+岩漿冷卻凝固 火成岩
+沉積物壓密膠結 沉積岩
+高溫高壓改變岩性而未熔融 變質岩
+低黏度玄武岩漿常形成的火山 盾狀火山/盾形火山
+河流出山口後的堆積地形 沖積扇
+河流在河口的典型堆積地形 三角洲
+曲流侵蝕較強的一岸 凹岸/外岸
+曲流堆積較強的一岸 凸岸/內岸
+曲流截彎取直留下的湖 牛軛湖
+
+@冰河與其他地形 特徵 地形
+冰河侵蝕的寬底陡壁谷地 U形谷/U型谷
+冰河搬運遺留的巨大異地岩塊 漂石
+冰下融水河道堆積成蜿蜒長堤 蛇丘
+海浪侵蝕形成陡峭岩壁 海蝕崖
+海蝕洞貫穿岬角 海蝕拱門/海蝕門
+拱門崩塌後留下的獨立岩柱 海蝕柱
+岩岸裂隙向上噴出水柱 噴穴
+石灰岩溶蝕地形總稱 喀斯特地形/岩溶地形
+洞頂向下生長的沉積物 鐘乳石/石鐘乳
+洞底向上生長的沉積物 石筍
+風蝕造成上寬下窄的岩體 蕈狀岩/蘑菇岩
+沿海超抽地下水的兩項影響 地層下陷;地下水鹽化/海水入侵
+
+#地理 🏙️ 人文地理
+@人口 指標或情境 答案
+出生率減死亡率 自然增加率/自然成長率
+遷入率減遷出率 社會增加率/淨遷移率
+自然增加率加社會增加率 人口增加率/人口成長率
+人口轉型早期擴張首先下降的指標 死亡率
+人口轉型晚期擴張開始下降的指標 出生率
+出生率低於死亡率的人口自然變化 負成長/自然負成長
+移出地促使居民離開的因素 推力
+移入地吸引居民遷入的因素 拉力
+一地環境長期可支持的人口上限 環境負載力/環境承載力
+
+@中地與都市 情境 概念
+交通進步使兩地旅行時間縮短 時空收斂
+向周圍聚落提供商品和服務的中心 中地
+消費者願意前往購物的最大範圍 商品圈
+中地維持營運所需的最小市場門檻 門檻人口/最低需求量/市場門檻
+都市人口占全國人口的比率 都市化程度/都市化率
+人口規模與都市排名約成反比 順位大小法則/等級大小法則
+最大都市人口遠超其餘都市 首要型/首要都市
+中心商業區英文縮寫 CBD
+都市由中心向外形成環帶 同心圓模式/同心圓理論
+都市沿交通幹線向外呈楔形延伸 扇形模式/扇形理論
+都市具有數個活動中心 多核心模式/多核心理論
+
+@農工業 情境 概念
+用地租和運輸成本解釋農業區位的學者 邱念/杜能/屠能
+同場栽種作物並飼養牲畜 混合農業
+利用GPS、RS、GIS差異化施肥 精準農業/精密農業
+大量生產採統一作業步驟 標準化
+不同廠商採用相同尺寸接頭 規格化
+同一企業掌握上下游生產銷售 垂直整合
+同一生產階段企業合併 水平整合
+工廠集中共享設施與勞力市場 聚集經濟/集聚經濟
+部分生產移至他國但母國保留生產 區位擴散
+工業衰退後的廢棄工業用地 棕地/褐地
+隨訂單補給零件以降低庫存 即時性生產/JIT/即時生產
+交由其他公司處理非核心業務 外包/委外
+
+@世界體系與區域差距 全球分工中的角色 類型或效應
+掌握高階技術與創新，產品附加價值高 核心區/核心
+承接核心區外移的基礎產業，也向邊陲區投資 半邊陲區/半邊陲
+主要輸出初級農礦原料，高度依賴核心區 邊陲區/邊陲
+資金與人才集中到發達區，周圍區域差距擴大 反吸效果/反吸效應
+技術與產業由發達區向周圍傳播，區域差距縮小 擴散效果/擴散效應
+
+#地理 🗺️ 區域地理
+@東亞與東南亞 區域線索 考點
+中國1978年開始的經濟政策 改革開放
+中國以長江水源緩解北方缺水的工程 南水北調
+中國西北過度放牧造成的土地退化 荒漠化/沙漠化
+日本1990年代初資產價格崩跌 泡沫經濟破裂/泡沫經濟崩潰
+東亞生育率低與壽命延長帶來的人口問題 少子化;高齡化/人口老化
+東南亞兩大油棕生產國 印尼/印度尼西亞;馬來西亞
+東南亞國家協會英文簡稱 ASEAN
+東協與中日韓澳紐的區域貿易協定簡稱 RCEP
+
+@南亞與西亞北非 區域線索 考點
+孟加拉位於恆河下游的主要地形 三角洲/三角洲平原
+孟加拉利用勞力優勢發展的出口製造業 成衣業/紡織業
+印度承接海外客服與軟體開發的經營方式 外包/服務業外包
+巴基斯坦主要灌溉河流 印度河
+波斯灣石油海運出口必經的海峽 荷姆茲海峽/霍爾木茲海峽
+連接紅海與地中海的運河 蘇伊士運河
+伊朗高原地下引水設施 坎井/坎兒井
+乾燥區灌溉後蒸發強烈造成的土壤問題 土壤鹽化/鹽化/鹽鹼化
+以色列將水送至作物根部的節水技術 滴灌
+在青尼羅河興建復興大壩的國家 衣索比亞
+尼羅河下游除蘇丹外受水量影響的國家 埃及
+
+@美國與歐洲 區域線索 考點
+美國五大湖傳統工業衰退區 鐵鏽帶/鏽帶
+美國南部與西南部吸引移民的產業地帶 陽光帶/太陽帶
+加州高科技產業聚集區 矽谷
+美國頁岩油氣開採搭配水平鑽井的技術 水力壓裂/水力壓裂法
+2016年舉行脫歐公投的國家 英國
+歐洲成員國間自由通行協定 申根協定/申根公約
+法國發電占比高的低碳能源 核能/核電
+北溪天然氣管線連接的兩國 俄羅斯;德國
+北海沿岸利用強勁海風發展的能源 離岸風電/離岸風力發電
+
+@大洋洲與拉丁美洲及非洲 區域線索 考點
+紐西蘭以戰舞聞名的原住民族 毛利人/毛利族
+拉丁美洲土地集中在少數地主的制度 大地主制/大地主制度
+都市人口快速增加而產業與基礎建設落後 假性都市化/過度都市化
+巴西與阿根廷等國的南方共同市場簡稱 MERCOSUR
+巴西雨林砍伐除養牛外常為種植哪種作物 黃豆/大豆
+象牙海岸與迦納盛產的巧克力原料 可可/可可豆
+撒哈拉南緣易受乾旱影響的過渡帶 薩赫爾/薩赫勒/沙赫爾
+非洲人口最多的國家 奈及利亞/尼日利亞
+
+#國文 ✉️ 書信用語
+@用詞 對象 提稱 祝候 末啟
+（祖）父母 膝 叩;金;福 叩;稟
+長輩 尊;鈞;崇 崇 上
+平輩 臺;大;惠 臺;大;時 啟
+晚輩 青;如;知 順;近 手;諭;書;示
+
+@特殊界別 對象 用字
+師長 道
+政軍 勛/勳
+商界 籌
+弔唁 禮
+婦女 淑;懿
+同學 硯;文
+
+#國文 🪶 詩詞曲比較
+@比較詩詞曲的形式 形式 古體詩 絕句 律詩 詞 曲
+別稱 古風 今體詩 今體詩 詩餘;長短句;曲子詞;樂府 詞餘;樂府
+盛行時間 !漢代 唐代/唐朝 唐代/唐朝 宋代/宋朝 元代/元朝
+字數 不限字數/不限 五言20字/20;七言28字/28 五言40字/40;七言56字/56 !有一定的字數 !可增句
+句數 不限句數/不限 四句/4/四 八句/8/八 依詞牌規定/詞牌 依曲牌規定/曲牌
+句式 !較自由 !句式整齊 !句式整齊 句子長短參差/長短參差 可雅可俗/生動活潑
+對仗 不要求對仗/不要求 不要求對仗/不要求 頷聯;頸聯 依詞牌規定/詞牌 依曲牌規定/曲牌
+平仄 不嚴格限制/不嚴格 嚴格要求/嚴格 一三五不論;二四六分明 依詞牌規定/詞牌 !依曲牌而定
+
+@押韻 體裁 押韻
+古體詩 偶數句押韻/在偶數句押韻;中間可以換韻;不需一韻到底
+近體詩 偶數句押韻;第一句可押不可押;其餘奇數句不押韻;一韻到底
+詞 依詞牌規定/必須依詞牌規定;有些需要一韻到底;有些可以換韻;忌諱重韻
+北曲 一韻到底/不可以換韻;平仄可通押/平仄可通行;不忌重韻
+
+@字數與分類 類別 內容
+小令 58字以內/58
+中調 59-90字/59-90
+長調 91字以上/91
+北曲 散曲;雜劇
+散曲 小令;散套
+南曲 傳奇
+
+#公民 📘 必修公民筆記
+@1-1公民身分 考點 概念
+享有權利、負擔義務者 權利主體
+自然權利與天賦人權的代表思想家 洛克/約翰洛克
+要求國家避免不當干預的權利性質 消極權利/消極人權/消極權
+要求國家提供給付與保障的權利性質 積極權利/積極人權/積極權
+工業革命後工作、生存與教育保障所屬權利 社會權
+保障少數族群語言與傳統的權利 文化權
+
+@1-2普世人權 考點 名稱
+聯合國1948年通過的人權宣言 世界人權宣言
+我國兩公約的兩份公約 公民與政治權利國際公約/公政公約/ICCPR;經濟社會文化權利國際公約/經社文公約/ICESCR
+以立法使公約在國內發生法律效力 國內法化
+國家人權委員會隸屬機關 監察院
+國家人權機構的國際設置準則 巴黎原則
+提供受難民眾物資與醫療支持 人道救援/人道援助
+基於保護人群而以武力介入他國 人道干預/人道干涉
+
+@2-1主權 考點 概念
+三十年戰爭後主權國家體系的重要和約 西發里亞和約/西伐利亞和約/威斯特伐利亞和約
+主權對內與對外的兩項性質 最高性;排他性/獨立性
+國家權力最終來自人民 主權在民/國民主權/人民主權
+政府權力取得與行使符合現行法律 合法性
+人民認同政府統治的基礎 正當性
+臺灣參與APEC及奧運常用名稱 中華臺北/中華台北/ChineseTaipei
+
+@2-2認同 考點 觀點
+以血緣及共同文化傳統解釋國族認同 原生論/原生主義
+強調個人選擇與社會互動塑造認同 建構論/建構主義
+自己人與他人的群體區分 我群與他群/我群他群
+
+@3-1平等與正義 考點 概念
+不考量個體差異一律採相同標準 形式平等
+考量群體處境差異採合理差別待遇 實質平等
+羅爾斯設想制定規則時不知道自己身分與處境 無知之幕
+原住民族特定升學保障的措施類型 積極平權措施/優惠性差別待遇/積極差別待遇
+依一定標準分配社會資源與負擔 分配正義
+保障決策過程公平與參與機會 程序正義
+對過去威權統治造成的侵害進行究責與修復 轉型正義
+
+@3-2社會安全 考點 制度
+依經濟狀況審查提供弱勢基本生活支持 社會救助
+以保費分攤疾病或失業等風險 社會保險
+針對特定身分提供現金給付，通常不須繳保費 社會津貼/福利津貼
+照顧、諮商等非現金協助 福利服務/社會福利服務
+
+@3-3文化與位階 考點 概念
+以自身文化作為評價他者的標準 我族中心主義/我族中心/族群中心主義
+將不同文化區分優劣高下 文化位階
+看似無心卻傳達偏見的日常言行 微歧視/微侵略
+在各文化自身脈絡中理解其意義 文化相對主義
+肯認文化差異並支持多種文化共存 多元文化主義
+
+@4-1政府體制 考點 體制或機制
+行政首長由國會多數支持產生，向國會負責 內閣制/議會內閣制
+行政與立法各有民主正當性且任期通常固定 總統制
+民選總統與對國會負責的內閣並存 半總統制/雙首長制
+我國立法院對行政院院長的政治責任機制 不信任案/倒閣案
+我國不信任案提案最低門檻 三分之一/1／3/全體立委三分之一
+
+@4-2中央地方分權 考點 概念
+地方政府依法自行決定並負責的事項 自治事項
+地方依上級機關指揮監督辦理的交付事項 委辦事項
+直轄市山地原住民區是否具有地方自治團體地位 是/有/具有
+
+@5-1民主治理 考點 方式
+政府與企業及公民團體共同處理公共事務 公私協力/公私合作
+民間興建、營運一定期間後移轉政府 BOT
+地方居民共同討論公共預算用途 參與式預算
+部分公務或服務交由外部組織執行 委外/委外化/外包
+
+@5-2課責與善治 考點 性質
+民眾能取得決策依據及執行資訊 透明性
+政府能針對民眾訴求採取行動 回應性
+決策者能反映不同社會群體的利益 代表性
+
+@5-3政治參與 考點 制度
+每個選區只選出一名代表 單一選區制/單一選區
+候選人得票最高即可當選，無須過半 相對多數決/相對多數制
+依政黨得票比例分配席次 比例代表制
+一般區域立委選民的兩種選票 區域票/候選人票/人選票;政黨票
+不分區立委分配席次的政黨票門檻 5%/百分之五/5
+罷免同意票除多於不同意票外須達選舉人總數的比例 四分之一/1／4/25%
+人民直接對公共政策議案表決 公民投票/公投
+
+@6-1全球化 考點 面向
+聯合國永續發展目標的三個面向 經濟;環境;社會
+永續發展目標英文縮寫 SDGs
+
+@6-2媒體 考點 概念
+媒體篩選哪些事件進入新聞的功能 守門人/守門/守門人功能
+透過報導頻率影響大眾對議題重要性的看法 議題設定/議題設定功能
+不同群體在資訊設備與使用能力上的差距 數位落差/數位鴻溝
+媒體所有權集中於少數企業的現象 媒體集中/媒體集團化/集團化
+
+@法律1-1社會規範 考點 類型
+由國家強制力保障實施的正式規範 法律
+三種非正式規範 道德;習俗/風俗習慣;宗教
+
+@法律1-2立法程序 考點 程序
+法律案首次宣讀標題 一讀/一讀會
+法律案逐條討論與表決 二讀/二讀會
+原則只進行文字修正的最後讀會 三讀/三讀會
+立法院通過法律案後負責公布者 總統
+
+@法律1-3解釋與適用 考點 方法
+從法條文字的通常語義理解規範 文義解釋/文理解釋
+從相關法條及整體法律結構理解規範 體系解釋
+依立法沿革、草案資料理解規範 歷史解釋/沿革解釋
+從規範欲實現的意旨理解條文 目的解釋
+
+@法律2-1權利主體 考點 分類
+民法上權利主體的兩大類 自然人;法人
+以成員組成為基礎的私法人 社團法人
+以捐助財產為基礎的私法人 財團法人
+自然人的權利能力始於 出生/活產
+
+@法律2-2憲法 考點 概念
+憲法第22條保障未逐一列舉的基本權 概括基本權/概括基本權利/概括自由權
+憲法第23條對基本權限制的手段要求 比例原則
+憲法法庭審查法規範是否牴觸憲法 法規範憲法審查/違憲審查
+
+@法律3行政法與救濟 考點 概念
+行政機關就具體公法事件單方作成、對外發生法律效果的決定 行政處分
+不服一般行政處分通常先循的行政內部救濟 訴願
+訴願後仍不服原則向法院提起的訴訟 行政訴訟
+行政機關人員有利益衝突時應採的程序 迴避/迴避制度
+
+@法律4刑法與程序 考點 概念
+正當防衛可能阻卻的犯罪成立層次 違法性
+刑法上未滿幾歲的行為不罰 14/十四/14歲/十四歲
+刑事程序中代表國家提起公訴者 檢察官
+告訴乃論之罪欠缺合法告訴時的判決 不受理判決/不受理
+刑事有罪判決須排除的懷疑程度 合理懷疑/合理的懷疑
+
+@法律5-1民法 考點 概念
+自行決定契約內容與相對人 契約自由原則/契約自由
+由一方預先擬定供多數同類契約使用的條款 定型化契約條款/定型化契約
+通訊交易原則上的解除權期間（天） 7/七/七天/7天/七日/7日
+一般動產移轉所有權除物權合意外通常還需要 交付
+不動產以法律行為移轉所有權的生效要件之一 登記
+
+@法律5-2家庭與繼承 考點 概念
+夫妻未約定財產制時原則適用 法定財產制
+夫妻可約定的兩種財產制 共同財產制;分別財產制
+配偶以外第一順位法定繼承人 直系血親卑親屬
+配偶以外第二順位法定繼承人 父母
+配偶以外第三順位法定繼承人 兄弟姊妹/兄弟姐妹
+配偶以外第四順位法定繼承人 祖父母
+法律為繼承人保留的最低遺產比例 特留分
+
+@法律6勞動 考點 概念
+勞動力包含的兩類人口 就業者/就業人口;失業者/失業人口
+失業率的分母 勞動力/勞動人口
+爭取組成工會的權利 團結權
+工會與雇主協商後訂立的書面契約 團體協約
+勞工在爭議中集體停止提供勞務 罷工
+
+@經濟1生產可能線 考點 概念
+資源與技術既定下最大可能產量組合的曲線 生產可能線/生產可能曲線/PPC/PPF
+生產可能線內部的點所顯示的資源使用狀態 未充分利用/資源未充分利用/無效率/未充分使用
+生產可能線外部的點在既有條件下能否達成 不能/否/無法達成
+
+@經濟4外部性與競爭 考點 概念
+交易對第三人造成未反映在價格中的成本 外部成本/負外部性
+使污染排放者將外部損失納入決策 外部成本內部化/外部性內部化
+競爭者共同約定售價限制市場競爭 聯合行為/勾結
+
+@經濟5國民所得 考點 指標
+一定期間內一國境內最終財貨與服務的市場價值 國內生產毛額/GDP
+GDP加上國外要素所得淨額 國民所得毛額/國民總所得/GNI
+排除價格變動的GDP 實質GDP/實質國內生產毛額
+支出面GDP中的出口減進口 淨出口/出口淨額
+
+@經濟6國際貿易 考點 概念
+世界貿易組織英文縮寫 WTO
+原則上給予一會員的貿易優惠也給其他會員 最惠國待遇
+進口產品進入國內市場後原則不應受到劣於同類本國產品的待遇 國民待遇
+
+#公民 📚 公民筆記補充
+@第1頁・人權保障 考點 概念或組織
+自由權主要要求國家克制干預 消極權利/消極權
+社會權要求國家主動給付 積極權利/積極權
+聯合國負責普遍定期審議的理事會 人權理事會/聯合國人權理事會/UNHRC
+兩公約審查中政府提出的履約文件 國家報告/國家人權報告
+民間團體針對政府履約情形另提的報告 影子報告/平行報告/替代報告
+發布世界新聞自由指數的組織 無國界記者組織/無國界記者/RSF
+
+@第2頁・國家與正義 考點 名稱或概念
+將政府權力起源解釋為人民締約授權的學說 社會契約論/社會契約說/民約論
+臺灣加入WTO使用的中文名稱 臺澎金馬個別關稅領域/臺灣澎湖金門及馬祖個別關稅領域
+亞太經濟合作會議英文縮寫 APEC
+我國主管兩岸事務的行政機關 大陸委員會/陸委會
+受政府委託處理兩岸文書驗證的民間機構 海峽交流基金會/海基會/財團法人海峽交流基金會
+透過被害人、加害人與社群對話修補損害 修復式正義/修復式司法/修復正義
+
+@第3頁・政府與選舉 考點 制度或數值
+我國不信任案通過須獲全體立委多少比例贊成 二分之一以上/二分之一/1／2/50%/半數/百分之五十
+不信任案未通過多久內不得對同一行政院長再提 一年/1年/十二個月/12個月
+地方立法機關通過並由地方行政機關公布的自治法規 自治條例
+地方行政機關依職權或授權訂定的自治法規 自治規則
+直轄市一般行政區是否具有地方自治團體地位 否/沒有/不具有/不是/無
+
+@第4頁・媒體與立法 考點 概念或數值
+資訊增加後高低社經地位群體間的知識差距反而擴大 知溝假說/知識溝假說/知溝理論/知識溝理論
+媒體報導有誤當事人請求改正內容的權利 更正權/請求更正權
+當事人要求媒體刊播自己的說明以回應報導 答辯權/回應權/反論權
+立委個人提出一般法律案除提案人外至少需幾人連署 15/十五/15人/十五人
+法律案一讀後通常交由哪個單位專業審查 委員會/相關委員會/常設委員會
+未提出覆議時總統收到法律案後應在幾日內公布 10/十/10日/十日/10天/十天
+
+@第5頁・基本權與行政法 考點 概念
+自然人的權利能力終於 死亡/自然死亡
+比例原則中檢查手段能否幫助達成目的 適當性/適合性/適當性原則/適合性原則
+同樣有效的手段中應採侵害最小者 必要性/必要性原則/最小侵害原則/最小侵害性
+衡量手段造成的損害與所追求利益是否顯失均衡 狹義比例原則/衡量性/衡量性原則/相當性/均衡性
+行政行為不得牴觸法律 法律優位原則/法律優位/法律優越原則
+重要事項須由法律規定或有法律明確授權 法律保留原則/法律保留
+
+@第6頁・刑法與民法 考點 概念或年齡
+犯罪三階層中檢查行為是否符合刑法條文描述 構成要件該當性/構成要件符合性/構成要件該當
+犯罪三階層中判斷行為人能否受非難 有責性/罪責/罪責性/責任
+刑法上已滿14歲未滿18歲者犯罪的減輕規定 得減輕其刑/得減輕/得減刑/可以減輕其刑
+高齡者得減輕其刑的年齡下限 80/八十/80歲/八十歲
+民法限制行為能力人的一般年齡下限 7/七/7歲/七歲
+民法現行成年年齡 18/十八/18歲/十八歲
+
+@第7頁・勞動與經濟 考點 概念或數值
+我國勞動力統計調查通常年齡下限 15/十五/15歲/十五歲
+想工作但因認為找不到而停止求職者所屬人口 非勞動力/非勞動力人口
 `;
 
-/* ==========================================
-   解析題庫
-========================================== */
+/* 獨立計算題，不放入主要背誦區 */
 
+const calculations=[
+  {
+    title:"選舉人共一萬人，有效票六千張、無效票兩百張，投票率為何？",
+    answer:"62%/百分之六十二/0.62",
+    note:"（6000＋200）÷10000＝62%"
+  },
+  {
+    title:"就業950人、失業50人、非勞動力250人，失業率為何？",
+    answer:"5%/百分之五/0.05",
+    note:"50÷（950＋50）＝5%"
+  },
+  {
+    title:"就業950人、失業50人、非勞動力250人，勞動力參與率為何？",
+    answer:"80%/百分之八十/0.8",
+    note:"1000÷1250＝80%"
+  },
+  {
+    title:"消費500、投資120、政府購買200、出口90、進口60，GDP為多少？",
+    answer:"850",
+    note:"500＋120＋200＋90－60＝850"
+  },
+  {
+    title:"去年實質GDP為1000，今年為1040，經濟成長率為何？",
+    answer:"4%/百分之四/0.04",
+    note:"（1040－1000）÷1000＝4%"
+  }
+];
+
+/* ==========================================
+   三本筆記閱讀內容
+   ========================================== */
+
+const books=[
+{
+  icon:"📕",
+  title:"史公重點答案",
+  subtitle:"歷史發展、制度演變與公民法律",
+  topics:[0,1,2,3,4,5],
+  sections:[
+    ["中國史｜土地制度與稅賦",
+    "周代井田制、秦代土地私有、王莽王田制、北魏均田制，接著是隋唐均田與租庸調制度。",
+    "北魏租調中，租主要是糧食，調主要是布帛。唐代均田制逐漸瓦解後，實施兩稅法。",
+    "宋代王安石推行免役法。明代一條鞭法合併賦役，清代攤丁入畝則將丁銀攤入田賦。"],
+    ["中國史｜中央官制",
+    "秦代採三公九卿制。丞相掌行政、太尉掌軍事、御史大夫掌監察。",
+    "漢武帝透過內朝強化皇權。隋唐三省六部制中，中書省草擬、門下省審議、尚書省執行。",
+    "宋代透過中書門下、樞密院及三司分掌行政、軍事與財政。",
+    "明太祖廢丞相，皇帝直接統領六部，後來內閣逐漸發展。清雍正設軍機處。"],
+    ["中國史｜選官制度",
+    "漢代察舉制，魏晉南北朝九品中正制，隋唐科舉制。",
+    "唐代科舉重要科目包括明經、進士。宋代殿試制度進一步確立。"],
+    ["中國史｜族群互動",
+    "秦漢面對匈奴，採取軍事防禦、和親或交流等方式。",
+    "西晉永嘉之亂後，人口南遷。北魏孝文帝推動漢化。",
+    "唐代胡漢交流密切，安史之亂是政治與社會的重要轉折。",
+    "北宋因靖康之變滅亡。遼金以不同制度治理不同群體。"],
+    ["歐洲史｜古典至中世紀",
+    "前27年屋大維取得奧古斯都稱號，羅馬帝國時代開始。",
+    "313年米蘭敕令、380年基督教成為國教、476年西羅馬帝國滅亡。",
+    "1054年東西教會分裂。1453年君士坦丁堡陷落，拜占庭帝國滅亡。"],
+    ["歐洲史｜思想與產業承續",
+    "14世紀義大利文藝復興，15世紀北方文藝復興，北方具有較強的基督教人文主義色彩。",
+    "16世紀宗教改革，16至17世紀科學革命，18世紀啟蒙運動。",
+    "工業革命於18世紀下半葉首先在英國發展，19世紀向其他地區擴散。",
+    "蒸汽機的改良與普及是早期工業革命的重要動力，19世紀內燃機逐漸發展。"],
+    ["歐洲史｜革命與民族主義",
+    "1776年美國宣布獨立，1789年法國大革命爆發。",
+    "1814年維也納會議開幕，1815年結束。",
+    "1848年歐洲革命潮。1870年義大利併入羅馬，法國第三共和開始。",
+    "1871年德意志帝國正式成立，1914年第一次世界大戰爆發。"],
+    ["藝術史｜近現代藝術",
+    "印象派重視光影，莫內是重要代表。後印象派重視個人感受，可聯想梵谷與高更。",
+    "立體派以幾何形式重組物體，代表畫家是畢卡索。表現主義強調主觀情緒，代表為孟克。",
+    "達達主義挑戰既有藝術觀念，超現實主義重視潛意識。",
+    "抽象藝術可聯想蒙德里安與康丁斯基，普普藝術可聯想安迪沃荷。"],
+    ["公民｜行政法與基本權",
+    "依法行政包括法律優位與法律保留。前者要求行政不得違反法律，後者要求重要事項具有法律依據。",
+    "比例原則依序檢查適當性、必要性、狹義比例性。",
+    "信賴保護通常涉及信賴基礎、信賴表現及信賴值得保護。"],
+    ["公民｜刑事法律",
+    "犯罪成立依序判斷構成要件該當性、違法性、有責性。",
+    "正當防衛涉及違法性。年齡、辨識能力與控制能力涉及責任判斷。",
+    "刑事被告受無罪推定保障，有罪認定須排除合理懷疑。"]
+  ]
+},
+{
+  icon:"📗",
+  title:"地理講義",
+  subtitle:"自然地理、人文地理、區域地理",
+  topics:[6,7,8],
+  sections:[
+    ["第一章｜地理觀點",
+    "空間觀點關心位置及分布，生態觀點關心人地互動，區域觀點比較地方整體特色。",
+    "地球緯度每差一度約111公里。經度每差15度，地方時約差一小時。",
+    "球面上兩地的最短路徑沿大圓。麥卡托投影保留局部角度，但高緯度地區面積容易被放大。"],
+    ["第二章｜地圖與GIS",
+    "等高線密集表示坡度較陡，稀疏表示坡度較緩。河谷等高線尖端指向上游。",
+    "向量資料使用點、線、面；網格資料由像元組成。",
+    "環域分析找一定距離內的範圍，疊圖分析整合不同圖層，路網分析尋找路線，地形分析計算坡度與坡向。"],
+    ["第三章｜大氣與氣候",
+    "未飽和空氣上升100公尺約降溫1°C。一般環境平均氣溫隨高度上升100公尺約下降0.65°C。",
+    "北半球近地面低壓逆時針輻合，高壓順時針輻散。南半球旋轉方向相反。",
+    "白天陸地升溫快，沿海易吹海風。夜間陸地降溫快，易吹陸風。",
+    "空氣越過山脈後在背風坡下沉增溫，可形成焚風。"],
+    ["第四章｜氣候判讀",
+    "熱帶雨林氣候終年高溫多雨。地中海型氣候夏乾冬雨。",
+    "苔原氣候最暖月均溫約介於0至10°C，冰原氣候最暖月均溫低於0°C。",
+    "分析氣候圖時，先判斷南北半球，再看年溫差、降水總量與乾濕季。"],
+    ["第五章｜河流與地形",
+    "河流出山口處流速降低，容易形成沖積扇。河流入海或入湖時可能形成三角洲。",
+    "曲流凹岸侵蝕、凸岸堆積。截彎取直後可能留下牛軛湖。",
+    "冰河侵蝕形成U形谷，搬運後留下漂石，冰下融水沉積可形成蛇丘。",
+    "海蝕洞進一步侵蝕可能形成海蝕拱門，拱門崩塌後可能留下海蝕柱。"],
+    ["第六章｜人口地理",
+    "自然增加率＝出生率－死亡率。",
+    "社會增加率＝遷入率－遷出率。",
+    "人口增加率＝自然增加率＋社會增加率。",
+    "人口轉型早期擴張階段死亡率先下降，晚期擴張階段出生率開始下降。",
+    "高齡化可能來自生育率下降、平均壽命延長及青年人口外移。"],
+    ["第七章｜都市與中地",
+    "中地向周圍聚落提供商品與服務。較高級商品通常具有較大的服務範圍與較高的市場門檻。",
+    "都市化率指都市人口占總人口的比例。",
+    "都市內部結構可比較同心圓模式、扇形模式及多核心模式。",
+    "交通改善使旅行時間縮短，形成時空收斂。"],
+    ["第八章｜農業與工業",
+    "邱念農業區位理論重視地租、運輸成本及距市場遠近。",
+    "垂直整合是企業掌握不同生產階段，水平整合是相同生產階段的整合。",
+    "產業集中可共享勞動力、設備及資訊，形成集聚經濟。",
+    "即時生產透過需求與供應協調降低庫存。"],
+    ["第九章｜世界體系",
+    "核心區掌握較多資本、技術與高附加價值活動。",
+    "半邊陲區兼具核心與邊陲特徵，可能承接核心區產業，同時對邊陲區投資。",
+    "邊陲區多提供初級原料或低成本勞動。",
+    "反吸效果使資金與人才集中，擴散效果使技術與產業向周圍傳播。"],
+    ["第十章｜亞洲",
+    "東亞須留意少子化、高齡化、中國改革開放及南水北調。",
+    "東南亞主要油棕生產國為印尼與馬來西亞。區域整合可比較ASEAN與RCEP。",
+    "孟加拉位於恆河三角洲，成衣業發達。印度具有資訊及服務外包產業。",
+    "西亞乾燥地區可聯想坎井、滴灌及土壤鹽化。"],
+    ["第十一章｜歐美與其他區域",
+    "美國五大湖傳統工業區部分地區轉型為鐵鏽帶。南部與西南部可聯想陽光帶。",
+    "歐洲可注意申根協定、英國脫歐、能源安全與離岸風電。",
+    "巴西雨林開發常與牧牛、黃豆栽種有關。",
+    "非洲撒哈拉南緣的薩赫爾地區容易受到乾旱及土地退化影響。"]
+  ]
+},
+{
+  icon:"📘",
+  title:"必修公民筆記全",
+  subtitle:"公民身分、政治、法律、經濟",
+  topics:[11,12],
+  sections:[
+    ["第1頁｜公民身分與人權",
+    "權利主體是享有權利與負擔義務的主體。洛克是自然權利思想的重要代表。",
+    "消極權利重視免於國家不當干預，積極權利要求國家提供一定的保障或給付。",
+    "1948年聯合國通過世界人權宣言。",
+    "兩公約包括公民與政治權利國際公約，以及經濟社會文化權利國際公約。",
+    "國家人權委員會設於監察院。國家提出履約報告，民間組織可另提影子報告。"],
+    ["第2頁｜主權與國家",
+    "主權對內具有最高性，對外強調獨立性與排他性。",
+    "合法性重視法律依據，正當性重視人民對統治權的認同。",
+    "社會契約論以人民締約授權說明政府權力的來源。",
+    "臺灣參與不同國際組織使用不同名稱。APEC及奧運常使用中華臺北，WTO使用臺澎金馬個別關稅領域。"],
+    ["第2頁｜平等、正義與文化",
+    "形式平等著重相同標準，實質平等則考量處境差異與合理的差別待遇。",
+    "羅爾斯提出無知之幕，思考人在不知道自身條件時會選擇哪些社會制度。",
+    "分配正義重視資源分配，程序正義重視決策過程，修復式正義重視修補損害，轉型正義處理過去體制的不正義。",
+    "文化相對主義重視在文化脈絡中理解其意義；多元文化主義肯認不同文化共存。"],
+    ["第2頁｜社會安全制度",
+    "社會保險透過保費分攤風險。",
+    "社會救助依經濟條件提供基本生活支持。",
+    "社會津貼通常依特定身分提供現金給付。",
+    "福利服務則包括照顧、諮商與其他非現金協助。"],
+    ["第3頁｜政府體制",
+    "內閣制的政府須維持國會信任。",
+    "總統制的行政與立法機關各有民意基礎，通常任期固定。",
+    "半總統制兼有民選總統以及向國會負責的內閣。",
+    "我國不信任案由全體立委三分之一以上連署提出，經全體立委二分之一以上贊成通過。",
+    "未通過時，一年內不得對同一行政院院長再提不信任案。"],
+    ["第3頁｜地方自治與政治參與",
+    "自治事項由地方依法自行決定並負責。委辦事項則接受上級機關交付及監督。",
+    "自治條例須經地方立法機關通過，自治規則由地方行政機關依法訂定。",
+    "比例代表制依得票比例分配席次。我國不分區立委政黨票門檻為5%。",
+    "罷免通過須同意票多於不同意票，且同意票達原選舉區選舉人總數四分之一以上。"],
+    ["第4頁｜媒體與公共治理",
+    "守門人功能決定哪些事件進入新聞。議題設定功能影響大眾對議題重要性的認知。",
+    "數位落差指資訊設備及使用能力的差異。知溝假說探討資訊增加後不同群體知識差距可能擴大的現象。",
+    "媒體近用權包括接近與使用媒體。報導錯誤可涉及更正權，需要回應報導則涉及答辯權。",
+    "公共治理可透過公私協力、參與式預算及委外推動。"],
+    ["第4頁｜法律制定與解釋",
+    "法律案經一讀、二讀、三讀程序。二讀是逐條審議的重要階段，三讀原則上進行文字修正。",
+    "通過的法律案由總統公布。",
+    "文義解釋從文字理解，體系解釋從法規整體理解，歷史解釋重視立法沿革，目的解釋重視規範意旨。"],
+    ["第5頁｜基本權與行政法",
+    "自然人的權利能力始於出生，終於死亡。法人依組成基礎可分為社團法人與財團法人。",
+    "憲法第22條保障未列舉的其他自由權利，第23條涉及基本權限制。",
+    "比例原則中的適當性檢查手段是否有助達成目的，必要性檢查有無更小侵害，狹義比例性衡量利益與損害。",
+    "不服行政處分時，原則上先提訴願，再依情況提起行政訴訟。"],
+    ["第6頁｜刑法",
+    "犯罪成立判斷依序為構成要件該當性、違法性、有責性。",
+    "未滿14歲的行為不罰。已滿14歲而未滿18歲者，得減輕其刑。滿80歲者，得減輕其刑。",
+    "檢察官代表國家提起公訴。告訴乃論之罪須具備合法告訴等訴訟條件。",
+    "被告受無罪推定保障，有罪判決必須排除合理懷疑。"],
+    ["第6頁｜民法與繼承",
+    "一般情況下，未滿7歲為無行為能力人，滿7歲未滿18歲為限制行為能力人，滿18歲成年。",
+    "契約自由包含是否締約、與誰締約及契約內容等自由，仍須受法律限制。",
+    "通訊交易原則上有7日解除權，法定合理例外情形除外。",
+    "動產移轉通常須交付，不動產依法律行為移轉通常須登記。",
+    "配偶以外的法定繼承順位依序為直系血親卑親屬、父母、兄弟姊妹、祖父母。"],
+    ["第7頁｜勞動與經濟",
+    "勞動力＝就業人口＋失業人口。",
+    "失業率＝失業人口÷勞動力×100%。",
+    "勞動力參與率＝勞動力÷調查範圍內的15歲以上民間人口×100%。",
+    "勞動三權為團結權、團體協商權、團體爭議權。",
+    "生產可能線上的組合表示資源有效運用，線內代表資源未充分利用，線外代表現有條件下無法達成。"],
+    ["第7頁｜國民所得與貿易",
+    "GDP＝消費＋投資＋政府購買＋出口－進口。",
+    "GNI＝GDP＋來自國外的初次所得淨額。",
+    "實質GDP排除價格變化，用來比較不同時期的產量。",
+    "經濟成長率＝（本期實質GDP－上期實質GDP）÷上期實質GDP×100%。",
+    "最惠國待遇比較不同外國會員，國民待遇比較進入國內市場的外國產品與本國同類產品。",
+    "外部性是交易對第三人造成未反映於市場價格中的影響，例如污染造成的外部成本。"]
+  ]
+}
+];
+
+/* ==========================================
+   程式核心
+   ========================================== */
+
+const $=id=>document.getElementById(id);
+const app=$("app");
 const topics=[];
 const questions=[];
+let currentTopic=null;
+let currentChapter=null;
 
-let buildTopic=null;
-let buildChapter=null;
+for(const source of raw.trim().split("\n")){
+  const line=source.trim();
+  if(!line)continue;
 
-for(let line of raw.trim().split("\n")){
+  const [first,...rest]=line.split(/\s+/);
 
- line=line.trim();
-
- if(!line)continue;
-
- if(line.startsWith("#")){
-
-  let p=line.slice(1).split("|");
-
-  buildTopic={
-   id:topics.length,
-   subject:p[0],
-   name:p[1],
-   icon:p[2],
-   desc:p[3],
-   chapters:[],
-   ids:[]
-  };
-
-  topics.push(buildTopic);
-  continue;
- }
-
- if(line.startsWith("@")){
-
-  let p=line.slice(1).split("|");
-
-  buildChapter={
-   id:buildTopic.chapters.length,
-   name:p.shift(),
-   headers:p,
-   rows:[],
-   ids:[]
-  };
-
-  buildTopic.chapters.push(buildChapter);
-  continue;
- }
-
- let parts=line.split("|");
- let label=parts.shift();
-
- let row={
-  label,
-  cells:[]
- };
-
- for(let i=0;i<buildChapter.headers.length-1;i++){
-
-  let value=parts[i]||"-";
-
-  if(value==="-"||value.startsWith("!")){
-
-   row.cells.push({
-    fixed:value==="-"?"—":value.slice(1)
-   });
-
-   continue;
+  if(first.startsWith("#")){
+    currentTopic={
+      id:topics.length,
+      subject:first.slice(1),
+      icon:rest[0],
+      name:rest.slice(1).join(" "),
+      chapters:[],
+      ids:[]
+    };
+    topics.push(currentTopic);
+    continue;
   }
 
-  let [data,note]=value.split("~");
+  if(first.startsWith("@")){
+    currentChapter={
+      id:currentTopic.chapters.length,
+      name:first.slice(1),
+      headers:rest,
+      rows:[],
+      ids:[]
+    };
+    currentTopic.chapters.push(currentChapter);
+    continue;
+  }
 
-  let answers=data.split(";").map(
-   item=>item.split("/").map(a=>a.trim())
-  );
+  const row={label:first,cells:[]};
 
-  let id=questions.length;
+  for(let i=0;i<currentChapter.headers.length-1;i++){
+    const value=rest[i]||"-";
 
-  let question={
-   id,
-   topic:buildTopic.id,
-   chapter:buildChapter.id,
-   label,
-   field:buildChapter.headers[i+1],
-   answers,
-   note:note||""
+    if(value==="-"||value.startsWith("!")){
+      row.cells.push({
+        fixed:value==="-"?"—":value.slice(1)
+      });
+      continue;
+    }
+
+    const question={
+      id:questions.length,
+      topic:currentTopic.id,
+      chapter:currentChapter.id,
+      title:first,
+      field:currentChapter.headers[i+1],
+      answers:value.split(";").map(x=>x.split("/")),
+      note:"",
+      calculation:false
+    };
+
+    questions.push(question);
+    currentTopic.ids.push(question.id);
+    currentChapter.ids.push(question.id);
+    row.cells.push({id:question.id});
+  }
+
+  currentChapter.rows.push(row);
+}
+
+const calculationIds=[];
+
+for(const item of calculations){
+  const q={
+    id:questions.length,
+    topic:12,
+    chapter:-1,
+    title:item.title,
+    field:"計算題",
+    answers:[item.answer.split("/")],
+    note:item.note,
+    calculation:true
   };
-
-  questions.push(question);
-  buildTopic.ids.push(id);
-  buildChapter.ids.push(id);
-
-  row.cells.push({id});
- }
-
- buildChapter.rows.push(row);
+  questions.push(q);
+  calculationIds.push(q.id);
 }
 
-/* ==========================================
-   紀錄儲存
-========================================== */
+/* 儲存 */
 
-const app=document.getElementById("app");
-const STORE="rixi-complete-drag-v1";
+const storageKey="rixi-complete-inline-v1";
 
-function today(){
- let d=new Date();
- return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
-}
+const today=()=>new Date().toLocaleDateString();
 
-function initialState(){
- return {
-  mode:"order",
-  size:10,
+let state={
+  remembered:{},
   wrong:[],
-  mastered:[],
+  today:today(),
+  count:0,
   total:0,
   correct:0,
-  daily:0,
-  day:today(),
-  sessions:{},
-  tables:{}
- };
-}
-
-let state=initialState();
+  last:null,
+  quiz:null,
+  tables:{},
+  size:10
+};
 
 let storageOK=true;
 
 try{
-
- let s=localStorage.getItem(STORE);
-
- if(s){
-  state={...initialState(),...JSON.parse(s)};
- }
-
+  const saved=JSON.parse(localStorage.getItem(storageKey));
+  if(saved)state={...state,...saved};
 }catch(e){
- storageOK=false;
-}
-
-let current=-1;
-let chapter=-1;
-let category="全部";
-let session=null;
-let activeKey="";
-let activeMode="order";
-let reviewWrongOnly=false;
-
-let tableData=null;
-let selectedValue="";
-let choices=[];
-let drag=null;
-
-function $(id){
- return document.getElementById(id);
-}
-
-function esc(value){
- return String(value??"")
- .replaceAll("&","&amp;")
- .replaceAll("<","&lt;")
- .replaceAll(">","&gt;")
- .replaceAll('"',"&quot;")
- .replaceAll("'","&#39;");
-}
-
-function norm(value){
-
- return String(value??"")
- .normalize("NFKC")
- .toLowerCase()
- .replace(/[\s，。！？、：；《》「」『』·・,.:;()（）]/g,"")
- .replace(/西元|公元|年/g,"")
- .replace(/[～~—–至]/g,"-")
- .replaceAll("台","臺")
- .replaceAll("鑑","鑒");
-
+  storageOK=false;
 }
 
 function save(){
+  if(state.today!==today()){
+    state.today=today();
+    state.count=0;
+  }
 
- if(state.day!==today()){
-  state.day=today();
-  state.daily=0;
- }
+  try{
+    localStorage.setItem(storageKey,JSON.stringify(state));
+  }catch(e){
+    storageOK=false;
+  }
 
- try{
-  localStorage.setItem(STORE,JSON.stringify(state));
- }catch(e){
-  storageOK=false;
- }
+  $("wrongBtn").textContent="錯題本 "+state.wrong.length;
 
- $("wrongCount").textContent=state.wrong.length;
-
- if(!storageOK){
-  $("footer").textContent="目前瀏覽器無法儲存進度";
- }
+  $("footer").textContent=storageOK
+    ?"日習 · 進度已儲存於此瀏覽器"
+    :"目前無法使用本機儲存，關閉後進度可能消失";
 }
 
-function record(id,correct,count=true){
-
- if(state.day!==today()){
-  state.day=today();
-  state.daily=0;
- }
-
- state.wrong=state.wrong.filter(x=>x!==id);
- state.mastered=state.mastered.filter(x=>x!==id);
-
- if(correct){
-  state.mastered.push(id);
- }else{
-  state.wrong.push(id);
- }
-
- if(count){
-
-  state.total++;
-  state.daily++;
-
-  if(correct)state.correct++;
-
- }
-
- save();
+function escapeHTML(x){
+  return String(x??"")
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#39;");
 }
 
-function shuffle(array){
-
- let a=[...array];
-
- for(let i=a.length-1;i>0;i--){
-
-  let j=Math.floor(Math.random()*(i+1));
-
-  [a[i],a[j]]=[a[j],a[i]];
- }
-
- return a;
+function btn(text,action,cls=""){
+  return `<button class="${cls}" onclick="${action}">
+    ${text}
+  </button>`;
 }
 
-function topPage(){
- window.scrollTo(0,0);
+function hero(title,desc=""){
+  return `<div class="hero">
+    <small>DAILY STUDY</small>
+    <h2>${title}</h2>
+    <p>${desc}</p>
+  </div>`;
+}
+
+function answer(id){
+  return questions[id].answers.map(a=>a[0]).join("、");
+}
+
+function normalize(value){
+  return String(value??"")
+    .normalize("NFKC")
+    .toLowerCase()
+    .trim()
+    .replace(/[\s，。、・·「」《》]/g,"")
+    .replace(/^(西元|公元)/,"")
+    .replace(/^-/,"前")
+    .replace(/年$/,"")
+    .replace(/[~～–—至到]/g,"-")
+    .replaceAll("台","臺")
+    .replaceAll("鑑","鑒")
+    .replaceAll("裏","裡")
+    .replaceAll("姊妹","姐妹");
+}
+
+function checkAnswer(id,values){
+  const q=questions[id];
+  if(values.length!==q.answers.length)return false;
+
+  const used=new Set();
+
+  function search(i){
+    if(i===values.length)return true;
+
+    const value=normalize(values[i]);
+
+    if(!value)return false;
+
+    for(let j=0;j<q.answers.length;j++){
+      if(used.has(j))continue;
+
+      const pass=q.answers[j].some(a=>
+        normalize(a)===value
+      );
+
+      if(pass){
+        used.add(j);
+        if(search(i+1))return true;
+        used.delete(j);
+      }
+    }
+    return false;
+  }
+
+  return search(0);
+}
+
+function shuffled(array){
+  const result=[...array];
+
+  for(let i=result.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [result[i],result[j]]=[result[j],result[i]];
+  }
+
+  return result;
+}
+
+function record(id,ok,first=true){
+  if(state.today!==today()){
+    state.today=today();
+    state.count=0;
+  }
+
+  if(first){
+    state.count++;
+    state.total++;
+    if(ok)state.correct++;
+  }
+
+  state.wrong=state.wrong.filter(x=>x!==id);
+
+  if(!ok)state.wrong.push(id);
+
+  save();
+}
+
+function tabs(active){
+  return `<nav class="tabs">
+    ${btn("順序背誦","home()",active===0?"active":"")}
+    ${btn("筆記閱讀","reading()",active===1?"active":"")}
+    ${btn("題目練習","practice()",active===2?"active":"")}
+  </nav>`;
+}
+
+function topPage(html){
+  app.innerHTML=html;
+  window.scrollTo(0,0);
+  save();
+}
+
+function getRemembered(ids){
+  return ids.filter(id=>state.remembered[id]).length;
+}
+
+function chapterName(q){
+  if(q.calculation)return "計算練習";
+  return topics[q.topic].chapters[q.chapter].name;
+}
+
+function topicTiles(mode,subject="全部"){
+  return `<div class="grid">`+
+    topics.filter(t=>subject==="全部"||t.subject===subject)
+    .map(t=>{
+      const done=getRemembered(t.ids);
+      const action=mode===0
+        ?`memoryMenu(${t.id})`
+        :`practiceMenu(${t.id})`;
+
+      return `<button class="tile" onclick="${action}">
+        <span class="icon">${t.icon}</span>
+        <b>${t.name}</b>
+        <small>${t.subject} · ${t.chapters.length} 章</small>
+        <small>${mode===0?"已記住 "+done+" / "+t.ids.length:t.ids.length+" 組題目"}</small>
+        <progress max="${t.ids.length}" value="${done}"></progress>
+      </button>`;
+    }).join("")+
+  `</div>`;
 }
 
 /* ==========================================
-   答案比對
-   多答案同格完全不限制排列順序
-========================================== */
+   功能一｜順序背誦
+   ========================================== */
 
-function matchAnswers(id,values){
+function home(subject="全部"){
+  save();
 
- let q=questions[id];
+  const remembered=Object.values(state.remembered)
+    .filter(Boolean).length;
 
- let used=new Set();
+  const accuracy=state.total
+    ?Math.round(state.correct/state.total*100)
+    :0;
 
- let matches=values.map(value=>{
+  let html=hero(
+    "今天也來複習吧",
+    "先回想，再看答案。每天記住一點點。"
+  );
 
-  if(!String(value||"").trim())return false;
+  html+=tabs(0);
 
-  let position=q.answers.findIndex((options,i)=>{
+  html+=`<div class="stats">
+    <div class="stat">
+      <b>${remembered}</b>
+      <small>已記住</small>
+    </div>
+    <div class="stat">
+      <b>${state.count}</b>
+      <small>今日練習</small>
+    </div>
+    <div class="stat">
+      <b>${accuracy}%</b>
+      <small>練習正確率</small>
+    </div>
+  </div>`;
 
-   if(used.has(i))return false;
+  if(state.last){
+    const [i,j]=state.last;
+    const t=topics[i];
+    const c=t?.chapters[j];
 
-   return options.some(
-    answer=>norm(answer)===norm(value)
-   );
+    if(c){
+      html+=btn(
+        "繼續背誦 · "+c.name+" →",
+        `memory(${i},${j})`,
+        "line primary"
+      );
+    }
+  }
 
+  html+=`<nav>`+
+    ["全部","歷史","公民","地理","國文"]
+    .map(s=>btn(s,`home('${s}')`,s===subject?"active":""))
+    .join("")+
+    `</nav>`;
+
+  html+=`<div class="row">
+    <b>選擇背誦主題</b>
+    <small>${topics.length} 個主題</small>
+  </div>`;
+
+  html+=topicTiles(0,subject);
+
+  html+=`<div class="box">
+    <b>使用方式</b>
+    <p class="muted">
+      順序背誦可以逐章揭曉答案。筆記閱讀提供三本筆記的重點。
+      想實際作答時，切換到題目練習。
+    </p>
+  </div>`;
+
+  topPage(html);
+}
+
+function memoryMenu(i){
+  const t=topics[i];
+
+  let html=tabs(0);
+
+  html+=btn("← 返回首頁","home()");
+
+  html+=hero(
+    t.icon+" "+t.name,
+    "依原本筆記的章節順序複習"
+  );
+
+  html+=btn(
+    "從第一章開始背誦",
+    `memory(${i},0)`,
+    "line primary"
+  );
+
+  t.chapters.forEach((c,j)=>{
+    const n=getRemembered(c.ids);
+
+    html+=`<button class="line"
+      onclick="memory(${i},${j})">
+      <b>${j+1}　${c.name}</b>
+      <small>已記住 ${n} / ${c.ids.length}</small>
+      <progress max="${c.ids.length}" value="${n}"></progress>
+    </button>`;
   });
 
-  if(position<0)return false;
+  html+=btn(
+    "進入此主題的題目練習",
+    `practiceMenu(${i})`,
+    "line"
+  );
 
-  used.add(position);
-
-  return true;
-
- });
-
- return {
-  matches,
-  correct:
-   matches.length===q.answers.length&&
-   matches.every(Boolean)
- };
-
+  topPage(html);
 }
 
-function correctText(id){
-
- return questions[id].answers.map(
-  options=>options[0]
- ).join("、");
-
-}
-
-function emptyAnswers(id){
-
- return questions[id].answers.map(()=>"");
-
-}
-
-/* ==========================================
-   山景與介面
-========================================== */
-
-function hero(title,desc,label){
-
- return `
-
- <div class="hero">
-
-  <div class="hero-content">
-   <small>${esc(label)}</small>
-   <h1>${esc(title)}</h1>
-   <p>${esc(desc)}</p>
-  </div>
-
-  <svg viewBox="0 0 330 170"
-   xmlns="http://www.w3.org/2000/svg">
-
-   <circle cx="235" cy="57" r="37"
-    fill="#edbc72"/>
-
-   <path d="M0 170L50 125L82 130
-    L150 70L185 104L215 82
-    L260 115L330 55V170Z"
-    fill="#bfd7c8"/>
-
-   <path d="M0 170L72 146L140 105
-    L181 126L246 85L290 98
-    L330 86V170Z"
-    fill="#8db7a2"/>
-
-   <path d="M50 170L139 139L190 135
-    L268 103L295 113L330 96V170Z"
-    fill="#568e7b"/>
-
-   <path d="M100 170Q160 160 219 142
-    T330 120V170Z"
-    fill="#316b5a"/>
-
-   <g fill="#285949">
-
-    <path d="M278 31L281 44
-     Q289 51 299 49L293 55
-     H263L257 49Q268 51 275 44Z"/>
-
-    <rect x="268" y="54" width="20" height="16"/>
-
-    <path d="M266 65Q258 72 250 69
-     L258 77H298L306 69Q297 72 290 65Z"/>
-
-    <rect x="264" y="76" width="28" height="17"/>
-
-    <path d="M262 89Q252 96 243 93
-     L252 101H304L313 93Q303 96 294 89Z"/>
-
-    <rect x="260" y="100" width="36" height="35"/>
-
-    <rect x="274" y="110" width="8" height="16"
-     fill="#f2c37a"/>
-
-   </g>
-
-   <g stroke="#467463" stroke-width="2" fill="none">
-
-    <path d="M123 41Q131 41 136 47Q140 39 148 38"/>
-    <path d="M158 28Q165 27 169 33Q173 27 179 26"/>
-    <path d="M168 55Q174 54 178 59Q182 53 188 52"/>
-
-   </g>
-
-  </svg>
-
- </div>`;
-
-}
-
-function modeButtons(){
-
- return `
-
- <div class="mode-grid">
-
-  <button class="mode ${state.mode==="order"?"selected":""}"
-   onclick="changeMode('order')">
-   <span>📖</span>
-   順序背誦
-  </button>
-
-  <button class="mode ${state.mode==="table"?"selected":""}"
-   onclick="changeMode('table')">
-   <span>📋</span>
-   表格拖曳
-  </button>
-
-  <button class="mode ${state.mode==="quiz"?"selected":""}"
-   onclick="changeMode('quiz')">
-   <span>✍️</span>
-   隨機測驗
-  </button>
-
- </div>`;
-
-}
-
-function modeDescription(){
-
- if(state.mode==="order"){
-  return "依講義脈絡連續練習，每題立即核對答案。";
- }
-
- if(state.mode==="table"){
-  return "拖曳選項至表格，或先點選答案再點格子。同格順序不限。";
- }
-
- return "隨機抽題，完成後統一批改。";
-}
-
-function changeMode(m){
-
- state.mode=m;
- save();
-
- if(current>=0){
-  topicMenu(current);
- }else{
-  home();
- }
-
-}
-
-function sizeSelect(){
-
- return `
- <select onchange="state.size=Number(this.value);save()">
-
-  ${[5,10,15,20,30,50,99999].map(n=>`
-
-   <option value="${n}"
-    ${state.size===n?"selected":""}>
-    ${n===99999?"全部":n+" 組"}
-   </option>
-
-  `).join("")}
-
- </select>`;
-
-}
-
-/* ==========================================
-   首頁
-========================================== */
-
-function home(){
-
- current=-1;
- chapter=-1;
- session=null;
-
- save();
-
- let accuracy=state.total?
- Math.round(state.correct/state.total*100):0;
-
- app.innerHTML=`
-
- ${hero(
-  "今天也來複習吧",
-  "一個主題，一段脈絡，慢慢記起來。",
-  "DAILY STUDY"
- )}
-
- <div class="stats">
-
-  <div class="stat">
-   <strong>${state.daily}</strong>
-   <span>今日練習</span>
-  </div>
-
-  <div class="stat">
-   <strong>${accuracy}%</strong>
-   <span>累積正確率</span>
-  </div>
-
-  <div class="stat">
-   <strong>${state.mastered.length}</strong>
-   <span>已掌握考點</span>
-  </div>
-
- </div>
-
- ${!storageOK?
- '<div class="notice">目前無法儲存進度，請確認瀏覽器設定。</div>':""}
-
- <div class="card">
-
-  <div style="margin-bottom:15px">
-   <strong>選擇練習方式</strong>
-  </div>
-
-  ${modeButtons()}
-
-  <p class="muted">${modeDescription()}</p>
-
-  ${state.mode==="quiz"?`
-
-   <div class="row">
-    <strong>每回題數</strong>
-    ${sizeSelect()}
-   </div>
-
-   <button class="primary full"
-    style="margin-top:15px"
-    onclick="allQuiz()">
-    ✦ 全科隨機挑戰
-   </button>
-
-  `:""}
-
- </div>
-
- <div class="section-title">
-  <h2>選擇複習主題</h2>
-
-  <span class="muted">
-   ${topics.length} 主題 · ${questions.length} 組
-  </span>
- </div>
-
- <div class="tabs">
-
-  ${["全部","歷史","公民","地理","國文"].map(t=>`
-
-   <button
-    class="${category===t?"active":""}"
-    onclick="setCategory('${t}')">
-    ${t}
-   </button>
-
-  `).join("")}
-
- </div>
-
- <div class="topics">
-
- ${topics.map((t,i)=>{
-
-  if(category!=="全部"&&category!==t.subject){
-   return "";
+function memory(i,j){
+  const t=topics[i];
+  const c=t.chapters[j];
+
+  state.last=[i,j];
+  save();
+
+  let html=tabs(0);
+
+  html+=`<div class="row">
+    ${btn("← 章節目錄",`memoryMenu(${i})`)}
+    ${btn("全部揭曉","revealAll(true)")}
+    ${btn("全部收起","revealAll(false)")}
+  </div>`;
+
+  html+=hero(
+    c.name,
+    `${t.name} · 第 ${j+1} / ${t.chapters.length} 章`
+  );
+
+  html+=`<div id="memoryProgress"></div>`;
+
+  html+=`<nav>
+    ${btn("卡片背誦",`memory(${i},${j})`,"active")}
+    ${btn("表格背誦",`openTable(${i},${j})`)}
+    ${btn("閱讀重點",`readChapter(${i},${j})`)}
+  </nav>`;
+
+  for(const id of c.ids){
+    const q=questions[id];
+
+    html+=`<div class="box">
+      <small>${q.field}</small>
+      <h3>${q.title}</h3>
+
+      ${q.answers.length>1
+        ?`<small>共 ${q.answers.length} 項，順序不限</small>`
+        :""}
+
+      <button id="reveal${id}" class="reveal"
+        onclick="toggleAnswer(${id})">
+        點一下揭曉答案
+      </button>
+
+      <div id="ans${id}" class="memoryAnswer hidden">
+        <div class="answer">${answer(id)}</div>
+        <button id="remember${id}"
+          class="line ${state.remembered[id]?"good":""}"
+          onclick="remember(${id},${i},${j})">
+          ${state.remembered[id]?"✓ 已記住":"標記為已記住"}
+        </button>
+      </div>
+    </div>`;
   }
 
-  let n=t.ids.filter(
-   id=>state.mastered.includes(id)
-  ).length;
+  html+=chapterNavigation(i,j,"memory");
 
-  let percent=Math.round(n/t.ids.length*100);
+  html+=btn(
+    "開始本章默寫",
+    `startQuiz(topics[${i}].chapters[${j}].ids,false)`,
+    "line primary"
+  );
 
-  return `
-
-  <button class="topic" onclick="topicMenu(${i})">
-
-   <div class="topic-icon">${t.icon}</div>
-
-   <div class="topic-name">${t.name}</div>
-
-   <div class="topic-desc">${t.desc}</div>
-
-   <div class="topic-count">
-    <span>${n}/${t.ids.length} 組</span>
-    <span>${percent}%</span>
-   </div>
-
-   <div class="mini-bar">
-    <div style="width:${percent}%"></div>
-   </div>
-
-  </button>`;
-
- }).join("")}
-
- </div>
-
- <div class="card">
-
-  <div class="row">
-
-   <div>
-    <strong>📕 我的錯題本</strong>
-    <div class="muted">
-     還有 ${state.wrong.length} 組需要加強
-    </div>
-   </div>
-
-   <button class="secondary" onclick="wrongBook()">
-    重練
-   </button>
-
-  </div>
-
- </div>
-
- <details>
-
-  <summary>學習紀錄與設定</summary>
-
-  <p class="muted">
-   累積練習 ${state.total} 組<br>
-   累積答對 ${state.correct} 組<br>
-   題庫總數 ${questions.length} 組<br>
-   學習紀錄保存在目前瀏覽器。
-  </p>
-
-  <button class="text-btn"
-   style="color:#b95745"
-   onclick="resetAll()">
-   清除所有學習紀錄
-  </button>
-
- </details>
-
- `;
-
- topPage();
+  topPage(html);
+  updateMemoryProgress(i,j);
 }
 
-function setCategory(c){
+function updateMemoryProgress(i,j){
+  const c=topics[i].chapters[j];
+  const n=getRemembered(c.ids);
 
- category=c;
-
- let y=window.scrollY;
-
- home();
-
- window.scrollTo(0,y);
-}
-
-/* ==========================================
-   主題選單
-========================================== */
-
-function topicMenu(index){
-
- current=index;
- chapter=-1;
-
- let t=topics[index];
-
- let pending=state.sessions[
-  "order-"+index+"-all"
- ];
-
- app.innerHTML=`
-
- <button class="text-btn" onclick="home()">
-  ← 回首頁
- </button>
-
- ${hero(
-  t.name,
-  t.desc,
-  t.subject+" / "+t.chapters.length+" 個章節"
- )}
-
- <div class="card">
-
-  ${modeButtons()}
-
-  <p class="muted">${modeDescription()}</p>
-
-  ${state.mode==="quiz"?`
-
-   <div class="row">
-    <strong>每回題數</strong>
-    ${sizeSelect()}
-   </div>
-
-  `:""}
-
-  <button class="primary full"
-   style="margin-top:14px"
-   onclick="openPractice(-1)">
-
-   ${state.mode==="table"?
-    "從第一張表格開始":
-    state.mode==="quiz"?
-    "全主題隨機測驗":
-    pending&&!pending.ended?
-    "繼續上次背誦 · 第 "+(pending.pos+1)+" 組":
-    "從第一章開始背誦"}
-
-  </button>
-
- </div>
-
- <div class="section-title">
-
-  <h2>章節目錄</h2>
-
-  <span class="muted">依講義順序排列</span>
-
- </div>
-
- ${t.chapters.map((c,i)=>{
-
-  let n=c.ids.filter(
-   id=>state.mastered.includes(id)
-  ).length;
-
-  return `
-
-  <button class="chapter" onclick="openPractice(${i})">
-
-   <div>
-
-    <span class="chapter-number">
-     ${String(i+1).padStart(2,"0")}
-    </span>
-
-    <strong>${c.name}</strong>
-
-   </div>
-
-   <span class="muted">${n}/${c.ids.length} ›</span>
-
-  </button>
-
+  $("memoryProgress").innerHTML=`
+    <small>本章已記住 ${n} / ${c.ids.length}</small>
+    <progress max="${c.ids.length}" value="${n}"></progress>
   `;
-
- }).join("")}
-
- `;
-
- topPage();
-
 }
 
-function openPractice(ch){
+function toggleAnswer(id){
+  const el=$("ans"+id);
+  el.classList.toggle("hidden");
 
- chapter=ch;
-
- activeMode=state.mode;
-
- if(activeMode==="table"){
-
-  chapter=ch===-1?0:ch;
-
-  renderTable();
-
-  return;
- }
-
- let t=topics[current];
-
- let ids=ch===-1?
- [...t.ids]:
- [...t.chapters[ch].ids];
-
- let key=activeMode+"-"+current+"-"+(
-  ch===-1?"all":ch
- );
-
- startCards(ids,activeMode,key);
-
+  $("reveal"+id).textContent=el.classList.contains("hidden")
+    ?"點一下揭曉答案"
+    :"收起答案";
 }
 
-function backMenu(){
+function revealAll(show){
+  document.querySelectorAll(".memoryAnswer")
+    .forEach(el=>{
+      el.classList.toggle("hidden",!show);
 
- if(current>=0){
-  topicMenu(current);
- }else{
-  home();
- }
+      const id=el.id.slice(3);
+      $("reveal"+id).textContent=show
+        ?"收起答案"
+        :"點一下揭曉答案";
+    });
+}
 
+function remember(id,i,j){
+  state.remembered[id]=!state.remembered[id];
+
+  const el=$("remember"+id);
+
+  el.classList.toggle("good",state.remembered[id]);
+
+  el.textContent=state.remembered[id]
+    ?"✓ 已記住"
+    :"標記為已記住";
+
+  save();
+  updateMemoryProgress(i,j);
+}
+
+function chapterNavigation(i,j,fn){
+  const t=topics[i];
+
+  let html="<nav>";
+
+  if(j>0){
+    html+=btn("‹ 上一章",`${fn}(${i},${j-1})`);
+  }
+
+  if(j<t.chapters.length-1){
+    html+=btn("下一章 ›",`${fn}(${i},${j+1})`,"primary");
+  }
+
+  html+="</nav>";
+  return html;
 }
 
 /* ==========================================
-   順序背誦與隨機測驗
-========================================== */
+   功能二｜筆記閱讀
+   ========================================== */
 
-function startCards(ids,mode,key,force=false){
+function reading(){
+  let html=tabs(1);
 
- if(!ids.length){
-  alert("目前沒有題目。");
-  return;
- }
+  html+=hero(
+    "三本筆記",
+    "先讀懂脈絡，再開始背誦"
+  );
 
- activeMode=mode;
- activeKey=key;
+  books.forEach((book,i)=>{
+    html+=`<div class="box">
+      <span style="font-size:34px">${book.icon}</span>
+      <h2>${book.title}</h2>
+      <p class="muted">${book.subtitle}</p>
+      <small>${book.sections.length} 節重點整理</small>
+      ${btn("開始閱讀 →",`readBook(${i})`,"line primary")}
+    </div>`;
+  });
 
- let old=state.sessions[key];
+  html+=`<div class="box">
+    <h3>✉️ 國文補充資料</h3>
+    ${btn("書信用語對照表","readChapter(9,0)","line")}
+    ${btn("詩詞曲比較表","readChapter(10,0)","line")}
+    ${btn("押韻規則","readChapter(10,1)","line")}
+  </div>`;
 
- if(old&&!old.ended&&!force){
+  topPage(html);
+}
 
-  session=old;
+function readBook(i){
+  const book=books[i];
 
- }else{
+  let html=tabs(1);
+
+  html+=btn("← 三本筆記","reading()");
+
+  html+=hero(
+    book.icon+" "+book.title,
+    book.subtitle
+  );
+
+  html+=`<div class="box">
+    <b>章節目錄</b>`;
+
+  book.sections.forEach((s,j)=>{
+    html+=btn(
+      s[0],
+      `document.getElementById('section${j}').scrollIntoView({behavior:'smooth'})`,
+      "line"
+    );
+  });
+
+  html+=`</div>`;
+
+  book.sections.forEach((s,j)=>{
+    html+=`<article class="box"
+      id="section${j}" style="scroll-margin-top:85px">
+      <small>NOTE ${String(j+1).padStart(2,"0")}</small>
+      <h3>${s[0]}</h3>
+      ${s.slice(1).map(p=>`<p>${p}</p>`).join("")}
+    </article>`;
+  });
+
+  html+=`<h2>逐章答案對照</h2>
+    <p class="muted">展開章節即可查看對應的完整背誦內容。</p>`;
+
+  for(const id of book.topics){
+    const t=topics[id];
+
+    html+=`<details>
+      <summary>${t.icon} ${t.name}</summary>`;
+
+    t.chapters.forEach((c,j)=>{
+      html+=btn(
+        c.name,
+        `readChapter(${id},${j},${i})`,
+        "line"
+      );
+    });
+
+    html+=`</details>`;
+  }
+
+  html+=btn("回到最上方","window.scrollTo(0,0)","line");
+
+  topPage(html);
+}
+
+function answerTable(i,j){
+  const c=topics[i].chapters[j];
+
+  return `<div class="tablewrap" style="max-height:none">
+    <table>
+      <thead>
+        <tr>
+          ${c.headers.map(h=>`<th>${h}</th>`).join("")}
+        </tr>
+      </thead>
+      <tbody>
+        ${c.rows.map(row=>`
+          <tr>
+            <td>${row.label}</td>
+            ${row.cells.map(cell=>`
+              <td>${cell.id!=null
+                ?questions[cell.id].answers
+                   .map(a=>a[0]).join("<br>")
+                :cell.fixed}
+              </td>
+            `).join("")}
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function readChapter(i,j,bookIndex=-1){
+  const t=topics[i];
+  const c=t.chapters[j];
+
+  let html=tabs(1);
+
+  html+=btn(
+    "← 返回",
+    bookIndex>=0?`readBook(${bookIndex})`:"reading()"
+  );
+
+  html+=hero(c.name,t.name);
+
+  if(t.subject==="國文"||t.subject==="歷史"){
+    html+=answerTable(i,j);
+    html+=`<small>表格可以左右滑動閱讀。</small>`;
+  }else{
+    html+=`<div class="box">`;
+
+    for(const id of c.ids){
+      const q=questions[id];
+
+      html+=`<div class="readitem">
+        <small>${q.field}</small>
+        <b>${q.title}</b>
+        <div><strong>${answer(id)}</strong></div>
+      </div>`;
+    }
+
+    html+=`</div>`;
+  }
+
+  html+=chapterNavigation(i,j,"readChapter");
+
+  html+=btn(
+    "開始背誦本章",
+    `memory(${i},${j})`,
+    "line primary"
+  );
+
+  topPage(html);
+}
+
+/* ==========================================
+   功能三｜獨立練習區
+   ========================================== */
+
+function practice(subject="全部"){
+  let html=tabs(2);
+
+  html+=hero(
+    "題目練習",
+    "順序默寫、表格練習及隨機測驗"
+  );
+
+  if(state.quiz&&!state.quiz.finished){
+    html+=btn(
+      "繼續上次未完成的練習",
+      "resumeQuiz()",
+      "line primary"
+    );
+  }
+
+  html+=`<div class="box">
+    <h3>隨機挑戰</h3>
+    <select onchange="state.size=Number(this.value);save()">
+      ${[5,10,20,30,50,9999].map(n=>`
+        <option value="${n}" ${state.size===n?"selected":""}>
+          ${n===9999?"全部題目":n+" 題"}
+        </option>
+      `).join("")}
+    </select>
+
+    ${btn(
+      "全科隨機測驗",
+      "startQuiz(questions.map(q=>q.id),true)",
+      "line primary"
+    )}
+
+    ${btn(
+      "公民計算題練習",
+      "startQuiz(calculationIds,false)",
+      "line"
+    )}
+
+    ${btn(
+      "錯題重新練習",
+      "wrongBook()",
+      "line"
+    )}
+  </div>`;
+
+  html+=`<nav>`+
+    ["全部","歷史","公民","地理","國文"]
+    .map(s=>btn(s,`practice('${s}')`,s===subject?"active":""))
+    .join("")+
+    `</nav>`;
+
+  html+=topicTiles(2,subject);
+
+  topPage(html);
+}
+
+function practiceMenu(i){
+  const t=topics[i];
+
+  let html=tabs(2);
+
+  html+=btn("← 題目練習","practice()");
+
+  html+=hero(
+    t.icon+" "+t.name,
+    t.ids.length+" 組題目"
+  );
+
+  html+=btn(
+    "全部章節順序默寫",
+    `startQuiz(topics[${i}].ids,false)`,
+    "line primary"
+  );
+
+  html+=btn(
+    "本主題隨機測驗",
+    `startQuiz(topics[${i}].ids,true)`,
+    "line"
+  );
+
+  t.chapters.forEach((c,j)=>{
+    const typed=t.subject==="公民"||i===2;
+
+    html+=`<div class="box">
+      <b>${j+1}　${c.name}</b>
+      <small>${c.ids.length} 組</small>
+      <nav>
+        ${btn("順序默寫",
+          `startQuiz(topics[${i}].chapters[${j}].ids,false)`)}
+        ${btn(typed?"表格默寫":"表格拖曳",
+          `openTable(${i},${j})`)}
+      </nav>
+    </div>`;
+  });
+
+  topPage(html);
+}
+
+/* ==========================================
+   單題默寫與隨機測驗
+   ========================================== */
+
+let session=null;
+
+function startQuiz(ids,random=false){
+  if(!ids.length){
+    alert("目前沒有可以練習的題目。");
+    return;
+  }
 
   session={
-   ids:mode==="quiz"?
-    shuffle(ids).slice(0,state.size):[...ids],
-   source:[...ids],
-   pos:0,
-   answers:{},
-   marked:{},
-   revealed:{},
-   ended:false
+    ids:random
+      ?shuffled(ids).slice(0,state.size)
+      :[...ids],
+    index:0,
+    random,
+    values:{},
+    results:{},
+    finished:false
   };
 
-  state.sessions[key]=session;
- }
-
- session.ids.forEach(id=>{
-
-  if(!session.answers[id]){
-   session.answers[id]=emptyAnswers(id);
+  for(const id of session.ids){
+    session.values[id]=questions[id].answers.map(()=>"");
   }
 
- });
-
- reviewWrongOnly=false;
-
- save();
- renderCard();
+  state.quiz=session;
+  save();
+  renderCard();
 }
 
-function cardTitle(){
-
- if(current===-2)return "錯題重練";
- if(current===-3)return "全科隨機挑戰";
-
- return topics[current].name;
+function resumeQuiz(){
+  session=state.quiz;
+  if(session)renderCard();
 }
 
 function renderCard(){
+  const id=session.ids[session.index];
+  const q=questions[id];
+  const done=id in session.results;
+  const total=session.ids.length;
 
- if(session.ended){
-  renderResult();
-  return;
- }
+  let html=`
+    <div class="row">
+      ${btn("← 暫停練習","practice()")}
+      ${btn("結束本回","finishQuiz()")}
+    </div>`;
 
- let id=session.ids[session.pos];
+  html+=hero(
+    topics[q.topic].name,
+    chapterName(q)
+  );
 
- let q=questions[id];
-
- let t=topics[q.topic];
-
- let c=t.chapters[q.chapter];
-
- let values=session.answers[id];
-
- let ordered=activeMode==="order";
-
- let marked=Object.prototype.hasOwnProperty.call(
-  session.marked,id
- );
-
- let correct=session.marked[id]===true;
-
- let total=session.ids.length;
-
- let last=session.pos===total-1;
-
- app.innerHTML=`
-
- <div class="row">
-
-  <button class="text-btn" onclick="backMenu()">
-   ← 返回目錄
-  </button>
-
-  <button class="text-btn" onclick="restartCards()">
-   ↻ 重新開始
-  </button>
-
- </div>
-
- ${hero(
-  cardTitle(),
-  c.name,
-  t.subject+" / "+(ordered?"順序背誦":"隨機測驗")
- )}
-
- <div class="card">
-
-  <div class="row">
-
-   <span class="tag">${esc(q.field)}</span>
-
-   <strong>
-    ${session.pos+1}
-    <span class="muted">/ ${total} 組</span>
-   </strong>
-
-  </div>
-
-  <div class="progress">
-   <div style="width:${(session.pos+1)/total*100}%"></div>
-  </div>
-
-  <div class="context">${esc(c.name)}</div>
-
-  <div class="question">${esc(q.label)}</div>
-
-  ${values.length>1?`
-   <div class="muted">
-    共 ${values.length} 個答案，順序不限
-   </div>
-  `:""}
-
-  ${values.map((v,i)=>`
-
-   <input
-    class="answer"
-    id="answer${i}"
-    type="text"
-    autocomplete="off"
-    autocorrect="off"
-    spellcheck="false"
-    enterkeyhint="next"
-    placeholder="${values.length>1?
-     "答案 "+(i+1):
-     "填入"+esc(q.field)}"
-    value="${esc(v)}"
-    oninput="editAnswer(${i},this.value)"
-    ${ordered&&marked?"readonly":""}
-   >
-
-  `).join("")}
-
-  ${ordered&&marked?`
-
-   <div class="feedback
-    ${session.revealed[id]?
-    "neutral":correct?"good":"bad"}">
-
-    <strong>
-     ${session.revealed[id]?
-      "參考答案":
-      correct?"✓ 答對了":"✕ 再記一次"}
-    </strong>
-
-    <div class="solution">
-     ${esc(correctText(id))}
+  html+=`<div class="box">
+    <div class="row">
+      <small>${q.field}</small>
+      <b>${session.index+1} / ${total}</b>
     </div>
+    <progress max="${total}" value="${session.index+1}"></progress>
 
-    ${q.note?`
-     <div class="explain">${esc(q.note)}</div>
-    `:""}
+    <h2>${q.title}</h2>
 
-   </div>
+    ${q.answers.length>1
+      ?`<small>請填入 ${q.answers.length} 項，順序不限。</small>`
+      :""}
 
-   ${!correct?`
+    ${session.values[id].map((v,k)=>`
+      <input
+        autocomplete="off"
+        autocorrect="off"
+        placeholder="填入答案"
+        value="${escapeHTML(v)}"
+        ${done?"readonly":""}
+        oninput="session.values[${id}][${k}]=this.value;save()"
+      >
+    `).join("")}`;
 
-    <button class="text-btn" onclick="selfCorrect()">
-     我的答案意思相同，改為答對
-    </button>
+  if(done){
+    html+=`<div class="answer ${session.results[id]?"good":"bad"}">
+      ${session.results[id]?"✓ 答對了":"參考答案"}
+      <br>${answer(id)}
+    </div>`;
 
-   `:""}
+    if(q.note){
+      html+=`<div class="note">${q.note}</div>`;
+    }
+  }
 
-  `:""}
+  html+=`<nav>`;
 
-  ${ordered&&!marked?`
+  if(session.index>0){
+    html+=btn("上一題","session.index--;save();renderCard()");
+  }
 
-   <div class="row">
+  if(!done&&!session.random){
+    html+=btn("看答案","gradeCard(true)");
+    html+=btn("核對","gradeCard(false)","primary");
+  }else{
+    html+=btn(
+      session.index===total-1?"完成":"下一題",
+      "nextCard()",
+      "primary"
+    );
+  }
 
-    <button class="text-btn"
-     style="color:#a67a38"
-     onclick="gradeCard(true)">
-     直接看答案
-    </button>
+  html+=`</nav></div>`;
 
-    <button class="text-btn"
-     onclick="moveCard(1)">
-     暫時略過 ›
-    </button>
+  topPage(html);
 
-   </div>
+  const inputs=app.querySelectorAll("input");
 
-  `:""}
+  inputs.forEach((el,k)=>{
+    el.onkeydown=e=>{
+      if(e.key==="Enter"&&!e.isComposing&&e.keyCode!==229){
+        e.preventDefault();
 
-  <div class="actions">
+        if(inputs[k+1]){
+          inputs[k+1].focus();
+        }else if(!done&&!session.random){
+          gradeCard(false);
+        }else{
+          nextCard();
+        }
+      }
+    };
+  });
+}
 
-   <button class="secondary"
-    ${session.pos===0?"disabled":""}
-    onclick="moveCard(-1)">
-    上一題
-   </button>
+function gradeCard(show){
+  const id=session.ids[session.index];
+  const values=session.values[id];
 
-   ${ordered&&!marked?`
+  if(!show&&values.some(v=>!v.trim())){
+    alert("請先填完這一組答案。");
+    return;
+  }
 
-    <button class="primary" onclick="gradeCard(false)">
-     核對答案
-    </button>
+  const ok=!show&&checkAnswer(id,values);
 
-   `:`
+  const first=!(id in session.results);
 
-    <button class="primary" onclick="moveCard(1)">
-     ${last?
-      ordered?"完成背誦":"交卷對答案":
-      "下一題 →"}
-    </button>
+  session.results[id]=ok;
 
-   `}
+  record(id,ok,first);
 
-  </div>
+  renderCard();
+}
 
- </div>
+function nextCard(){
+  if(session.index===session.ids.length-1){
+    finishQuiz();
+    return;
+  }
 
- <details>
+  session.index++;
+  save();
+  renderCard();
+}
 
-  <summary>
+function finishQuiz(){
+  if(session.random){
+    const blank=session.ids.some(id=>
+      session.values[id].some(v=>!v.trim())
+    );
 
-   ${ordered?"背誦進度":"答題卡"} ·
-
-   ${ordered?
-    Object.keys(session.marked).length:
-    session.ids.filter(
-     i=>session.answers[i].every(v=>v.trim())
-    ).length}
-
-   / ${total}
-
-  </summary>
-
-  <div class="grid">
-
-   ${session.ids.map((i,k)=>`
-
-    <button
-
-     class="${(ordered?
-      Object.prototype.hasOwnProperty.call(
-       session.marked,i
-      ):
-      session.answers[i].every(v=>v.trim())
-     )?"filled":""}
-
-     ${k===session.pos?"current":""}"
-
-     onclick="jumpCard(${k})">
-
-     ${k+1}
-
-    </button>
-
-   `).join("")}
-
-  </div>
-
- </details>
-
- <div class="row">
-
-  <span class="muted">
-   ${ordered?"依講義順序 · 即時核對":"完成後統一批改"}
-  </span>
-
-  <button class="text-btn" onclick="finishCards()">
-   ${ordered?"結束本次背誦":"提早交卷"}
-  </button>
-
- </div>
-
- `;
-
- document.querySelectorAll(".answer").forEach(
-  (input,i,all)=>{
-
-   input.addEventListener("keydown",e=>{
-
-    if(e.key!=="Enter"||
-     e.isComposing||
-     e.keyCode===229)return;
-
-    e.preventDefault();
-
-    if(all[i+1]&&!marked){
-
-     all[i+1].focus();
-
-    }else if(ordered&&!marked){
-
-     gradeCard(false);
-
-    }else{
-
-     moveCard(1);
-
+    if(blank&&!confirm("還有空白答案，確定交卷嗎？")){
+      return;
     }
 
-   });
+    for(const id of session.ids){
+      if(id in session.results)continue;
 
+      const ok=checkAnswer(id,session.values[id]);
+
+      session.results[id]=ok;
+      record(id,ok);
+    }
   }
- );
 
- save();
- topPage();
+  const completed=session.ids.filter(id=>
+    id in session.results
+  );
+
+  if(!completed.length){
+    practice();
+    return;
+  }
+
+  session.finished=true;
+  save();
+
+  const bad=completed.filter(id=>!session.results[id]);
+  const score=completed.length-bad.length;
+
+  let html=hero(
+    "本次練習完成",
+    `答對 ${score} / ${completed.length} 組`
+  );
+
+  html+=`<div class="stats">
+    <div class="stat">
+      <b>${score}</b><small>答對</small>
+    </div>
+    <div class="stat">
+      <b>${bad.length}</b><small>待加強</small>
+    </div>
+    <div class="stat">
+      <b>${Math.round(score/completed.length*100)}%</b>
+      <small>正確率</small>
+    </div>
+  </div>`;
+
+  html+=`<nav>
+    ${btn("回首頁","home()")}
+    ${btn("練習目錄","practice()")}
+    ${bad.length
+      ?btn("重練錯題",
+        `startQuiz([${bad.join(",")}],false)`,
+        "primary")
+      :""}
+  </nav>`;
+
+  for(const id of completed){
+    const q=questions[id];
+
+    html+=`<div class="box">
+      <small>${chapterName(q)} · ${q.field}</small>
+      <b>${q.title}</b>
+
+      <p>你的答案　${escapeHTML(
+        session.values[id].join("、")||"未作答"
+      )}</p>
+
+      <div class="answer ${session.results[id]?"good":"bad"}">
+        ${answer(id)}
+      </div>
+
+      ${q.note?`<div class="note">${q.note}</div>`:""}
+    </div>`;
+  }
+
+  topPage(html);
 }
 
-function editAnswer(i,value){
+/* ==========================================
+   表格背誦
+   公民及歐洲年份使用鍵盤
+   其他主題可拖曳或點選
+   ========================================== */
 
- let id=session.ids[session.pos];
+let tableTopic=0;
+let tableChapter=0;
+let tableState=null;
+let selected="";
+let dragging=null;
+let typedTable=false;
 
- session.answers[id][i]=value;
+function openTable(i,j){
+  tableTopic=i;
+  tableChapter=j;
+  selected="";
 
- save();
+  const t=topics[i];
+  const c=t.chapters[j];
+
+  typedTable=t.subject==="公民"||i===2;
+
+  const key=i+"-"+j;
+
+  if(!state.tables[key]){
+    state.tables[key]={
+      values:{},
+      results:{},
+      first:{}
+    };
+  }
+
+  tableState=state.tables[key];
+
+  for(const id of c.ids){
+    if(!tableState.values[id]){
+      tableState.values[id]=questions[id].answers.map(()=>"");
+    }
+  }
+
+  let html=`<div class="row">
+    ${btn("← 章節目錄",`memoryMenu(${i})`)}
+    ${btn("重新練習","resetTable()")}
+  </div>`;
+
+  html+=hero(
+    c.name,
+    typedTable
+      ?"直接輸入答案，同一格的答案順序不限"
+      :"拖曳選項，或先點選答案再點空格"
+  );
+
+  html+=`<nav>`;
+
+  if(j>0){
+    html+=btn("‹ 上一表",`openTable(${i},${j-1})`);
+  }
+
+  html+=btn("查看答案表","showTableAnswers()");
+
+  if(j<t.chapters.length-1){
+    html+=btn("下一表 ›",`openTable(${i},${j+1})`);
+  }
+
+  html+=`</nav>
+    <div id="tableScore" class="muted"></div>
+    <progress id="tableProgress" max="${c.ids.length}" value="0"></progress>
+    <div class="tablewrap" id="sheet"
+      style="max-height:${typedTable?"65":"47"}dvh">
+      <table>
+        <thead>
+          <tr>
+            ${c.headers.map(h=>`<th>${h}</th>`).join("")}
+          </tr>
+        </thead>
+        <tbody>
+          ${c.rows.map(row=>`
+            <tr>
+              <td>${row.label}</td>
+              ${row.cells.map(cell=>
+                cell.id==null
+                  ?`<td>${cell.fixed}</td>`
+                  :`<td><div id="cell${cell.id}"></div></td>`
+              ).join("")}
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>`;
+
+  if(!typedTable){
+    html+=`<div class="tray">
+      <small id="selectedHint">
+        點選答案或拖曳至表格。點擊已填格可清除。
+      </small>
+      <div class="options" id="options"></div>
+    </div>`;
+  }
+
+  html+=`<nav>
+    ${btn("核對已填","checkTable()","primary")}
+    ${btn("重練錯格","retryTable()")}
+  </nav>`;
+
+  html+=btn(
+    "回到順序背誦",
+    `memory(${i},${j})`,
+    "line"
+  );
+
+  topPage(html);
+
+  for(const id of c.ids){
+    drawCell(id);
+  }
+
+  if(!typedTable)drawOptions();
+
+  updateTableScore();
+  save();
 }
 
-function gradeCard(reveal){
+function drawCell(id){
+  const el=$("cell"+id);
+  if(!el)return;
 
- let id=session.ids[session.pos];
+  const values=tableState.values[id];
 
- if(Object.prototype.hasOwnProperty.call(
-  session.marked,id
- ))return;
+  const tested=id in tableState.results;
+  const ok=tableState.results[id];
 
- let values=session.answers[id];
+  const cls=tested?(ok?"good":"bad"):"";
 
- if(!reveal&&values.some(v=>!v.trim())){
+  if(typedTable){
+    el.innerHTML=values.map((v,k)=>`
+      <input
+        class="${cls}"
+        value="${escapeHTML(v)}"
+        placeholder="填答案"
+        autocomplete="off"
+        oninput="editText(${id},${k},this.value)"
+        onblur="gradeTyped(${id})"
+      >
+    `).join("")+`<small id="feedback${id}"></small>`;
 
-  let index=values.findIndex(v=>!v.trim());
+    const inputList=el.querySelectorAll("input");
 
-  $("answer"+index).focus();
+    inputList.forEach((input,k)=>{
+      input.onkeydown=e=>{
+        if(e.key==="Enter"&&!e.isComposing&&e.keyCode!==229){
+          e.preventDefault();
 
-  return;
- }
+          const all=[...app.querySelectorAll("input")];
+          const pos=all.indexOf(input);
 
- let ok=!reveal&&matchAnswers(id,values).correct;
+          if(all[pos+1]){
+            all[pos+1].focus();
+          }else{
+            input.blur();
+          }
+        }
+      };
+    });
 
- session.marked[id]=ok;
- session.revealed[id]=reveal;
-
- record(id,ok);
-
- renderCard();
-
+    feedbackTyped(id);
+  }else{
+    el.innerHTML=values.map((v,k)=>`
+      <button
+        class="slot ${cls}"
+        data-id="${id}"
+        data-index="${k}"
+        onclick="tapSlot(${id},${k})">
+        ${v?escapeHTML(v):"＿＿＿"}
+      </button>
+    `).join("")+
+    (tested&&!ok
+      ?`<small style="color:#a34b38">答案 ${answer(id)}</small>`
+      :"");
+  }
 }
 
-function selfCorrect(){
+function editText(id,k,value){
+  tableState.values[id][k]=value;
 
- let id=session.ids[session.pos];
+  delete tableState.results[id];
 
- if(session.marked[id]===true)return;
-
- session.marked[id]=true;
- session.revealed[id]=false;
-
- state.correct++;
-
- record(id,true,false);
-
- renderCard();
+  feedbackTyped(id);
+  updateTableScore();
+  save();
 }
 
-function jumpCard(index){
+function gradeTyped(id){
+  if(!typedTable||!$("cell"+id))return;
 
- if(index<0||index>=session.ids.length)return;
-
- session.pos=index;
-
- save();
- renderCard();
+  if(tableState.values[id].every(x=>x.trim())){
+    gradeTableCell(id);
+    feedbackTyped(id);
+  }
 }
 
-function moveCard(direction){
+function feedbackTyped(id){
+  const el=$("feedback"+id);
+  if(!el)return;
 
- let next=session.pos+direction;
+  const parent=$("cell"+id);
+  const done=id in tableState.results;
+  const ok=tableState.results[id];
 
- if(next>=session.ids.length){
+  parent.querySelectorAll("input").forEach(input=>{
+    input.classList.toggle("good",done&&ok);
+    input.classList.toggle("bad",done&&!ok);
+  });
 
-  finishCards();
+  el.textContent=done
+    ?ok?"✓ 正確":"答案 "+answer(id)
+    :"";
 
-  return;
- }
-
- if(next<0)return;
-
- jumpCard(next);
+  el.style.color=ok?"#256548":"#a34b38";
 }
 
-function finishCards(){
+function gradeTableCell(id){
+  const ok=checkAnswer(id,tableState.values[id]);
 
- if(session.ended)return;
+  const first=!(id in tableState.first);
 
- if(activeMode==="quiz"){
+  if(first)tableState.first[id]=ok;
 
-  let missing=session.ids.filter(
-   id=>session.answers[id].some(v=>!v.trim())
+  tableState.results[id]=ok;
+
+  record(id,ok,first);
+
+  updateTableScore();
+}
+
+function updateTableScore(){
+  const c=topics[tableTopic].chapters[tableChapter];
+
+  const done=c.ids.filter(id=>
+    id in tableState.results
+  );
+
+  const good=done.filter(id=>
+    tableState.results[id]
   ).length;
 
-  if(missing&&!confirm(
-   "還有 "+missing+" 組未完成，交卷後會列入錯題。確定交卷嗎？"
-  )){
-   return;
+  if($("tableScore")){
+    $("tableScore").textContent=
+      `已核對 ${done.length} / ${c.ids.length} 組 · 答對 ${good} 組`;
+
+    $("tableProgress").value=good;
   }
 
-  session.ids.forEach(id=>{
+  save();
+}
 
-   let ok=matchAnswers(
-    id,session.answers[id]
-   ).correct;
+function drawOptions(){
+  const c=topics[tableTopic].chapters[tableChapter];
 
-   session.marked[id]=ok;
+  const values=[];
 
-   record(id,ok);
+  for(const id of c.ids){
+    for(const group of questions[id].answers){
+      values.push(group[0]);
+    }
+  }
 
+  const pool=shuffled([...new Set(values)]);
+
+  $("options").innerHTML="";
+
+  for(const value of pool){
+    const b=document.createElement("button");
+
+    b.className="chip";
+    b.textContent=value;
+    b.dataset.value=value;
+
+    b.onpointerdown=e=>startDrag(e,b,value);
+
+    b.onclick=e=>{
+      if(e.detail===0)choose(value);
+    };
+
+    $("options").appendChild(b);
+  }
+
+  updateSelected();
+}
+
+function choose(value){
+  selected=selected===value?"":value;
+  updateSelected();
+}
+
+function updateSelected(){
+  const hint=$("selectedHint");
+  if(!hint)return;
+
+  hint.textContent=selected
+    ?"已選擇「"+selected+"」，請點擊空格。"
+    :"點選或拖曳答案，點擊已填格可以清除。";
+
+  document.querySelectorAll(".chip").forEach(b=>{
+    b.classList.toggle(
+      "active",
+      b.dataset.value===selected
+    );
   });
+}
 
- }else{
+function tapSlot(id,k){
+  if(typedTable)return;
 
-  let missing=session.ids.filter(
-   id=>!Object.prototype.hasOwnProperty.call(
-    session.marked,id
-   )
-  );
+  if(selected){
+    placeAnswer(id,k,selected);
+    selected="";
+    updateSelected();
+  }else if(tableState.values[id][k]){
+    tableState.values[id][k]="";
 
-  if(missing.length){
+    delete tableState.results[id];
 
-   let go=confirm(
-    "尚有 "+missing.length+" 組未核對。按確定回到未完成處，按取消結束本回。"
-   );
+    drawCell(id);
+    updateTableScore();
+    save();
+  }
+}
 
-   if(go){
+function placeAnswer(id,k,value){
+  if(typedTable)return;
 
-    jumpCard(session.ids.indexOf(missing[0]));
+  const values=tableState.values[id];
 
+  if(!values)return;
+
+  const duplicates=values.filter((v,index)=>
+    index!==k&&normalize(v)===normalize(value)
+  ).length;
+
+  const allowed=questions[id].answers.filter(group=>
+    group.some(a=>normalize(a)===normalize(value))
+  ).length;
+
+  if(duplicates>=Math.max(1,allowed)){
     return;
-   }
-
   }
 
- }
+  values[k]=value;
 
- session.ended=true;
+  delete tableState.results[id];
 
- reviewWrongOnly=false;
-
- save();
- renderResult();
-}
-
-function restartCards(){
-
- if(!confirm("確定要重新開始這組練習嗎？")){
-  return;
- }
-
- startCards(
-  session.source,
-  activeMode,
-  activeKey,
-  true
- );
-
-}
-
-/* ==========================================
-   表格拖曳
-========================================== */
-
-function getTableState(){
-
- activeKey="table-"+current+"-"+chapter;
-
- if(!state.tables[activeKey]){
-
-  state.tables[activeKey]={
-   values:{},
-   status:{},
-   counted:{}
-  };
-
- }
-
- let d=state.tables[activeKey];
-
- let c=topics[current].chapters[chapter];
-
- c.ids.forEach(id=>{
-
-  if(!d.values[id]){
-   d.values[id]=emptyAnswers(id);
+  if(values.every(v=>v.trim())){
+    gradeTableCell(id);
   }
 
- });
-
- return d;
+  drawCell(id);
+  updateTableScore();
+  save();
 }
 
-function makeChoices(){
-
- let c=topics[current].chapters[chapter];
-
- let answers=c.ids.flatMap(
-  id=>questions[id].answers.map(a=>a[0])
- );
-
- choices=[...new Set(answers)];
-
- if(choices.length<4){
-
-  let extras=shuffle(
-   topics[current].ids.flatMap(
-    id=>questions[id].answers.map(a=>a[0])
-   )
-  );
-
-  extras.forEach(v=>{
-
-   if(choices.length<4&&!choices.includes(v)){
-    choices.push(v);
-   }
-
-  });
-
- }
-
- choices=shuffle(choices);
-}
-
-function renderTable(){
-
- activeMode="table";
-
- let t=topics[current];
-
- let c=t.chapters[chapter];
-
- tableData=getTableState();
-
- selectedValue="";
-
- makeChoices();
-
- app.innerHTML=`
-
- <div class="row">
-
-  <button class="text-btn"
-   onclick="topicMenu(${current})">
-   ← 返回目錄
-  </button>
-
-  <button class="text-btn"
-   onclick="clearTable()">
-   重新默寫
-  </button>
-
- </div>
-
- ${hero(
-  t.name,
-  c.name,
-  t.subject+" / 表格拖曳"
- )}
-
- <div class="row" style="margin:15px 0">
-
-  <button class="secondary"
-   ${chapter===0?"disabled":""}
-   onclick="changeTable(-1)">
-   ‹ 上一表
-  </button>
-
-  <span class="muted">
-   ${chapter+1} / ${t.chapters.length}
-  </span>
-
-  <button class="secondary"
-   ${chapter===t.chapters.length-1?"disabled":""}
-   onclick="changeTable(1)">
-   下一表 ›
-  </button>
-
- </div>
-
- <div class="row">
-
-  <strong id="tableScore"></strong>
-
-  <button class="text-btn" onclick="showAnswers()">
-   查看答案表
-  </button>
-
- </div>
-
- <div class="progress">
-  <div id="tableProgress"></div>
- </div>
-
- <div class="table-wrap" id="tableWrap">
-
-  <table>
-
-   <thead>
-    <tr>
-
-     ${c.headers.map(h=>`
-      <th>${esc(h)}</th>
-     `).join("")}
-
-    </tr>
-   </thead>
-
-   <tbody>
-
-    ${c.rows.map(row=>`
-
-     <tr>
-
-      <td>${esc(row.label)}</td>
-
-      ${row.cells.map(cell=>{
-
-       if(cell.fixed!==undefined){
-
-        return `<td>${esc(cell.fixed)}</td>`;
-
-       }
-
-       return `
-        <td>
-         <div id="group${cell.id}">
-          ${slotHTML(cell.id)}
-         </div>
-        </td>
-       `;
-
-      }).join("")}
-
-     </tr>
-
-    `).join("")}
-
-   </tbody>
-
-  </table>
-
- </div>
-
- <div class="tray">
-
-  <div class="tray-panel">
-
-   <div class="row">
-
-    <strong>選項區</strong>
-
-    <button class="text-btn"
-     onclick="shuffleChoices()">
-     ↻ 打亂
-    </button>
-
-   </div>
-
-   <div class="muted"
-    id="dragMessage"
-    style="margin-bottom:8px">
-
-    拖曳答案，或先點選答案再點格子。
-
-   </div>
-
-   <div class="options" id="options"></div>
-
-  </div>
-
- </div>
-
- <div class="actions">
-
-  <button class="secondary"
-   onclick="gradeAll()">
-   核對全部
-  </button>
-
-  <button class="primary"
-   onclick="retryTable()">
-   重練錯格
-  </button>
-
- </div>
-
- <div class="notice">
-
-  同一格有多個答案時，順序不限。<br>
-  填滿一組後會立即批改。<br>
-  點擊已填入的答案即可移除。<br>
-  表格可以上下、左右滑動。
-
- </div>
-
- `;
-
- renderChoices();
-
- updateTableProgress();
-
- save();
- topPage();
-}
-
-function slotHTML(id){
-
- let values=tableData.values[id];
-
- let status=tableData.status[id];
-
- let result=matchAnswers(id,values);
-
- return `
-
- ${values.map((v,i)=>`
-
-  <button
-
-   class="slot
-   ${v?"has-value":""}
-   ${status!==undefined?
-    result.matches[i]?"slot-good":"slot-bad":
-    ""}"
-
-   data-id="${id}"
-   data-index="${i}"
-
-   onclick="slotClick(${id},${i})">
-
-   ${v?esc(v):"＿＿＿"}
-
-  </button>
-
- `).join("")}
-
- ${status===true?`
-
-  <div class="slot-result">✓ 正確</div>
-
- `:""}
-
- ${status===false?`
-
-  <div class="slot-result error">
-
-   正確答案<br>
-   ${esc(correctText(id))}
-
-  </div>
-
- `:""}
-
- `;
-
-}
-
-function renderChoices(){
-
- let el=$("options");
-
- el.innerHTML="";
-
- choices.forEach(value=>{
-
-  let b=document.createElement("button");
-
-  b.className="chip";
-
-  b.textContent=value;
-
-  b.dataset.value=value;
-
-  b.addEventListener("pointerdown",e=>{
-   startDrag(e,b,value);
-  });
-
-  b.addEventListener("click",e=>{
-
-   if(e.detail===0){
-    selectValue(value);
-   }
-
-  });
-
-  el.appendChild(b);
-
- });
-
-}
-
-function updateTableProgress(){
-
- let c=topics[current].chapters[chapter];
-
- let done=c.ids.filter(
-  id=>tableData.status[id]!==undefined
- ).length;
-
- let good=c.ids.filter(
-  id=>tableData.status[id]===true
- ).length;
-
- $("tableScore").textContent=
- "答對 "+good+" / "+c.ids.length+" 組";
-
- $("tableProgress").style.width=
- done/c.ids.length*100+"%";
-}
-
-function updateGroup(id){
-
- let el=$("group"+id);
-
- if(el){
-  el.innerHTML=slotHTML(id);
- }
-
- updateTableProgress();
-
- save();
-}
-
-function setMessage(text){
-
- if($("dragMessage")){
-  $("dragMessage").textContent=text;
- }
-
-}
-
-function clearSelection(){
-
- selectedValue="";
-
- document.querySelectorAll(".chip").forEach(b=>{
-  b.classList.remove("selected");
- });
-
-}
-
-function selectValue(value){
-
- if(selectedValue===value){
-
-  clearSelection();
-
-  setMessage("已取消選取。");
-
-  return;
- }
-
- selectedValue=value;
-
- document.querySelectorAll(".chip").forEach(b=>{
-
-  b.classList.toggle(
-   "selected",
-   b.dataset.value===value
-  );
-
- });
-
- setMessage("已選「"+value+"」，請點擊對應格子。");
-
-}
-
-function slotClick(id,index){
-
- if(selectedValue){
-
-  placeValue(id,index,selectedValue);
-
-  return;
- }
-
- if(tableData.values[id][index]){
-
-  tableData.values[id][index]="";
-
-  delete tableData.status[id];
-
-  updateGroup(id);
-
-  setMessage("已移除答案，請重新選擇。");
-
- }else{
-
-  setMessage(
-   questions[id].label+"：請從下方選取答案。"
-  );
-
- }
-
-}
-
-function placeValue(id,index,value){
-
- let values=tableData.values[id];
-
- if(!values||!value)return;
-
- if(values[index]===value){
-
-  clearSelection();
-
-  return;
- }
-
- let already=values.filter(
-  (v,i)=>i!==index&&norm(v)===norm(value)
- ).length;
-
- let allowed=questions[id].answers.filter(
-  options=>options.some(
-   answer=>norm(answer)===norm(value)
-  )
- ).length;
-
- if(already>0&&already>=allowed){
-
-  setMessage("這一組已放過相同答案，請換一個。");
-
-  clearSelection();
-
-  return;
- }
-
- values[index]=value;
-
- delete tableData.status[id];
-
- clearSelection();
-
- if(values.every(Boolean)){
-
-  gradeGroup(id);
-
- }else{
-
-  updateGroup(id);
-
-  let remaining=values.filter(v=>!v).length;
-
-  setMessage(
-   "這一組還有 "+remaining+" 個答案。"
-  );
-
- }
-
-}
-
-function gradeGroup(id){
-
- let result=matchAnswers(
-  id,tableData.values[id]
- );
-
- tableData.status[id]=result.correct;
-
- let first=!tableData.counted[id];
-
- tableData.counted[id]=true;
-
- record(id,result.correct,first);
-
- updateGroup(id);
-
- if(result.correct){
-
-  setMessage("✓ 答對了！同格答案順序不限。");
-
- }else{
-
-  setMessage("有答案需要調整，可以直接重新放入。");
-
- }
-
-}
-
-/* ==========================================
-   拖曳與觸控
-========================================== */
-
-function startDrag(e,button,value){
-
- if(drag||e.button!==0)return;
-
- drag={
-  id:e.pointerId,
-  x:e.clientX,
-  y:e.clientY,
-  value,
-  moving:false,
-  ghost:null
- };
-
- try{
-  button.setPointerCapture(e.pointerId);
- }catch(error){}
-
-}
-
-function dragTarget(e){
-
- let el=document.elementFromPoint(
-  e.clientX,e.clientY
- );
-
- return el?el.closest(".slot"):null;
-
-}
-
-function moveDrag(e){
-
- if(!drag||e.pointerId!==drag.id)return;
-
- let distance=Math.hypot(
-  e.clientX-drag.x,
-  e.clientY-drag.y
- );
-
- if(!drag.moving&&distance<8)return;
-
- drag.moving=true;
-
- if(!drag.ghost){
-
-  drag.ghost=document.createElement("div");
-
-  drag.ghost.className="ghost";
-  drag.ghost.textContent=drag.value;
-
-  document.body.appendChild(drag.ghost);
-
- }
-
- drag.ghost.style.left=e.clientX+"px";
- drag.ghost.style.top=e.clientY+"px";
-
- document.querySelectorAll(".drag-over").forEach(el=>{
-  el.classList.remove("drag-over");
- });
-
- let target=dragTarget(e);
-
- if(target){
-  target.classList.add("drag-over");
- }
-
- let table=$("tableWrap");
-
- if(table){
-
-  let r=table.getBoundingClientRect();
-
-  if(e.clientY>=r.top&&e.clientY<=r.bottom){
-
-   if(e.clientX<r.left+25)table.scrollLeft-=12;
-   if(e.clientX>r.right-25)table.scrollLeft+=12;
-
-   if(e.clientY<r.top+35)table.scrollTop-=10;
-   if(e.clientY>r.bottom-25)table.scrollTop+=10;
-
+function checkTable(){
+  const c=topics[tableTopic].chapters[tableChapter];
+
+  for(const id of c.ids){
+    if(tableState.values[id].every(v=>v.trim())){
+      gradeTableCell(id);
+
+      if(typedTable){
+        feedbackTyped(id);
+      }else{
+        drawCell(id);
+      }
+    }
   }
 
- }
-
-}
-
-function finishDrag(e){
-
- if(!drag)return;
-
- if(e.pointerId!==undefined&&e.pointerId!==drag.id){
-  return;
- }
-
- let d=drag;
-
- drag=null;
-
- if(d.ghost)d.ghost.remove();
-
- document.querySelectorAll(".drag-over").forEach(el=>{
-  el.classList.remove("drag-over");
- });
-
- if(e.type!=="pointerup")return;
-
- if(!d.moving){
-
-  selectValue(d.value);
-
-  return;
- }
-
- let target=dragTarget(e);
-
- if(target){
-
-  placeValue(
-   Number(target.dataset.id),
-   Number(target.dataset.index),
-   d.value
-  );
-
- }else{
-
-  setMessage("請將答案放在表格空格中。");
-
- }
-
-}
-
-document.addEventListener("pointermove",moveDrag);
-
-window.addEventListener("pointerup",finishDrag);
-window.addEventListener("pointercancel",finishDrag);
-window.addEventListener("lostpointercapture",finishDrag);
-window.addEventListener("blur",finishDrag);
-
-/* ==========================================
-   表格功能
-========================================== */
-
-function changeTable(direction){
-
- let next=chapter+direction;
-
- if(next<0||
-  next>=topics[current].chapters.length)return;
-
- chapter=next;
-
- renderTable();
-
-}
-
-function shuffleChoices(){
-
- choices=shuffle(choices);
-
- clearSelection();
-
- renderChoices();
-
- setMessage("已重新排列選項。");
-}
-
-function clearTable(){
-
- if(!confirm("確定清除目前這張表格的填答嗎？")){
-  return;
- }
-
- delete state.tables[activeKey];
-
- save();
-
- renderTable();
-}
-
-function gradeAll(){
-
- let c=topics[current].chapters[chapter];
-
- let missing=c.ids.filter(
-  id=>tableData.values[id].some(v=>!v)
- ).length;
-
- if(missing&&!confirm(
-  "還有 "+missing+" 組未完成，確定全部批改嗎？"
- )){
-  return;
- }
-
- c.ids.forEach(id=>{
-
-  if(tableData.status[id]===undefined){
-   gradeGroup(id);
-  }
-
- });
-
- let right=c.ids.filter(
-  id=>tableData.status[id]===true
- ).length;
-
- setMessage(
-  "核對完成！答對 "+right+" / "+c.ids.length+" 組。"
- );
+  updateTableScore();
 }
 
 function retryTable(){
+  const c=topics[tableTopic].chapters[tableChapter];
 
- let c=topics[current].chapters[chapter];
+  const bad=c.ids.filter(id=>
+    tableState.results[id]===false
+  );
 
- let wrong=c.ids.filter(
-  id=>tableData.status[id]===false
- );
+  if(!bad.length){
+    alert("目前沒有需要重練的錯格。");
+    return;
+  }
 
- if(!wrong.length){
+  for(const id of bad){
+    tableState.values[id]=questions[id].answers.map(()=>"");
+    delete tableState.results[id];
 
-  alert("目前沒有需要重練的錯格。");
+    drawCell(id);
+  }
 
-  return;
- }
+  updateTableScore();
+  save();
 
- wrong.forEach(id=>{
-
-  tableData.values[id]=emptyAnswers(id);
-
-  delete tableData.status[id];
-
-  updateGroup(id);
-
- });
-
- setMessage("已清空錯格，正確的答案會保留。");
-
- $("group"+wrong[0]).scrollIntoView({
-  behavior:"smooth",
-  block:"center"
- });
-
+  $("cell"+bad[0])?.scrollIntoView({
+    block:"center",
+    behavior:"smooth"
+  });
 }
 
-function showAnswers(){
+function resetTable(){
+  if(!confirm("確定清除此表的填答紀錄嗎？"))return;
 
- let c=topics[current].chapters[chapter];
+  delete state.tables[tableTopic+"-"+tableChapter];
 
- let dialog=document.createElement("dialog");
-
- dialog.innerHTML=`
-
- <div class="row">
-
-  <h2 style="font-size:20px;margin:0">
-   ${esc(c.name)}
-  </h2>
-
-  <button class="secondary" id="closeDialog">
-   關閉
-  </button>
-
- </div>
-
- <p class="muted">
-  閱讀模式，不影響學習成績。
- </p>
-
- <div class="table-wrap" style="max-height:65dvh">
-
-  <table>
-
-   <thead>
-
-    <tr>
-     ${c.headers.map(h=>`
-      <th>${esc(h)}</th>
-     `).join("")}
-    </tr>
-
-   </thead>
-
-   <tbody>
-
-    ${c.rows.map(row=>`
-
-     <tr>
-
-      <td>${esc(row.label)}</td>
-
-      ${row.cells.map(cell=>`
-
-       <td>
-
-        ${cell.fixed!==undefined?
-         esc(cell.fixed):
-         questions[cell.id].answers.map(
-          a=>esc(a[0])
-         ).join("<br>")}
-
-       </td>
-
-      `).join("")}
-
-     </tr>
-
-    `).join("")}
-
-   </tbody>
-
-  </table>
-
- </div>
-
- `;
-
- document.body.appendChild(dialog);
-
- dialog.querySelector("#closeDialog").onclick=()=>{
-  dialog.close();
- };
-
- dialog.onclose=()=>{
-  dialog.remove();
- };
-
- dialog.showModal();
-
+  save();
+  openTable(tableTopic,tableChapter);
 }
 
-/* ==========================================
-   成績與逐題檢討
-========================================== */
+function showTableAnswers(){
+  const dialog=document.createElement("dialog");
 
-function renderResult(){
-
- let ids=session.ids.filter(
-  id=>Object.prototype.hasOwnProperty.call(
-   session.marked,id
-  )
- );
-
- let total=ids.length;
-
- let correct=ids.filter(
-  id=>session.marked[id]===true
- ).length;
-
- let wrong=total-correct;
-
- let percent=total?
- Math.round(correct/total*100):0;
-
- app.innerHTML=`
-
- <button class="text-btn" onclick="backMenu()">
-  ← 返回目錄
- </button>
-
- <div class="card center">
-
-  <div class="tag">
-   ${activeMode==="quiz"?"測驗完成":"背誦完成"}
-  </div>
-
-  <div class="result-circle"
-   style="--percent:${percent}%">
-
-   <div class="result-inner">
-
-    <strong>${percent}%</strong>
-
-    <span class="muted">正確率</span>
-
-   </div>
-
-  </div>
-
-  <h2>
-
-   ${total===0?
-    "這次還沒有核對答案":
-    percent===100?
-    "全部答對！":
-    percent>=80?
-    "掌握得很好！":
-    "再把錯題複習一次吧。"}
-
-  </h2>
-
-  <div class="stats">
-
-   <div class="stat">
-    <strong>${total}</strong>
-    <span>已核對</span>
-   </div>
-
-   <div class="stat">
-    <strong>${correct}</strong>
-    <span>答對</span>
-   </div>
-
-   <div class="stat">
-    <strong style="color:#b95745">${wrong}</strong>
-    <span>待加強</span>
-   </div>
-
-  </div>
-
-  <div class="actions">
-
-   <button class="primary" onclick="restartCards()">
-    再來一回
-   </button>
-
-   ${wrong?`
-
-    <button class="secondary" onclick="retryWrong()">
-     重練錯題
-    </button>
-
-   `:""}
-
-  </div>
-
-  ${current>=0&&chapter>=0&&
-   chapter+1<topics[current].chapters.length?`
-
-   <button class="primary full"
-    style="margin-top:12px"
-    onclick="openPractice(${chapter+1})">
-    下一章 →
-   </button>
-
-  `:""}
-
- </div>
-
- <div class="card">
-
-  <div class="row">
-
-   <strong>逐題檢討</strong>
-
-   <button class="text-btn" onclick="toggleReview()">
-    ${reviewWrongOnly?"顯示全部":"只看錯題"}
-   </button>
-
-  </div>
-
-  ${ids.map((id,i)=>{
-
-   let q=questions[id];
-
-   let t=topics[q.topic];
-
-   let c=t.chapters[q.chapter];
-
-   let ok=session.marked[id];
-
-   if(reviewWrongOnly&&ok)return "";
-
-   return `
-
-   <div class="review">
-
-    <div class="muted">
-     ${i+1} · ${t.name} / ${c.name}
+  dialog.innerHTML=`
+    <div class="row">
+      <b>答案對照表</b>
+      <button onclick="this.closest('dialog').close()">關閉</button>
     </div>
+    ${answerTable(tableTopic,tableChapter)}
+  `;
 
-    <h3>
-     ${esc(q.label)} · ${esc(q.field)}
-    </h3>
+  document.body.appendChild(dialog);
 
-    <div class="feedback ${ok?"good":"bad"}">
+  dialog.onclose=()=>dialog.remove();
 
-     <div>
-      ${ok?"✓ 答對":"✕ 待加強"}
-     </div>
-
-     <div>
-      你的答案：
-      ${session.answers[id].map(
-       a=>esc(a)||"未填"
-      ).join("、")}
-     </div>
-
-     <div>
-      正確答案：
-      <strong>${esc(correctText(id))}</strong>
-     </div>
-
-     ${q.note?`
-      <div class="explain">${esc(q.note)}</div>
-     `:""}
-
-    </div>
-
-   </div>
-
-   `;
-
-  }).join("")}
-
- </div>
-
- <button class="primary full" onclick="home()">
-  回首頁
- </button>
-
- `;
-
- save();
- topPage();
+  dialog.showModal();
 }
 
-function toggleReview(){
+/* 平板與手機拖曳 */
 
- reviewWrongOnly=!reviewWrongOnly;
+function startDrag(e,button,value){
+  if(dragging||e.button!==0)return;
 
- renderResult();
+  button.setPointerCapture(e.pointerId);
+
+  dragging={
+    pointer:e.pointerId,
+    startX:e.clientX,
+    startY:e.clientY,
+    value,
+    ghost:null
+  };
 }
 
-function retryWrong(){
-
- let ids=session.ids.filter(
-  id=>session.marked[id]===false
- );
-
- if(!ids.length)return;
-
- current=-2;
- chapter=-1;
-
- startCards(
-  ids,
-  "order",
-  "current-retry",
-  true
- );
-
+function findSlot(e){
+  return document.elementFromPoint(
+    e.clientX,e.clientY
+  )?.closest(".slot");
 }
+
+window.addEventListener("pointermove",e=>{
+  const d=dragging;
+
+  if(!d||e.pointerId!==d.pointer)return;
+
+  const distance=Math.hypot(
+    e.clientX-d.startX,
+    e.clientY-d.startY
+  );
+
+  if(distance<8&&!d.ghost)return;
+
+  if(!d.ghost){
+    d.ghost=document.createElement("div");
+    d.ghost.className="ghost";
+    d.ghost.textContent=d.value;
+
+    document.body.appendChild(d.ghost);
+  }
+
+  d.ghost.style.left=e.clientX+"px";
+  d.ghost.style.top=e.clientY+"px";
+
+  document.querySelector(".aim")?.classList.remove("aim");
+
+  findSlot(e)?.classList.add("aim");
+
+  const sheet=$("sheet");
+
+  if(sheet){
+    const rect=sheet.getBoundingClientRect();
+
+    if(e.clientY>=rect.top&&e.clientY<=rect.bottom){
+      if(e.clientX>rect.right-25)sheet.scrollLeft+=12;
+      if(e.clientX<rect.left+25)sheet.scrollLeft-=12;
+      if(e.clientY<rect.top+35)sheet.scrollTop-=10;
+      if(e.clientY>rect.bottom-25)sheet.scrollTop+=10;
+    }
+  }
+});
+
+function endDrag(e){
+  const d=dragging;
+
+  if(!d)return;
+
+  if(e.pointerId!=null&&e.pointerId!==d.pointer)return;
+
+  dragging=null;
+
+  d.ghost?.remove();
+
+  document.querySelector(".aim")?.classList.remove("aim");
+
+  if(e.type!=="pointerup")return;
+
+  if(!d.ghost){
+    choose(d.value);
+    return;
+  }
+
+  const slot=findSlot(e);
+
+  if(slot){
+    placeAnswer(
+      Number(slot.dataset.id),
+      Number(slot.dataset.index),
+      d.value
+    );
+
+    selected="";
+    updateSelected();
+  }
+}
+
+["pointerup","pointercancel","lostpointercapture","blur"]
+  .forEach(type=>{
+    window.addEventListener(type,endDrag);
+  });
 
 /* ==========================================
    錯題本
-========================================== */
+   ========================================== */
 
 function wrongBook(){
+  const ids=state.wrong.filter(id=>questions[id]);
 
- if(!state.wrong.length){
+  let html=hero(
+    "我的錯題本",
+    `目前有 ${ids.length} 組需要加強`
+  );
 
-  alert("目前沒有錯題！繼續保持！");
+  html+=`<nav>
+    ${btn("回首頁","home()")}
+    ${btn("題目練習","practice()")}
+  </nav>`;
 
-  return;
- }
+  if(!ids.length){
+    html+=`<div class="box">
+      <h3>目前沒有錯題 🌱</h3>
+      <p>可以繼續背誦，或進入題目練習。</p>
+    </div>`;
 
- current=-2;
- chapter=-1;
+    topPage(html);
+    return;
+  }
 
- app.innerHTML=`
+  html+=btn(
+    "重新練習全部錯題",
+    "startQuiz([...state.wrong],false)",
+    "line primary"
+  );
 
- <button class="text-btn" onclick="home()">
-  ← 回首頁
- </button>
+  html+=btn(
+    "隨機抽考錯題",
+    "startQuiz([...state.wrong],true)",
+    "line"
+  );
 
- ${hero(
-  "我的錯題本",
-  "答對後會自動移出錯題本。",
-  "REVIEW"
- )}
+  for(const id of ids){
+    const q=questions[id];
 
- <div class="card">
+    html+=`<div class="box">
+      <small>
+        ${topics[q.topic].name} · ${chapterName(q)}
+      </small>
 
-  <strong>
-   共 ${state.wrong.length} 組待加強考點
-  </strong>
+      <b>${q.title}</b>
 
-  <div class="actions">
+      <details>
+        <summary>查看答案</summary>
+        <div class="answer">${answer(id)}</div>
+        ${q.note?`<div class="note">${q.note}</div>`:""}
+      </details>
 
-   <button class="primary" onclick="startWrong(-1)">
-    依序重練
-   </button>
+      <nav>
+        ${btn("重新作答",`startQuiz([${id}],false)`)}
+        ${btn("移出錯題本",`removeWrong(${id})`)}
+      </nav>
+    </div>`;
+  }
 
-   <button class="secondary" onclick="randomWrong()">
-    隨機測驗
-   </button>
-
-  </div>
-
- </div>
-
- <div class="section-title">
-
-  <h2>依主題複習</h2>
-
- </div>
-
- ${topics.map((t,i)=>{
-
-  let n=t.ids.filter(
-   id=>state.wrong.includes(id)
-  ).length;
-
-  if(!n)return "";
-
-  return `
-
-   <button class="chapter" onclick="startWrong(${i})">
-
-    <strong>${t.icon} ${t.name}</strong>
-
-    <span class="muted">${n} 組 ›</span>
-
-   </button>
-
-  `;
-
- }).join("")}
-
- `;
-
- topPage();
+  topPage(html);
 }
 
-function startWrong(topicIndex){
+function removeWrong(id){
+  state.wrong=state.wrong.filter(x=>x!==id);
 
- let ids=questions.filter(q=>
-
-  state.wrong.includes(q.id)&&
-  (topicIndex===-1||q.topic===topicIndex)
-
- ).map(q=>q.id);
-
- current=-2;
- chapter=-1;
-
- startCards(
-  ids,
-  "order",
-  "wrong-"+topicIndex,
-  true
- );
-
+  save();
+  wrongBook();
 }
 
-function randomWrong(){
+/* 啟動網站 */
 
- current=-2;
- chapter=-1;
-
- startCards(
-  [...state.wrong],
-  "quiz",
-  "wrong-random",
-  true
- );
-
-}
-
-function allQuiz(){
-
- current=-3;
- chapter=-1;
-
- startCards(
-  questions.map(q=>q.id),
-  "quiz",
-  "all-subjects"
- );
-
-}
-
-function resetAll(){
-
- if(!confirm(
-  "確定清除所有作答紀錄、表格內容、錯題與學習進度嗎？此操作無法復原。"
- )){
-  return;
- }
-
- state=initialState();
-
- save();
- home();
-}
-
-/* 網站啟動 */
-
+save();
 home();
 
 </script>
-
 </body>
 </html>
